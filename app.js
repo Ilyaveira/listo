@@ -92,6 +92,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
+  const APP_V = '0.7.4 (14)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -180,7 +181,26 @@ if (typeof document !== 'undefined') (function () {
   const P = k => esc(store.players[k]);
   const who = k => `<span class="who ${COLORS[k]}">${P(k)}</span>`;
   // stay = mise à jour sur place (réglages de l'accueil) : ni animation d'entrée ni retour en haut de page
-  const view = (html, cls = '', stay = false) => { const y = window.scrollY; $$('.confetti,.float').forEach(e => e.remove()); $app.className = cls + (stay ? ' still' : ''); $app.innerHTML = html; window.scrollTo(0, stay ? y : 0); };
+  // Remplace seulement les nœuds qui ont changé (évite de redessiner tout l'écran)
+  const morph = (a, b, depth) => {
+    if (a.outerHTML === b.outerHTML) return;
+    if (depth > 0 && a.tagName === b.tagName && a.children.length === b.children.length && a.children.length && a.childNodes.length === b.childNodes.length) {
+      [...a.attributes].forEach(x => { if (!b.hasAttribute(x.name)) a.removeAttribute(x.name); });
+      [...b.attributes].forEach(x => { if (a.getAttribute(x.name) !== x.value) a.setAttribute(x.name, x.value); });
+      const ac = [...a.childNodes], bc = [...b.childNodes];
+      ac.forEach((n, i) => { if (n.nodeType === 1) morph(n, bc[i], depth - 1); else if (n.textContent !== bc[i].textContent) n.textContent = bc[i].textContent; });
+    } else a.replaceWith(b);
+  };
+  const view = (html, cls = '', stay = false) => {
+    $$('.confetti,.float').forEach(e => e.remove());
+    if (stay && $app.classList.contains(cls)) {
+      const t = document.createElement('div'); t.innerHTML = html; $app.classList.add('still');
+      const ac = [...$app.children], bc = [...t.children];
+      if (ac.length === bc.length) { ac.forEach((n, i) => morph(n, bc[i], 6)); return; }
+      const y = window.scrollY; $app.innerHTML = html; window.scrollTo(0, y); return;
+    }
+    $app.className = cls; $app.innerHTML = html; window.scrollTo(0, 0);
+  };
   const stepper = (id, val, unit) => `<div class="stepper" data-id="${id}"><button class="st" data-d="-1">−</button><span><b id="${id}">${val}</b> ${unit}</span><button class="st" data-d="1">+</button></div>`;
 
   /* ---------- Accueil ---------- */
@@ -201,7 +221,7 @@ if (typeof document !== 'undefined') (function () {
           ${Object.keys(TX()).map(c => { const all = allSubs(c), k = all.filter(x => pf.subs.includes(x)).length;
             return `<span class="cgrp"><button class="chip ${k === all.length ? 'on' : k ? 'part' : ''}" data-c="${c}">${catIcon(c)} ${esc(catName(c))}${k && k < all.length ? ` <small>${k}/${all.length}</small>` : ''}</button><button class="chip more ${openCat === c ? 'open' : ''}" data-o="${c}" aria-label="Sous-catégories">▾</button></span>`; }).join('')}
         </div>
-        ${openCat ? `<div class="subs"><p class="small">${catIcon(openCat)} ${esc(catName(openCat))} : choisis des sous-catégories</p><div class="chips" id="subs">${Object.entries(TX()[openCat].subs).map(([s, v]) => { const key = openCat + '/' + s, n = DATA.questions.filter(q => subKey(q) === key && !store.removed.includes(q.id)).length; return `<button class="chip ${pf.subs.includes(key) ? 'on' : ''}" data-s="${key}">${esc(v[0])} <small>${n}</small></button>`; }).join('')}</div></div>` : ''}
+        <div class="subs" ${openCat ? '' : 'hidden'}>${openCat ? `<p class="small">${catIcon(openCat)} ${esc(catName(openCat))} : choisis des sous-catégories</p><div class="chips" id="subs">${Object.entries(TX()[openCat].subs).map(([s, v]) => { const key = openCat + '/' + s, n = DATA.questions.filter(q => subKey(q) === key && !store.removed.includes(q.id)).length; return `<button class="chip ${pf.subs.includes(key) ? 'on' : ''}" data-s="${key}">${esc(v[0])} <small>${n}</small></button>`; }).join('')}</div>` : ''}</div>
       </section>
       <section class="card">
         <div class="setting"><span>Questions par joueur</span>${stepper('n', pf.n, '')}</div>
@@ -417,7 +437,7 @@ if (typeof document !== 'undefined') (function () {
   /* ---------- Données ---------- */
   function data() {
     const rated = Object.keys(store.ratings).length, fixed = Object.keys(store.fixes).length;
-    view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone.</p>
+    view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone. Version de l'appli : ${APP_V}</p>
       <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} corrigées · ${DATA.questions.length} questions dans la base.</p>
         <p class="small" id="pst"></p></section>
       <section class="card"><h2>Profils enregistrés</h2>
