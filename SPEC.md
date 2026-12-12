@@ -36,6 +36,12 @@ Choix de l'utilisateur : adaptation « dans l'absolu » (un joueur fort sur un t
 - Difficulté d'une question : rang dans sa sous-catégorie (dans sa catégorie si moins de 8 questions).
 - Champ `lvl` (facile / moyenne / dure), cible 40/20/40.
 
+## Parties de 2 à 6 joueurs (v0.8)
+- Choix de l'utilisatrice : 2 à 6 joueurs, chacun son tour dans l'ordre affiché (A, B, C, A, B, C…), le joueur suivant tient le téléphone et valide.
+- Accueil : liste ordonnée des joueurs (↑ pour monter, ✕ pour retirer, « Ajouter un joueur »), profils enregistrés ou invités (« Invité 1 », « Invité 2 »…, non enregistrés, supprimés quand ils quittent la partie).
+- Tirage `pickRoundN` : P×n questions, contrainte (max − min) / max des points possibles ≤ 10 % ; simulation sur la banque entière : 0 dépassement sur 20 manches pour 2, 3, 4 et 6 joueurs ; ~0,3 s pour 6×5 sur ordinateur (plus lent sur téléphone). Avec 1 question par joueur, l'écart peut dépasser 10 % (affiché au bilan).
+- Bilan : classement avec médailles, points, possibles, réussite. Stats : on coche les profils à comparer (joueurs en cours par défaut), tableau défilant ; les étoiles indiquent le niveau visé par thème.
+
 ## Profils nommés et sauvegarde (v0.7)
 - Chaque joueur a un profil enregistré (`store.people[id]` : nom, stats, sous-stats, profil de niveau) ; les notes de difficulté sont rattachées à la personne. À l'accueil on choisit qui joue à gauche et à droite (liste + « Nouveau joueur », bouton ⇄). Avant la v0.7 le profil suivait la case : migration automatique (case gauche → 1er joueur, case droite → 2e).
 - Nombre de profils enregistrés illimité (« ＋ Nouveau profil… ») et un profil « Invité » non enregistré, remis à zéro chaque fois qu’on le choisit (adaptation neutre).

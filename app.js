@@ -66,33 +66,36 @@ function updateProf(prof, p, q, raw, qpot) {
 // Coût d'une question pour un joueur : écart entre sa difficulté et la difficulté visée (0 si adaptation désactivée)
 const costFn = (prof, dmap, level) => (p, q) => (ADAPT[level] || 0) ? Math.abs((dmap[q.id] ?? 0.5) - effTarget(prof, p, q, level)) : 0;
 
-/* Tire 2n questions (moins vues en priorité), les répartit entre les deux joueurs en minimisant le coût
-   d'adaptation, sous contrainte : écart des points possibles <= maxGap. */
-function pickRound(pool, seen, n, maxGap = 0.10, cost = null) {
-  if (pool.length < 2 * n) return null;
+/* Tire P×n questions (moins vues en priorité) et les répartit entre P joueurs en minimisant le coût
+   d'adaptation, sous contrainte : écart des points possibles entre le plus riche et le plus pauvre <= maxGap. */
+function pickRoundN(pool, seen, P, n, maxGap = 0.10, cost = null) {
+  if (pool.length < P * n) return null;
   const ranked = shuffle(pool).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
-  const cand = ranked.slice(0, Math.min(ranked.length, Math.max(2 * n * 3, cost ? 2 * n * 6 : 0)));
-  const c = cost || (() => 0);
+  const cand = ranked.slice(0, Math.min(ranked.length, Math.max(P * n * 3, cost ? P * n * 6 : 0)));
+  const c = cost || (() => 0), iters = P > 2 ? 1200 : 2000;
   let best = null;
-  for (let t = 0; t < 2000; t++) {
-    const s = shuffle(cand), pickFor = (p, from) => from.map(q => ({ q, k: c(p, q) + Math.random() * 0.12 })).sort((a, b) => a.k - b.k).slice(0, n).map(x => x.q);
-    const first = t % 2, X = pickFor(first, s), rest = s.filter(q => !X.includes(q)), Y = pickFor(1 - first, rest);
-    const A = first === 0 ? X : Y, B = first === 0 ? Y : X;
-    const gap = gapRatio(A.reduce((x, q) => x + pot(q), 0), B.reduce((x, q) => x + pot(q), 0));
-    const score = (gap > maxGap ? 100 + gap : 0) + A.reduce((x, q) => x + c(0, q), 0) + B.reduce((x, q) => x + c(1, q), 0);
-    if (!best || score < best.score) best = { A, B, gap, score };
+  for (let t = 0; t < iters; t++) {
+    let rest = shuffle(cand); const hands = [], order = shuffle([...Array(P).keys()]);
+    for (const p of order) {
+      const h = rest.map(q => ({ q, k: c(p, q) + Math.random() * 0.12 })).sort((a, b) => a.k - b.k).slice(0, n).map(x => x.q);
+      const used = new Set(h); hands[p] = h; rest = rest.filter(q => !used.has(q));
+    }
+    const pots = hands.map(h => h.reduce((x, q) => x + pot(q), 0)), gap = gapRatio(Math.max(...pots), Math.min(...pots));
+    const score = (gap > maxGap ? 100 + gap : 0) + hands.reduce((x, h, p) => x + h.reduce((y, q) => y + c(p, q), 0), 0);
+    if (!best || score < best.score) best = { hands, A: hands[0], B: hands[1], gap, score };
   }
   return best;
 }
+const pickRound = (pool, seen, n, maxGap = 0.10, cost = null) => pickRoundN(pool, seen, 2, n, maxGap, cost);
 
-if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
+if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, pickRoundN, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
 
 /* =====================================================================
    Application (navigateur)
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.7.4 (14)';
+  const APP_V = '0.8.0 (15)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -119,14 +122,16 @@ if (typeof document !== 'undefined') (function () {
     Object.values(store.ratings).forEach(r => ['0', '1'].forEach(k => { if (k in r) { r['j' + (+k + 1)] = r[k]; delete r[k]; } }));
   }
   const newProf = () => ({ all: { pts: 0, pot: 0, n: 0 }, cats: {}, subs: {} });
-  const GUEST = 'guest';
-  const saved = () => Object.entries(store.people).filter(([id]) => id !== GUEST).sort((a, b) => a[1].name.localeCompare(b[1].name, 'fr', { sensitivity: 'base' }));
+  const MAXP = 6;
+  const saved = () => Object.entries(store.people).filter(([, pp]) => !pp.guest).sort((a, b) => a[1].name.localeCompare(b[1].name, 'fr', { sensitivity: 'base' }));
   const newId = () => 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  // Invité : profil temporaire (non enregistré), supprimé dès qu'il quitte la partie
+  const newGuest = () => { const used = store.slot.map(id => store.people[id]).filter(pp => pp && pp.guest).map(pp => pp.name); let i = 1; while (used.includes('Invité ' + i)) i++; const id = 'g' + newId(); store.people[id] = { name: 'Invité ' + i, guest: true }; return id; };
   function bindSlots() {
-    if ((store.slot || []).includes(GUEST) && !store.people[GUEST]) store.people[GUEST] = { name: 'Invité', guest: true };
-    store.slot = (store.slot || []).filter(id => store.people[id]);
+    store.slot = [...new Set((store.slot || []).filter(id => store.people[id]))].slice(0, MAXP);
     for (const [id] of saved()) if (store.slot.length < 2 && !store.slot.includes(id)) store.slot.push(id);
     while (store.slot.length < 2) { const id = newId(); store.people[id] = { name: 'Joueur ' + (store.slot.length + 1) }; store.slot.push(id); }
+    for (const id of Object.keys(store.people)) if (store.people[id].guest && !store.slot.includes(id)) delete store.people[id];
     store.players = []; store.stats = {}; store.subStats = {}; store.prof = {};
     store.slot.forEach((id, k) => { const pp = store.people[id]; pp.stats = pp.stats || {}; pp.subStats = pp.subStats || {}; pp.prof = pp.prof || newProf();
       store.players[k] = pp.name; store.stats[k] = pp.stats; store.subStats[k] = pp.subStats; store.prof[k] = pp.prof; });
@@ -135,7 +140,8 @@ if (typeof document !== 'undefined') (function () {
   bindSlots();
   let DATA = null, G = null, timer = null, wake = null;
   let openCat = null;
-  const COLORS = ['p0', 'p1'];
+  const COLORS = ['p0', 'p1', 'p2', 'p3', 'p4', 'p5'];
+  let statSel = null;
 
   /* ---------- Sons (Web Audio, générés : hors ligne) ---------- */
   let AC = null;
@@ -206,13 +212,13 @@ if (typeof document !== 'undefined') (function () {
   /* ---------- Accueil ---------- */
   function home(stay = false) {
     clearInterval(timer); keepAwake(false);
-    const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = 2 * pf.n;
+    const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = store.slot.length * pf.n;
     view(`
       <header class="hero"><div class="logo"><svg width="64" height="64" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
       <section class="card">
-        <div class="row">
-          ${[0, 1].map(k => `<div><label class="f"><i class="dot p${k}"></i>${k ? 'À droite' : 'À gauche'}</label><select id="p${k}">${saved().map(([id, pp]) => `<option value="${id}" ${store.slot[k] === id ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}<option value="${GUEST}" ${store.slot[k] === GUEST ? 'selected' : ''}>👤 Invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select></div>`).join('<button class="swap" id="sw" aria-label="Inverser les places"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>')}
-        </div>
+        <div class="head"><h2>Joueurs</h2><span class="small">dans l'ordre de jeu · ${store.slot.length}/${MAXP}</span></div>
+        ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
+        ${store.slot.length < MAXP ? '<button class="sec" id="addp">＋ Ajouter un joueur</button>' : ''}
       </section>
       <section class="card">
         <div class="head"><h2>Catégories</h2><span class="small">${pool.length} / ${total} questions</span></div>
@@ -230,18 +236,20 @@ if (typeof document !== 'undefined') (function () {
           <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${ADAPT_LABEL[k]}</button>`).join('')}</div></div>
         <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${handicapStatus()}</p>
       </section>
-      ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
+      ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
       <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
       <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>`, 'home', stay);
     const readNames = () => { };
-    [0, 1].forEach(k => $('#p' + k).onchange = e => {
-      let id = e.target.value;
+    $$('.prow select').forEach(sel => sel.onchange = e => {
+      const k = +sel.dataset.k; let id = e.target.value;
       if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim().slice(0, 16); if (!n) return home(true); id = newId(); store.people[id] = { name: n }; }
-      if (id === GUEST && store.slot[k] !== GUEST && store.slot[1 - k] !== GUEST) store.people[GUEST] = { name: 'Invité', guest: true }; // invité : repart de zéro à chaque fois qu'on le choisit
-      if (store.slot[1 - k] === id) store.slot[1 - k] = store.slot[k];
+      if (id === '__guest') id = newGuest();
+      const j = store.slot.indexOf(id); if (j >= 0 && j !== k) store.slot[j] = store.slot[k];
       store.slot[k] = id; bindSlots(); home(true);
     });
-    $('#sw').onclick = () => { store.slot.reverse(); bindSlots(); home(true); };
+    $$('[data-up]').forEach(b => b.onclick = () => { const k = +b.dataset.up; [store.slot[k - 1], store.slot[k]] = [store.slot[k], store.slot[k - 1]]; bindSlots(); home(true); });
+    $$('[data-rm]').forEach(b => b.onclick = () => { store.slot.splice(+b.dataset.rm, 1); bindSlots(); home(true); });
+    if ($('#addp')) $('#addp').onclick = () => { const free = saved().find(([id]) => !store.slot.includes(id)); store.slot.push(free ? free[0] : newGuest()); bindSlots(); home(true); };
     $$('.stepper').forEach(s => s.onclick = e => {
       const b = e.target.closest('.st'); if (!b) return; const id = s.dataset.id, d = +b.dataset.d;
       if (id === 'n') pf.n = Math.max(1, Math.min(10, pf.n + d)); else pf.seconds = Math.max(15, Math.min(180, pf.seconds + d * 15));
@@ -263,26 +271,26 @@ if (typeof document !== 'undefined') (function () {
     $('#dt').onclick = () => { readNames(); data(); };
   }
   function handicapStatus() {
-    return `Aujourd'hui : ${[0, 1].map(k => `${P(k)} ${Math.round(confidenceOf(store.prof, k) * 100)} %`).join(', ')}.`;
+    return `Aujourd'hui : ${store.slot.map((_, k) => `${P(k)} ${Math.round(confidenceOf(store.prof, k) * 100)} %`).join(', ')}.`;
   }
 
   /* ---------- Manche ---------- */
   function startRound() {
     const pf = store.prefs, dmap = difficultyMap(DATA.questions, store.qres, store.ratings);
-    const r = pickRound(poolFor(pf.subs), store.seen, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
+    const N = store.slot.length, r = pickRoundN(poolFor(pf.subs), store.seen, N, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
     if (!r) return home();
     const order = [];
-    for (let i = 0; i < pf.n; i++) order.push({ p: 0, q: r.A[i] }, { p: 1, q: r.B[i] });
-    G = { order, i: 0, totals: [0, 0], pots: [r.A.reduce((s, q) => s + pot(q), 0), r.B.reduce((s, q) => s + pot(q), 0)], results: [], dmap };
+    for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][i] });
+    G = { N, order, i: 0, totals: Array(N).fill(0), pots: r.hands.map(h => h.reduce((s, q) => s + pot(q), 0)), results: [], dmap };
     intro();
   }
   const progress = () => `<div class="dots">${G.order.map((o, i) => `<i class="${COLORS[o.p]} ${i < G.i ? 'done' : i === G.i ? 'now' : ''}"></i>`).join('')}</div>`;
-  const scoreBoard = turn => `<div class="score">${[0, 1].map(k => `<div class="${COLORS[k]} ${turn === k ? 'turn' : ''}"><span>${P(k)}</span><big data-k="${k}">${G.totals[k]}</big></div>`).join('')}</div>`;
+  const scoreBoard = turn => `<div class="score ${G.N > 3 ? 'many' : ''}">${G.totals.map((_, k) => `<div class="${COLORS[k]} ${turn === k ? 'turn' : ''}"><span>${P(k)}</span><big data-k="${k}">${G.totals[k]}</big></div>`).join('')}</div>`;
   const bombOf = q => (store.fixes[q.id] || {}).bomb || q.forbidden.t;
   const itemsOf = q => [...q.answers.map(a => ({ t: a.t, p: a.p, bomb: false })).sort((a, b) => a.t.localeCompare(b.t, 'fr', { sensitivity: 'base' })), { t: bombOf(q), p: -5, bomb: true }];
 
   function intro() {
-    const t = G.order[G.i], other = 1 - t.p, d = G.dmap[t.q.id] ?? 0.5;
+    const t = G.order[G.i], other = (t.p + 1) % G.N, d = G.dmap[t.q.id] ?? 0.5;
     const lvl = d < 0.34 ? ['★☆☆', 'plutôt facile'] : d < 0.67 ? ['★★☆', 'moyenne'] : ['★★★', 'plutôt dure'];
     const adapt = (ADAPT[store.prefs.hcap] || 0) * confidenceOf(store.prof, t.p) > 0.05;
     view(`
@@ -368,7 +376,7 @@ if (typeof document !== 'undefined') (function () {
         <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
         ${t.q.note ? `<p class="small">ℹ️ ${esc(t.q.note)}</p>` : ''}
         <details class="more" ${open ? 'open' : ''}><summary>Noter · corriger · retirer</summary>
-          <p class="small">Difficulté ressentie (facultatif, chacun peut noter)</p>${rateRow(0)}${rateRow(1)}
+          <p class="small">Difficulté ressentie (facultatif, chacun peut noter)</p>${G.totals.map((_, k) => rateRow(k)).join('')}
           <div class="fix">
             <label class="f">Bombe de remplacement (appliquée tout de suite sur ce téléphone)</label>
             <input type="text" id="fxb" maxlength="60" value="${esc(fx.bomb || '')}" placeholder="ex. une erreur tentante">
@@ -389,19 +397,18 @@ if (typeof document !== 'undefined') (function () {
   }
 
   function roundEnd() {
-    const [a, b] = G.totals, win = a === b ? -1 : a > b ? 0 : 1;
-    const raws = [0, 1].map(k => G.results.filter(r => r.p === k).reduce((s, r) => s + r.raw, 0));
-    const bon = [0, 1].map(k => G.results.filter(r => r.p === k).reduce((s, r) => s + r.bonus, 0));
-    const potGap = Math.round(gapRatio(G.pots[0], G.pots[1]) * 1000) / 10;
+    const N = G.N, T = G.totals, rank = [...Array(N).keys()].sort((a, b) => T[b] - T[a]);
+    const top = T[rank[0]], winners = rank.filter(k => T[k] === top), win = winners.length === 1 ? winners[0] : -1;
+    const place = k => 1 + T.filter(x => x > T[k]).length;
+    const potGap = Math.round(gapRatio(Math.max(...G.pots), Math.min(...G.pots)) * 1000) / 10;
+    const title = win >= 0 ? `${P(win)} gagne !` : winners.length === N ? 'Égalité !' : `Égalité : ${winners.map(P).join(' et ')} !`;
     view(`
       <div class="trophy">${win < 0 ? '🤝' : '🏆'}</div>
-      <h1 class="center">${win < 0 ? 'Égalité !' : `${P(win)} gagne !`}</h1>
+      <h1 class="center">${title}</h1>
       <section class="card">${scoreBoard(win)}
-        <table><tr><th></th><th>${P(0)}</th><th>${P(1)}</th></tr>
-          <tr><td>Points bruts</td><td>${raws[0]}</td><td>${raws[1]}</td></tr>
-          <tr><td>Points possibles</td><td>${G.pots[0]}</td><td>${G.pots[1]}</td></tr>
-          <tr><td>Réussite</td><td>${Math.round(100 * raws[0] / G.pots[0])} %</td><td>${Math.round(100 * raws[1] / G.pots[1])} %</td></tr></table>
-        <p class="small">Écart des points possibles : ${potGap} %${potGap > 10 ? ' (au-delà de 10 % : pas assez de questions pour mieux équilibrer)' : ''}. Difficulté adaptative : ${ADAPT_LABEL[store.prefs.hcap]}.</p>
+        <table><tr><th></th><th></th><th>Points</th><th>Possibles</th><th>Réussite</th></tr>
+          ${rank.map(k => `<tr><td>${['🥇', '🥈', '🥉'][place(k) - 1] || place(k)}</td><td>${who(k)}</td><td>${T[k]}</td><td>${G.pots[k]}</td><td>${Math.round(100 * T[k] / G.pots[k])} %</td></tr>`).join('')}</table>
+        <p class="small">Écart des points possibles (max / min) : ${potGap} %${potGap > 10 ? ' (au-delà de 10 % : pas assez de questions pour mieux équilibrer)' : ''}. Difficulté adaptative : ${ADAPT_LABEL[store.prefs.hcap]}.</p>
       </section>
       <section class="card"><h2>Détail</h2>
         <table>${G.results.map(r => `<tr><td><i class="dot ${COLORS[r.p]}"></i>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.raw}${r.bonus ? `+${r.bonus}` : ''}</td></tr>`).join('')}</table>
@@ -418,19 +425,25 @@ if (typeof document !== 'undefined') (function () {
   }
 
   /* ---------- Stats & profil ---------- */
-  function stats() {
+  function stats(stay = false) {
     const lvl = store.prefs.hcap, stars = x => x < 0.34 ? '★☆☆' : x < 0.67 ? '★★☆' : '★★★';
-    const cellOf = (s, k) => { if (!s) return '<td class="mut">–</td>'; const pc = Math.round(100 * Math.max(0, s.pts) / s.pot); return `<td><div class="mini"><i style="width:${pc}%" class="${COLORS[k]}"></i></div>${pc}%<span class="mut"> ·${s.n}</span></td>`; };
-    const hcell = q => `<td class="bn"><span class="who p0">${stars(effTarget(store.prof, 0, q, lvl))}</span><br><span class="who p1">${stars(effTarget(store.prof, 1, q, lvl))}</span></td>`;
+    const all = [...store.slot.filter(id => store.people[id].guest), ...saved().map(([id]) => id)];
+    statSel = (statSel || store.slot).filter(id => store.people[id]); if (!statSel.length) statSel = store.slot.slice();
+    const cols = statSel, col = id => { const k = store.slot.indexOf(id); return k >= 0 ? COLORS[k] : 'px'; };
+    const cell = (id, s, q) => { const tg = stars(effTarget({ 0: store.people[id].prof }, 0, q, lvl));
+      if (!s) return `<td class="mut">–<br><small>${tg}</small></td>`; const pc = Math.round(100 * Math.max(0, s.pts) / s.pot);
+      return `<td><div class="mini"><i style="width:${pc}%" class="${col(id)}"></i></div>${pc}%<span class="mut"> ·${s.n}</span><br><small class="who ${col(id)}">${tg}</small></td>`; };
     const rows = Object.keys(TX()).map(c => {
-      const head = `<tr class="crow"><td>${catIcon(c)} ${esc(catName(c))}</td>${cellOf((store.stats[0] || {})[c], 0)}${cellOf((store.stats[1] || {})[c], 1)}${hcell({ cat: c })}</tr>`;
-      const subs = Object.entries(TX()[c].subs).filter(([s]) => [0, 1].some(k => (store.subStats[k] || {})[c + '/' + s]))
-        .map(([s, v]) => `<tr class="srow"><td>› ${esc(v[0])}</td>${cellOf((store.subStats[0] || {})[c + '/' + s], 0)}${cellOf((store.subStats[1] || {})[c + '/' + s], 1)}${hcell({ cat: c, sub: s })}</tr>`).join('');
+      const head = `<tr class="crow"><td>${catIcon(c)} ${esc(catName(c))}</td>${cols.map(id => cell(id, store.people[id].stats[c], { cat: c })).join('')}</tr>`;
+      const subs = Object.entries(TX()[c].subs).filter(([s]) => cols.some(id => store.people[id].subStats[c + '/' + s]))
+        .map(([s, v]) => `<tr class="srow"><td>› ${esc(v[0])}</td>${cols.map(id => cell(id, store.people[id].subStats[c + '/' + s], { cat: c, sub: s })).join('')}</tr>`).join('');
       return head + subs;
     }).join('');
-    view(`<h1>📊 Stats</h1><p class="sub">Réussite = points bruts / points possibles (· nb de questions). Niveau visé = difficulté des questions que le jeu choisit pour chacun. Les sous-catégories apparaissent une fois jouées. Adaptation : ${ADAPT_LABEL[lvl]} (${handicapStatus().replace("Aujourd'hui : ", 'active à ').replace(/\.$/, '')}).</p>
-      <section class="card"><table class="stats"><tr><th></th><th>${who(0)}</th><th>${who(1)}</th><th>Niveau visé</th></tr>${rows}</table></section>
-      <button class="cta" id="hm">Retour</button>`, 'stats');
+    view(`<h1>📊 Stats</h1><p class="sub">Réussite = points bruts / points possibles (· nb de questions). Étoiles = niveau des questions que le jeu choisit pour chacun dans ce thème (adaptation : ${ADAPT_LABEL[lvl]}). Les sous-catégories apparaissent une fois jouées.</p>
+      <section class="card"><div class="chips" id="ssel">${all.map(id => `<button class="chip ${cols.includes(id) ? 'on' : ''}" data-id="${id}">${esc(store.people[id].name)}</button>`).join('')}</div>
+        <div class="hscroll"><table class="stats"><tr><th></th>${cols.map(id => `<th><span class="who ${col(id)}">${esc(store.people[id].name)}</span></th>`).join('')}</tr>${rows}</table></div></section>
+      <button class="cta" id="hm">Retour</button>`, 'stats', stay);
+    $('#ssel').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id; statSel = cols.includes(id) ? cols.filter(x => x !== id) : [...cols, id]; if (!statSel.length) statSel = [id]; stats(true); };
     $('#hm').onclick = home;
   }
 
