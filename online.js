@@ -16,7 +16,8 @@
   const myCid = () => { let c = localStorage.getItem('listo-cid'); if (!c) { c = 'c' + Math.random().toString(36).slice(2, 10); localStorage.setItem('listo-cid', c); } return c; };
   const gen = () => Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
   const stopTick = () => { clearInterval(tick); tick = null; };
-  function leave() { stopTick(); if (O && O.timer) clearInterval(O.timer); try { peer && peer.destroy(); } catch { } peer = null; O = null; L.keepAwake(false); L.home(); }
+  function leave() { stopTick(); if (O && O.timer) clearInterval(O.timer);
+    if (O && O.role === 'host') { for (const id of Object.keys(store.people)) if (store.people[id].remote) delete store.people[id]; store.slot = store.slot.filter(id => store.people[id]); L.bindSlots(); } try { peer && peer.destroy(); } catch { } peer = null; O = null; L.keepAwake(false); L.home(); }
 
   /* ---------- Écran d'entrée ---------- */
   function menu(msg = '') {
@@ -67,12 +68,16 @@
     const G = O.G;
     if (a.t === 'pick' && O.phase === 'lobby') {
       let id = a.id;
-      if (id === '+') { const n = String(a.name || '').trim().slice(0, 16); if (!n) return; id = L.newId(); store.people[id] = { name: n }; }
+      if (id === '@own') {   // le joueur vient avec son propre profil : utilisé pour adapter ses questions, jamais enregistré ici
+        const n = String(a.name || '').trim().slice(0, 16) || 'Joueur', pr = a.prof && typeof a.prof === 'object' && a.prof.all ? a.prof : L.newProf();
+        id = 'r' + cid; store.people[id] = { name: n, prof: JSON.parse(JSON.stringify(pr)), stats: {}, subStats: {}, guest: true, remote: true };
+      }
+      else if (id === '+') { const n = String(a.name || '').trim().slice(0, 16); if (!n) return; id = L.newId(); store.people[id] = { name: n }; }
       else if (id === '__guest') { const used = Object.values(O.dev).map(x => store.people[x]).filter(pp => pp && pp.guest).map(pp => pp.name); let n = 1; while (used.includes('Invité ' + n)) n++; id = 'g' + L.newId(); store.people[id] = { name: 'Invité ' + n, guest: true }; }
       else if (!store.people[id]) return;
       if (Object.keys(O.dev).some(c => c !== cid && O.dev[c] === id)) return;   // déjà pris par un autre téléphone
       const old = O.dev[cid]; O.dev[cid] = id;
-      if (old && old !== id && store.people[old] && store.people[old].guest) delete store.people[old];
+      if (old && old !== id && store.people[old] && store.people[old].guest && !(old === 'r' + cid && id === old)) delete store.people[old];
       L.save();
     } else if (a.t === 'up' && cid === 'host' && O.phase === 'lobby') { const k = O.order.indexOf(a.c); if (k > 0) [O.order[k - 1], O.order[k]] = [O.order[k], O.order[k - 1]]; }
     else if (a.t === 'start' && cid === 'host' && (O.phase === 'lobby' || O.phase === 'end')) { if (!startGame()) return; }
@@ -117,6 +122,8 @@
     const t = turn(), raw = G.hit.reduce((s, i) => s + G.items[i].p, 0);
     G.totals[t.p] += raw; G.results.push({ p: t.p, q: t.q, raw });
     L.applyResult(t.p, t.q, raw);
+    const owner = G.players[t.p];
+    for (const [c, conn] of Object.entries(O.conns)) { try { conn.send({ t: 'res', qid: t.q.id, raw, mine: O.dev[c] === owner }); } catch { } }
     G.last = { raw, found: G.hit.filter(j => !G.items[j].bomb).length, boom: G.hit.some(j => G.items[j].bomb) };
     O.phase = 'review'; push();
   }
@@ -143,7 +150,7 @@
     }
     if (O.phase === 'review') {
       s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) })); Object.assign(s, G.last);
-      s.pot = pot(t.q); s.note = t.q.note || ''; s.last = G.i === G.order.length - 1;
+      s.pot = pot(t.q); s.note = t.q.note || ''; s.qid = t.q.id; s.last = G.i === G.order.length - 1;
       s.canNext = !!(s.me && G.players.includes(s.me)) || cid === 'host'; s.reported = !!(O.reported && O.reported[cid + ':' + G.i]); s.myRate = s.me ? (store.ratings[t.q.id] || {})[s.me] || null : null; s.removed = store.removed.includes(t.q.id);
     }
     if (O.phase === 'end') {
@@ -167,7 +174,11 @@
       peer.on('open', () => {
         const c = peer.connect(PREFIX + code, { reliable: true }); O.conn = c;
         c.on('open', () => { c.send({ t: 'hello', cid: myCid() }); L.keepAwake(true); });
-        c.on('data', d => { if (d && d.t === 'state') { clearTimeout(timeout); O.s = d.s; render(d.s); } });
+        c.on('data', d => {
+          if (d && d.t === 'state') { clearTimeout(timeout); O.s = d.s; render(d.s); }
+          else if (d && d.t === 'res') { const q = L.data().questions.find(x => x.id === d.qid); if (!q || typeof d.raw !== 'number') return;
+            L.learn(q, d.raw); const pid = localStorage.getItem('listo-mypid'); if (d.mine && pid && store.people[pid]) L.credit(pid, q, d.raw); L.bindSlots(); }
+        });
         c.on('close', () => { if (O && O.role === 'guest') lost(); });
       });
       peer.on('error', e => { clearTimeout(timeout); if (!O || O.role !== 'guest') return; if (e.type === 'peer-unavailable') menu('Partie ' + code + ' introuvable : vérifie le code.'); else if (O.s) lost(); else menu(failMsg(e)); });
@@ -202,12 +213,14 @@
   }
 
   function lobby(s, stay) {
-    const picks = s.profiles.map(p => `<option value="${p.id}" ${s.me === p.id ? 'selected' : ''} ${p.taken ? 'disabled' : ''}>${esc(p.name)}${p.taken ? ' (pris)' : ''}</option>`).join('');
+    const myPid = localStorage.getItem('listo-mypid');
+    const picks = s.isHost ? s.profiles.map(p => `<option value="${p.id}" ${s.me === p.id ? 'selected' : ''} ${p.taken ? 'disabled' : ''}>${esc(p.name)}${p.taken ? ' (pris)' : ''}</option>`).join('')
+      : L.saved().map(([id, pp]) => `<option value="own:${id}" ${s.me && myPid === id ? 'selected' : ''}>${esc(pp.name)}</option>`).join('');
     const UP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     const ready = s.devices.filter(d => d.name).length;
     L.view(`${tag(s)}<h1>🌐 Salon</h1>
       <section class="card center"><p class="small">Code de la partie, à taper sur les autres téléphones (Accueil › 🌐 › Rejoindre)</p><div class="bigcode">${esc(s.code)}</div></section>
-      <section class="card"><h2>Mon profil</h2>
+      <section class="card"><h2>Mon profil</h2>${s.isHost ? '' : '<p class="small">Tes profils de ce téléphone : tes résultats y seront enregistrés après chaque question.</p>'}
         <select id="opick"><option value="" ${s.me ? '' : 'selected'} disabled>— choisis ton profil —</option>${picks}${s.myGuest ? `<option value="${s.me}" selected>👤 ${esc(s.myGuest)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select></section>
       <section class="card"><div class="head"><h2>Joueurs</h2><span class="small">dans l'ordre de jeu</span></div>
         ${s.devices.map((d, k) => `<div class="prow"><i class="dot ${C(k)}"></i><span class="pname">${d.name ? esc(d.name) : '<span class="mut">choisit son profil…</span>'}${d.mine ? ' <span class="mut small">(toi)</span>' : ''}${d.on ? '' : ' <span class="small">⚠️ déconnecté</span>'}</span>${s.isHost && k ? `<button class="ib" data-up="${esc(d.c)}" aria-label="Monter">${UP}</button>` : ''}</div>`).join('')}
@@ -215,7 +228,11 @@
       ${s.msg ? `<div class="warnbox">${esc(s.msg)}</div>` : ''}
       ${s.isHost ? `<button class="cta" id="ogo" ${ready < 2 ? 'disabled' : ''}>▶ Lancer la partie (${ready} joueur${ready > 1 ? 's' : ''})</button>` : `<p class="sub center">En attente du lancement par le téléphone hôte…</p>`}
       <button class="ghost" id="oq">${s.isHost ? 'Fermer la partie' : 'Quitter'}</button>`, 'online lobby', stay);
-    $('#opick').onchange = e => { let id = e.target.value; if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim(); if (!n) return render(s); send({ t: 'pick', id: '+', name: n }); } else send({ t: 'pick', id }); };
+    const pickOwn = pid => { const pp = store.people[pid]; localStorage.setItem('listo-mypid', pid); send({ t: 'pick', id: '@own', name: pp.name, prof: pp.prof || L.newProf() }); };
+    $('#opick').onchange = e => { let id = e.target.value;
+      if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim().slice(0, 16); if (!n) return render(s); if (s.isHost) send({ t: 'pick', id: '+', name: n }); else { const pid = L.newId(); store.people[pid] = { name: n, prof: L.newProf(), stats: {}, subStats: {} }; L.save(); pickOwn(pid); } }
+      else if (id.startsWith('own:')) pickOwn(id.slice(4));
+      else { if (!s.isHost) localStorage.removeItem('listo-mypid'); send({ t: 'pick', id }); } };
     $$('[data-up]').forEach(b => b.onclick = () => send({ t: 'up', c: b.dataset.up }));
     if ($('#ogo')) $('#ogo').onclick = () => { L.audio(); send({ t: 'start' }); };
     $('#oq').onclick = () => { if (!s.isHost || confirm('Fermer la partie pour tout le monde ?')) leave(); };
@@ -271,7 +288,8 @@
         ${s.isHost ? `<button class="danger" id="orm" ${s.removed ? 'disabled' : ''}>${s.removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>` : ''}
       </section>
       ${s.canNext ? `<button class="cta" id="onx">${s.last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>` : ''}`, 'online review', stay);
-    if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (b) send({ t: 'rate', v: b.dataset.v }); };
+    if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (!b) return; send({ t: 'rate', v: b.dataset.v });
+      const pid = localStorage.getItem('listo-mypid'); if (!s.isHost && pid && store.people[pid] && s.qid) { const r = store.ratings[s.qid] = store.ratings[s.qid] || {}; r[pid] === b.dataset.v ? delete r[pid] : r[pid] = b.dataset.v; L.save(); } };
     L.bindReportForm(r => { send({ t: 'report', kinds: r.kinds, comment: r.comment, bomb: r.bomb }); $('details.more').open = false; });
     $('details.more').ontoggle = e => { if (!e.target.open && pendingReview) review(pendingReview, true); };
     if ($('#orm')) $('#orm').onclick = () => { if (confirm('Retirer définitivement cette question ?')) send({ t: 'remove' }); };

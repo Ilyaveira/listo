@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.1 (17)';
+  const APP_V = '0.9.2 (18)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -104,7 +104,8 @@ if (typeof document !== 'undefined') (function () {
   const store = (() => { const d = defaults(); try { const s = JSON.parse(localStorage.getItem(LS)) || {}; return Object.assign(d, s, { prefs: Object.assign(d.prefs, s.prefs || {}) }); } catch { return d; } })();
   // Les données par joueur vivent dans store.people[id] ; stats/subStats/prof/players sont des vues par case (0 = gauche, 1 = droite), non sauvegardées.
   const VIEWS = ['players', 'stats', 'subStats', 'prof'];
-  const clean = o => Object.fromEntries(Object.entries(o).filter(([k]) => !VIEWS.includes(k)));
+  // Les profils « remote » (joueurs en ligne venus avec leur propre profil) ne sont jamais enregistrés ici
+  const clean = o => { const c = Object.fromEntries(Object.entries(o).filter(([k]) => !VIEWS.includes(k))); if (c.people) c.people = Object.fromEntries(Object.entries(c.people).filter(([, pp]) => !pp.remote)); return c; };
   const save = () => { try { localStorage.setItem(LS, JSON.stringify(clean(store))); } catch { } };
   // Migration v0.6 : Football devient une sous-catégorie de Sport ; sélection par sous-catégories
   [0, 1].forEach(k => { const st = store.stats[k]; if (st && st.football) { const s = st.sport = st.sport || { pts: 0, pot: 0, n: 0 }; ['pts', 'pot', 'n'].forEach(x => s[x] += st.football[x]); delete st.football; }
@@ -372,16 +373,22 @@ if (typeof document !== 'undefined') (function () {
 
   // Enregistre une seule fois le résultat d'une question
   // Met à jour stats, profil, difficulté apprise et « déjà vues » pour le joueur de la case p (partagé avec le mode en ligne)
-  function applyResult(p, q, raw) {
+  // Ce que tout téléphone apprend d'un résultat : difficulté de la question et « déjà vue »
+  function learn(q, raw) {
     const r0 = store.qres[q.id] = store.qres[q.id] || { pts: 0, pot: 0, n: 0 };
     r0.pts += raw; r0.pot += pot(q); r0.n++;
-    const s = store.stats[p] = store.stats[p] || {}, c = s[q.cat] = s[q.cat] || { pts: 0, pot: 0, n: 0 };
-    c.pts += raw; c.pot += pot(q); c.n++;
-    const ss = store.subStats[p] = store.subStats[p] || {}, sc = ss[subKey(q)] = ss[subKey(q)] || { pts: 0, pot: 0, n: 0 };
-    sc.pts += raw; sc.pot += pot(q); sc.n++;
-    updateProf(store.prof, p, q, raw, pot(q));
-    store.seen[q.id] = (store.seen[q.id] || 0) + 1; save();
+    store.seen[q.id] = (store.seen[q.id] || 0) + 1;
   }
+  // Crédite un résultat au profil d'une personne (stats, sous-stats, niveau)
+  function credit(pid, q, raw) {
+    const pp = store.people[pid]; if (!pp) return;
+    const s = pp.stats = pp.stats || {}, c = s[q.cat] = s[q.cat] || { pts: 0, pot: 0, n: 0 };
+    c.pts += raw; c.pot += pot(q); c.n++;
+    const ss = pp.subStats = pp.subStats || {}, sc = ss[subKey(q)] = ss[subKey(q)] || { pts: 0, pot: 0, n: 0 };
+    sc.pts += raw; sc.pot += pot(q); sc.n++;
+    const w = { 0: pp.prof || newProf() }; updateProf(w, 0, q, raw, pot(q)); pp.prof = w[0];
+  }
+  function applyResult(p, q, raw) { learn(q, raw); credit(store.slot[p], q, raw); bindSlots(); }
   function record(t, raw, hit, items) {
     const bonus = 0;
     G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus });
@@ -526,5 +533,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { reportForm, bindReportForm, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { learn, credit, newProf, reportForm, bindReportForm, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();
