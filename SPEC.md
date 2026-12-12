@@ -36,6 +36,13 @@ Choix de l'utilisateur : adaptation « dans l'absolu » (un joueur fort sur un t
 - Difficulté d'une question : rang dans sa sous-catégorie (dans sa catégorie si moins de 8 questions).
 - Champ `lvl` (facile / moyenne / dure), cible 40/20/40.
 
+## Mode en ligne (v0.9)
+- Choix de l'utilisatrice : même pièce (réponses à voix haute), validation par le joueur suivant sur son téléphone, connexion pair à pair avec code de salle (pas de compte).
+- Technique : PeerJS 1.5.5 (MIT, `peerjs.min.js` embarqué) ; signalisation par le service cloud gratuit de PeerJS (0.peerjs.com, sans garantie de disponibilité) puis liaison WebRTC directe. Sur certains réseaux mobiles la liaison directe peut échouer.
+- L'hôte (téléphone qui crée la partie) garde profils, questions, stats et l'état de la partie ; il envoie à chaque téléphone ce qu'il doit voir. Celui qui répond ne reçoit pas le texte des réponses non trouvées (rangées floutées, triées par points, sans ordre alphabétique pour ne pas donner d'indice) ; la bombe n'apparaît que si elle est touchée. Le validateur voit tout ; s'il est déconnecté, l'hôte valide à sa place. Sons du chrono sur le téléphone du validateur seulement.
+- Salon : chacun choisit son profil (profils de l'hôte, nouvel invité, nouveau profil) ; l'hôte ordonne les joueurs et lance avec les réglages de son accueil. Fin : classement, revanche ou retour au salon. Reconnexion possible avec le même code.
+- Test : 3 navigateurs avec un PeerServer local (`?peer=127.0.0.1:9000`) : partie complète, aucune fuite des réponses vers celui qui répond, notes et stats enregistrées sur l'hôte. Non testé sur de vrais téléphones ni avec le service cloud (inaccessible depuis l'environnement de développement).
+
 ## Parties de 2 à 6 joueurs (v0.8)
 - Choix de l'utilisatrice : 2 à 6 joueurs, chacun son tour dans l'ordre affiché (A, B, C, A, B, C…), le joueur suivant tient le téléphone et valide.
 - Accueil : liste ordonnée des joueurs (↑ pour monter, ✕ pour retirer, « Ajouter un joueur »), profils enregistrés ou invités (« Invité 1 », « Invité 2 »…, non enregistrés, supprimés quand ils quittent la partie).

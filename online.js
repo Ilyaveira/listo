@@ -1,0 +1,286 @@
+/* =====================================================================
+   Listo ! — mode en ligne : chacun sur son téléphone, dans la même pièce.
+   Le téléphone qui crée la partie (l'hôte) garde les profils, les questions et les stats ;
+   les autres s'y connectent en pair à pair (PeerJS / WebRTC) avec un code de 4 lettres.
+   Celui qui répond voit sa liste floutée, sauf ce qu'il a trouvé ; le joueur suivant valide.
+   ===================================================================== */
+(function () {
+  const L = window.LISTO; if (!L) return;
+  const { $, $$, esc, store } = L;
+  const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', PREFIX = 'listo-';
+  let peer = null, O = null, tick = null, localEnd = 0, lastSec = null, lastEv = 0, lastKey = '';
+
+  // Serveur de signalisation : nuage PeerJS gratuit par défaut ; ?peer=hote:port pour un serveur local (tests)
+  const peerOpts = () => { const u = new URLSearchParams(location.search).get('peer'); if (!u) return { debug: 0 }; const [host, port] = u.split(':'); return { host, port: +port, path: '/', secure: false, debug: 0 }; };
+  const loadLib = () => window.Peer ? Promise.resolve() : new Promise((ok, ko) => { const s = document.createElement('script'); s.src = 'peerjs.min.js'; s.onload = ok; s.onerror = () => ko(new Error('lib')); document.head.appendChild(s); });
+  const myCid = () => { let c = localStorage.getItem('listo-cid'); if (!c) { c = 'c' + Math.random().toString(36).slice(2, 10); localStorage.setItem('listo-cid', c); } return c; };
+  const gen = () => Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
+  const stopTick = () => { clearInterval(tick); tick = null; };
+  function leave() { stopTick(); if (O && O.timer) clearInterval(O.timer); try { peer && peer.destroy(); } catch { } peer = null; O = null; L.keepAwake(false); L.home(); }
+
+  /* ---------- Écran d'entrée ---------- */
+  function menu(msg = '') {
+    stopTick();
+    L.view(`<h1>🌐 Partie en ligne</h1>
+      <p class="sub">Chacun joue sur son téléphone, dans la même pièce. Celui qui répond voit sa liste floutée ; le joueur suivant valide ce qu'il dit. Il faut du réseau sur tous les téléphones.</p>
+      ${msg ? `<div class="warnbox">${esc(msg)}</div>` : ''}
+      <section class="card"><h2>Créer</h2>
+        <p class="small">Ce téléphone garde les profils, les stats et les questions : il doit rester allumé, l'appli ouverte, jusqu'à la fin. La partie utilise les réglages de l'accueil (catégories, questions par joueur, chrono, difficulté).</p>
+        <button class="cta" id="oc">Créer une partie</button></section>
+      <section class="card"><h2>Rejoindre</h2>
+        <div class="row"><input type="text" id="ocode" maxlength="4" placeholder="Code (4 lettres)" autocomplete="off" style="text-transform:uppercase"><button class="cta" id="oj" style="flex:0 0 auto;width:auto">Rejoindre</button></div></section>
+      <button class="ghost" id="hm">Retour</button>`, 'online');
+    $('#oc').onclick = () => host();
+    $('#oj').onclick = () => { const c = $('#ocode').value.trim().toUpperCase(); if (c.length === 4) join(c); };
+    $('#hm').onclick = () => { leave(); };
+  }
+  const wait = txt => L.view(`<h1>🌐 Partie en ligne</h1><section class="card"><p class="center">${esc(txt)}</p></section><button class="ghost" id="hm">Annuler</button>`, 'online') || ($('#hm').onclick = leave);
+  const failMsg = e => e && e.message === 'lib' ? 'Impossible de charger le module en ligne : ouvre le jeu depuis son adresse web, avec du réseau.' : 'Connexion au service en ligne impossible (réseau ?). Réessaie.';
+
+  /* =================== HÔTE =================== */
+  function host() {
+    wait('Création de la partie…');
+    loadLib().then(() => {
+      const code = gen();
+      peer = new Peer(PREFIX + code, peerOpts());
+      O = { role: 'host', code, conns: {}, dev: {}, order: ['host'], phase: 'lobby', G: null, seq: 0 };
+      peer.on('open', () => { L.keepAwake(true); push(); });
+      peer.on('error', e => { if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } host(); } else if (O && O.phase === 'lobby' && !Object.keys(O.conns).length && e.type !== 'peer-unavailable') { menu(failMsg(e)); } });
+      peer.on('disconnected', () => { try { peer.reconnect(); } catch { } });
+      peer.on('connection', c => {
+        c.on('data', d => { if (d && d.t === 'hello' && d.cid) { O.conns[d.cid] = c; c.cid = d.cid; if (!O.order.includes(d.cid) && O.phase === 'lobby') O.order.push(d.cid); push(); } else if (c.cid) act(c.cid, d); });
+        c.on('close', () => { if (c.cid && O && O.conns[c.cid] === c) { delete O.conns[c.cid]; if (O.phase === 'lobby' && !O.dev[c.cid]) O.order = O.order.filter(x => x !== c.cid); push(); } });
+      });
+    }).catch(e => menu(failMsg(e)));
+  }
+  const online = cid => cid === 'host' || !!O.conns[cid];
+  const cidOf = id => Object.keys(O.dev).find(c => O.dev[c] === id);
+  const nameOf = id => (store.people[id] || {}).name || '?';
+  const turn = () => O.G.order[O.G.i];
+  const valIdx = () => (turn().p + 1) % O.G.N;
+  // Le validateur est le joueur suivant ; s'il est déconnecté, l'hôte valide à sa place
+  const canValidate = cid => { const vc = cidOf(O.G.players[valIdx()]); return cid === vc || (cid === 'host' && !online(vc)); };
+  const isAnswerer = cid => O.dev[cid] && O.dev[cid] === O.G.players[turn().p];
+
+  function act(cid, a) {
+    if (!O || !a || !a.t) return;
+    const G = O.G;
+    if (a.t === 'pick' && O.phase === 'lobby') {
+      let id = a.id;
+      if (id === '+') { const n = String(a.name || '').trim().slice(0, 16); if (!n) return; id = L.newId(); store.people[id] = { name: n }; }
+      else if (id === '__guest') { const used = Object.values(O.dev).map(x => store.people[x]).filter(pp => pp && pp.guest).map(pp => pp.name); let n = 1; while (used.includes('Invité ' + n)) n++; id = 'g' + L.newId(); store.people[id] = { name: 'Invité ' + n, guest: true }; }
+      else if (!store.people[id]) return;
+      if (Object.keys(O.dev).some(c => c !== cid && O.dev[c] === id)) return;   // déjà pris par un autre téléphone
+      const old = O.dev[cid]; O.dev[cid] = id;
+      if (old && old !== id && store.people[old] && store.people[old].guest) delete store.people[old];
+      L.save();
+    } else if (a.t === 'up' && cid === 'host' && O.phase === 'lobby') { const k = O.order.indexOf(a.c); if (k > 0) [O.order[k - 1], O.order[k]] = [O.order[k], O.order[k - 1]]; }
+    else if (a.t === 'start' && cid === 'host' && (O.phase === 'lobby' || O.phase === 'end')) { if (!startGame()) return; }
+    else if (a.t === 'lobby' && cid === 'host' && O.phase === 'end') O.phase = 'lobby';
+    else if (a.t === 'go' && O.phase === 'intro' && (isAnswerer(cid) || canValidate(cid) || cid === 'host')) {
+      G.items = L.itemsOf(turn().q); G.hit = []; G.end = Date.now() + store.prefs.seconds * 1000; O.phase = 'play';
+      clearInterval(O.timer); O.timer = setInterval(() => { if (O && O.phase === 'play' && Date.now() >= G.end) finish(); }, 200);
+    } else if (a.t === 'tap' && O.phase === 'play' && canValidate(cid)) {
+      const i = +a.i; if (!(i >= 0 && i < G.items.length)) return;
+      const on = !G.hit.includes(i); G.hit = on ? [...G.hit, i] : G.hit.filter(x => x !== i);
+      if (on && G.items[i].bomb) G.ev = { k: 'bomb', n: ++O.seq };
+      if (G.hit.filter(j => !G.items[j].bomb).length === 9) setTimeout(() => { if (O && O.phase === 'play') finish(); }, 400);
+    } else if (a.t === 'fin' && O.phase === 'play' && canValidate(cid)) { finish(); return; }
+    else if (a.t === 'rate' && (O.phase === 'review') && O.dev[cid] && G.players.includes(O.dev[cid])) {
+      const q = turn().q, r = store.ratings[q.id] = store.ratings[q.id] || {}, me = O.dev[cid];
+      r[me] === a.v ? delete r[me] : r[me] = a.v; L.save();
+    } else if (a.t === 'remove' && cid === 'host' && O.phase === 'review') { const id = turn().q.id; if (!store.removed.includes(id)) store.removed.push(id); L.save(); }
+    else if (a.t === 'next' && O.phase === 'review' && O.dev[cid] && G.players.includes(O.dev[cid]) || (a.t === 'next' && cid === 'host' && O.phase === 'review')) {
+      if (G.i === G.order.length - 1) O.phase = 'end'; else { G.i++; O.phase = 'intro'; }
+    } else return;
+    push();
+  }
+  function startGame() {
+    const ids = O.order.filter(c => O.dev[c]).map(c => O.dev[c]);
+    if (ids.length < 2) return false;
+    store.slot = ids; L.bindSlots();
+    const pf = store.prefs, N = ids.length, dmap = difficultyMap(L.data().questions, store.qres, store.ratings);
+    const r = pickRoundN(L.poolFor(pf.subs), store.seen, N, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
+    if (!r) { O.msg = `Pas assez de questions dans les catégories choisies (${N * pf.n} nécessaires).`; return true; }
+    O.msg = '';
+    const order = []; for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][i] });
+    O.G = { N, players: ids, order, i: 0, totals: Array(N).fill(0), pots: r.hands.map(h => h.reduce((s, q) => s + pot(q), 0)), results: [], dmap, hit: [], items: null, ev: null };
+    O.phase = 'intro'; return true;
+  }
+  function finish() {
+    const G = O.G; clearInterval(O.timer);
+    if (O.phase !== 'play') return;
+    const t = turn(), raw = G.hit.reduce((s, i) => s + G.items[i].p, 0);
+    G.totals[t.p] += raw; G.results.push({ p: t.p, q: t.q, raw });
+    L.applyResult(t.p, t.q, raw);
+    G.last = { raw, found: G.hit.filter(j => !G.items[j].bomb).length, boom: G.hit.some(j => G.items[j].bomb) };
+    O.phase = 'review'; push();
+  }
+  // État vu par chaque téléphone (la liste n'est envoyée en clair qu'au validateur)
+  function build(cid) {
+    const s = { phase: O.phase, code: O.code, isHost: cid === 'host', msg: O.msg || '', me: O.dev[cid] || null };
+    s.devices = O.order.map(c => ({ c, name: O.dev[c] ? nameOf(O.dev[c]) : null, on: online(c), mine: c === cid }));
+    if (O.phase === 'lobby') {
+      s.profiles = L.saved().map(([id, pp]) => ({ id, name: pp.name, taken: Object.keys(O.dev).some(c => c !== cid && O.dev[c] === id) }));
+      s.myGuest = s.me && store.people[s.me] && store.people[s.me].guest ? nameOf(s.me) : null;
+      const pf = store.prefs; s.settings = `${pf.n} question${pf.n > 1 ? 's' : ''} par joueur · chrono ${pf.seconds} s · ${pf.subs.length ? pf.subs.length + ' sous-catégories choisies' : 'toutes catégories'}`;
+      return s;
+    }
+    const G = O.G, t = turn(), k = G.players.indexOf(s.me), v = valIdx();
+    Object.assign(s, { players: G.players.map((id, j) => ({ name: nameOf(id), on: online(cidOf(id)) })), totals: G.totals, i: G.i, prog: G.order.map(o => o.p), p: t.p, v, myK: k });
+    s.role = O.phase === 'end' ? 'watch' : k === t.p ? 'answer' : canValidate(cid) ? 'validate' : 'watch';
+    s.cat = L.catLabel(t.q); s.q = t.q.q;
+    if (O.phase === 'intro') { const d = G.dmap[t.q.id] ?? 0.5; s.lvl = d < 0.34 ? '★☆☆ Question plutôt facile' : d < 0.67 ? '★★☆ Question moyenne' : '★★★ Question plutôt dure'; s.canGo = s.role !== 'watch' || cid === 'host'; s.secs = store.prefs.seconds; }
+    if (O.phase === 'play') {
+      s.left = Math.max(0, G.end - Date.now()); s.secs = store.prefs.seconds; s.ev = G.ev;
+      s.raw = G.hit.reduce((x, i) => x + G.items[i].p, 0); s.cnt = G.hit.filter(j => !G.items[j].bomb).length;
+      if (s.role === 'validate') s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) }));
+      else { s.found = G.hit.map(i => ({ t: G.items[i].t, p: G.items[i].p, bomb: G.items[i].bomb })); s.rest = G.items.filter((it, i) => !it.bomb && !G.hit.includes(i)).map(it => ({ p: it.p, n: Math.max(4, Math.min(14, it.t.length)) })).sort((a, b) => a.p - b.p); }
+    }
+    if (O.phase === 'review') {
+      s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) })); Object.assign(s, G.last);
+      s.pot = pot(t.q); s.note = t.q.note || ''; s.last = G.i === G.order.length - 1;
+      s.canNext = !!(s.me && G.players.includes(s.me)) || cid === 'host'; s.myRate = s.me ? (store.ratings[t.q.id] || {})[s.me] || null : null; s.removed = store.removed.includes(t.q.id);
+    }
+    if (O.phase === 'end') {
+      const T = G.totals; s.rank = [...Array(G.N).keys()].sort((a, b) => T[b] - T[a]).map(j => ({ k: j, pts: T[j], pot: G.pots[j], place: 1 + T.filter(x => x > T[j]).length }));
+      s.gap = Math.round(gapRatio(Math.max(...G.pots), Math.min(...G.pots)) * 1000) / 10;
+    }
+    return s;
+  }
+  function push() {
+    if (!O || O.role !== 'host') return;
+    for (const [cid, c] of Object.entries(O.conns)) { try { c.send({ t: 'state', s: build(cid) }); } catch { } }
+    render(build('host'));
+  }
+
+  /* =================== INVITÉ (téléphone qui rejoint) =================== */
+  function join(code) {
+    wait('Connexion à la partie ' + code + '…');
+    loadLib().then(() => {
+      peer = new Peer(undefined, peerOpts()); O = { role: 'guest', code, s: null };
+      const timeout = setTimeout(() => { if (O && !O.s) { try { peer.destroy(); } catch { } menu('Partie ' + code + ' introuvable : vérifie le code, et que le téléphone qui l’a créée a l’appli ouverte.'); } }, 12000);
+      peer.on('open', () => {
+        const c = peer.connect(PREFIX + code, { reliable: true }); O.conn = c;
+        c.on('open', () => { c.send({ t: 'hello', cid: myCid() }); L.keepAwake(true); });
+        c.on('data', d => { if (d && d.t === 'state') { clearTimeout(timeout); O.s = d.s; render(d.s); } });
+        c.on('close', () => { if (O && O.role === 'guest') lost(); });
+      });
+      peer.on('error', e => { clearTimeout(timeout); if (!O || O.role !== 'guest') return; if (e.type === 'peer-unavailable') menu('Partie ' + code + ' introuvable : vérifie le code.'); else if (O.s) lost(); else menu(failMsg(e)); });
+    }).catch(e => menu(failMsg(e)));
+  }
+  function lost() {
+    stopTick(); const code = O.code;
+    L.view(`<h1>🌐 Connexion perdue</h1><section class="card"><p>Le lien avec la partie ${esc(code)} est coupé (réseau, ou téléphone hôte en veille).</p>
+      <button class="cta" id="re">Se reconnecter</button></section><button class="ghost" id="hm">Quitter</button>`, 'online');
+    $('#re').onclick = () => { try { peer.destroy(); } catch { } join(code); };
+    $('#hm').onclick = leave;
+  }
+  const send = a => { if (!O) return; if (O.role === 'host') act('host', a); else if (O.conn && O.conn.open) O.conn.send(a); };
+
+  /* =================== AFFICHAGE (commun) =================== */
+  const C = k => L.COLORS[k];
+  const who = (s, k) => `<span class="who ${C(k)}">${esc(s.players[k].name)}</span>`;
+  const board = (s, turnK) => `<div class="score ${s.players.length > 3 ? 'many' : ''}">${s.players.map((p, k) => `<div class="${C(k)} ${turnK === k ? 'turn' : ''}"><span>${esc(p.name)}${p.on ? '' : ' ⚠️'}</span><big>${s.totals[k]}</big></div>`).join('')}</div>`;
+  const dots = s => `<div class="dots">${s.prog.map((p, i) => `<i class="${C(p)} ${i < s.i ? 'done' : i === s.i ? 'now' : ''}"></i>`).join('')}</div>`;
+  const tag = s => `<div class="otag">🌐 ${esc(s.code)}${s.isHost ? ' · hôte' : ''}</div>`;
+
+  function render(s) {
+    if (!s) return;
+    const key = s.phase + ':' + (s.i ?? '');
+    const stay = key === lastKey; lastKey = key;
+    if (s.phase !== 'play') { stopTick(); lastSec = null; }
+    if (s.phase === 'lobby') return lobby(s, stay);
+    if (s.phase === 'intro') return intro(s, stay);
+    if (s.phase === 'play') return play(s, stay);
+    if (s.phase === 'review') return review(s, stay);
+    if (s.phase === 'end') return end(s, stay);
+  }
+
+  function lobby(s, stay) {
+    const picks = s.profiles.map(p => `<option value="${p.id}" ${s.me === p.id ? 'selected' : ''} ${p.taken ? 'disabled' : ''}>${esc(p.name)}${p.taken ? ' (pris)' : ''}</option>`).join('');
+    const UP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+    const ready = s.devices.filter(d => d.name).length;
+    L.view(`${tag(s)}<h1>🌐 Salon</h1>
+      <section class="card center"><p class="small">Code de la partie, à taper sur les autres téléphones (Accueil › 🌐 › Rejoindre)</p><div class="bigcode">${esc(s.code)}</div></section>
+      <section class="card"><h2>Mon profil</h2>
+        <select id="opick"><option value="" ${s.me ? '' : 'selected'} disabled>— choisis ton profil —</option>${picks}${s.myGuest ? `<option value="${s.me}" selected>👤 ${esc(s.myGuest)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select></section>
+      <section class="card"><div class="head"><h2>Joueurs</h2><span class="small">dans l'ordre de jeu</span></div>
+        ${s.devices.map((d, k) => `<div class="prow"><i class="dot ${C(k)}"></i><span class="pname">${d.name ? esc(d.name) : '<span class="mut">choisit son profil…</span>'}${d.mine ? ' <span class="mut small">(toi)</span>' : ''}${d.on ? '' : ' <span class="small">⚠️ déconnecté</span>'}</span>${s.isHost && k ? `<button class="ib" data-up="${esc(d.c)}" aria-label="Monter">${UP}</button>` : ''}</div>`).join('')}
+        ${s.isHost ? `<p class="small">${esc(s.settings)} (réglages de l'accueil).</p>` : ''}</section>
+      ${s.msg ? `<div class="warnbox">${esc(s.msg)}</div>` : ''}
+      ${s.isHost ? `<button class="cta" id="ogo" ${ready < 2 ? 'disabled' : ''}>▶ Lancer la partie (${ready} joueur${ready > 1 ? 's' : ''})</button>` : `<p class="sub center">En attente du lancement par le téléphone hôte…</p>`}
+      <button class="ghost" id="oq">${s.isHost ? 'Fermer la partie' : 'Quitter'}</button>`, 'online lobby', stay);
+    $('#opick').onchange = e => { let id = e.target.value; if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim(); if (!n) return render(s); send({ t: 'pick', id: '+', name: n }); } else send({ t: 'pick', id }); };
+    $$('[data-up]').forEach(b => b.onclick = () => send({ t: 'up', c: b.dataset.up }));
+    if ($('#ogo')) $('#ogo').onclick = () => { L.audio(); send({ t: 'start' }); };
+    $('#oq').onclick = () => { if (!s.isHost || confirm('Fermer la partie pour tout le monde ?')) leave(); };
+  }
+
+  function intro(s, stay) {
+    const me = s.myK, role = s.role, v = s.v;
+    const line = role === 'answer' ? `<b>C'est à toi de répondre !</b> ${who(s, v)} valide.` : role === 'validate' ? `${who(s, s.p)} répond · <b>c'est toi qui valides</b> : tu verras toutes les réponses.` : `${who(s, s.p)} répond · ${who(s, v)} valide.`;
+    L.view(`${tag(s)}${dots(s)}<section class="card">${board(s, s.p)}</section>
+      <section class="card turncard ${C(s.p)}"><div class="cat">${s.cat}</div><p class="q">${esc(s.q)}</p><p class="roles">${line}</p><p class="hbadge">${esc(s.lvl)}</p>
+        ${s.canGo ? `<button class="cta big" id="ogo">▶ Jouer · ${s.secs} s</button>` : '<p class="small center">Le chrono démarre quand celui qui répond ou qui valide appuie sur Jouer.</p>'}</section>`, 'online intro', stay);
+    if ($('#ogo')) $('#ogo').onclick = () => { L.audio(); send({ t: 'go' }); };
+  }
+
+  function play(s, stay) {
+    const R = 52, CIRC = 2 * Math.PI * R, val = s.role === 'validate', ans = s.role === 'answer';
+    localEnd = Date.now() + s.left;
+    let list;
+    if (val) list = `<div id="olist" class="list">${s.items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>`;
+    else list = `<div class="list">${s.found.map(it => `<div class="ans hit ${it.bomb ? 'bomb' : ''}"><span>${it.bomb ? '💣 ' : '✔ '}${esc(it.t)}</span><b>${it.bomb ? '−5' : '+' + it.p}</b></div>`).join('')}${s.rest.map(it => `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}</div>`;
+    const head = val ? `Tu valides : touche ce que dit ${who(s, s.p)}` : ans ? 'À toi ! Dis tes réponses à voix haute' : `${who(s, s.p)} répond · ${who(s, s.v)} valide`;
+    L.view(`${tag(s)}${dots(s)}<section class="card playcard">
+        <div class="playhead"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><b id="tm">${Math.ceil(s.left / 1000)}</b></div>
+          <div class="pq"><div class="cat">${s.cat}</div><p class="q sm">${esc(s.q)}</p></div></div>
+        <p class="small center">${head}</p>${list}
+        <div class="playfoot"><span class="live"><b>${s.raw}</b> pt · ${s.cnt}/9</span>${val ? '<button id="ofin" class="sec">Terminer</button>' : ''}</div>
+      </section>`, 'online play', stay);
+    if (val) { $('#olist').onclick = e => { const b = e.target.closest('.ans'); if (!b) return; const i = +b.dataset.i, on = !b.classList.contains('hit'), it = s.items[i]; b.classList.toggle('hit', on); if (on) { L.floatText(b, it.bomb ? '−5' : '+' + it.p, it.bomb); if (it.bomb) { L.SFX.bomb(); L.buzz([80, 40, 80]); } else { L.SFX.hit(it.p); L.buzz(15); } } send({ t: 'tap', i }); }; $('#ofin').onclick = () => send({ t: 'fin' }); }
+    // bombe : effet une seule fois sur le téléphone de celui qui répond
+    if (s.ev && s.ev.n !== lastEv) { lastEv = s.ev.n; if (ans) { L.SFX.bomb(); L.buzz([80, 40, 80]); const a = document.getElementById('app'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); } }
+    if (!tick) tick = setInterval(() => {
+      const left = Math.max(0, localEnd - Date.now()), sec = Math.ceil(left / 1000), tm = $('#tm'), rg = $('#rg'); if (!tm) return;
+      tm.textContent = sec; rg.style.strokeDashoffset = CIRC * (1 - left / (s.secs * 1000));
+      if (sec !== lastSec) { lastSec = sec; const ring = $('.ring'); if (sec <= 10 && ring) ring.classList.add('hot');
+        if (val) { if (sec === 0) L.SFX.zero(); else if (sec <= 3) L.SFX.last(); else if (sec <= 10) L.SFX.tick(); } }
+    }, 100);
+  }
+
+  function review(s, stay) {
+    const inGame = s.myK >= 0;
+    L.view(`${tag(s)}${dots(s)}<section class="card">${board(s, -1)}</section>
+      <section class="card"><div class="verdict ${s.raw >= s.pot * 0.6 ? 'good' : s.raw <= 0 ? 'bad' : ''}"><big>${s.raw > 0 ? '+' : ''}${s.raw}</big><span>${esc(s.players[s.p].name)} · ${s.found}/9 trouvées${s.boom ? ' · 💣' : ''} · ${s.pot} pts possibles</span></div>
+        <p class="small center">${esc(s.q)}</p>
+        <div class="list">${s.items.map(it => `<div class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        ${s.note ? `<p class="small">ℹ️ ${esc(s.note)}</p>` : ''}
+        ${inGame ? `<p class="small">Difficulté ressentie (facultatif)</p><div class="rate" id="orate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${s.myRate === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+        ${s.isHost ? `<button class="danger" id="orm" ${s.removed ? 'disabled' : ''}>${s.removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>` : ''}
+      </section>
+      ${s.canNext ? `<button class="cta" id="onx">${s.last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>` : ''}`, 'online review', stay);
+    if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (b) send({ t: 'rate', v: b.dataset.v }); };
+    if ($('#orm')) $('#orm').onclick = () => { if (confirm('Retirer définitivement cette question ?')) send({ t: 'remove' }); };
+    if ($('#onx')) $('#onx').onclick = () => send({ t: 'next' });
+  }
+
+  function end(s, stay) {
+    const top = s.rank[0].pts, winners = s.rank.filter(r => r.pts === top), win = winners.length === 1 ? winners[0].k : -1;
+    const title = win >= 0 ? `${esc(s.players[win].name)} gagne !` : winners.length === s.players.length ? 'Égalité !' : `Égalité : ${winners.map(r => esc(s.players[r.k].name)).join(' et ')} !`;
+    L.view(`${tag(s)}<div class="trophy">${win < 0 ? '🤝' : '🏆'}</div><h1 class="center">${title}</h1>
+      <section class="card">${board(s, win)}
+        <table><tr><th></th><th></th><th>Points</th><th>Possibles</th><th>Réussite</th></tr>
+        ${s.rank.map(r => `<tr><td>${['🥇', '🥈', '🥉'][r.place - 1] || r.place}</td><td>${who(s, r.k)}</td><td>${r.pts}</td><td>${r.pot}</td><td>${Math.round(100 * r.pts / r.pot)} %</td></tr>`).join('')}</table>
+        <p class="small">Écart des points possibles (max / min) : ${s.gap} %.</p></section>
+      ${s.isHost ? '<button class="cta" id="oag">🔁 Revanche</button><button class="sec" id="olb">Retour au salon</button>' : '<p class="sub center">L’hôte peut relancer une revanche.</p>'}
+      <button class="ghost" id="oq">${s.isHost ? 'Fermer la partie' : 'Quitter'}</button>`, 'online end', stay);
+    if (!stay && win >= 0) { L.SFX.win(); L.confetti(); }
+    if ($('#oag')) $('#oag').onclick = () => send({ t: 'start' });
+    if ($('#olb')) $('#olb').onclick = () => send({ t: 'lobby' });
+    $('#oq').onclick = () => { if (!s.isHost || confirm('Fermer la partie pour tout le monde ?')) leave(); };
+  }
+
+  L.online = () => menu();
+})();

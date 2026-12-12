@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.8.0 (15)';
+  const APP_V = '0.9.0 (16)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -238,7 +238,8 @@ if (typeof document !== 'undefined') (function () {
       </section>
       ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
       <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
-      <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>`, 'home', stay);
+      <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>
+      <button class="sec" id="onl">🌐 Jouer en ligne, chacun sur son téléphone</button>`, 'home', stay);
     const readNames = () => { };
     $$('.prow select').forEach(sel => sel.onchange = e => {
       const k = +sel.dataset.k; let id = e.target.value;
@@ -269,6 +270,7 @@ if (typeof document !== 'undefined') (function () {
     $('#go').onclick = () => { readNames(); audio(); startRound(); };
     $('#st').onclick = () => { readNames(); stats(); };
     $('#dt').onclick = () => { readNames(); data(); };
+    $('#onl').onclick = () => window.LISTO.online();
   }
   function handicapStatus() {
     return `Aujourd'hui : ${store.slot.map((_, k) => `${P(k)} ${Math.round(confidenceOf(store.prof, k) * 100)} %`).join(', ')}.`;
@@ -347,16 +349,21 @@ if (typeof document !== 'undefined') (function () {
   }
 
   // Enregistre une seule fois le résultat d'une question
+  // Met à jour stats, profil, difficulté apprise et « déjà vues » pour le joueur de la case p (partagé avec le mode en ligne)
+  function applyResult(p, q, raw) {
+    const r0 = store.qres[q.id] = store.qres[q.id] || { pts: 0, pot: 0, n: 0 };
+    r0.pts += raw; r0.pot += pot(q); r0.n++;
+    const s = store.stats[p] = store.stats[p] || {}, c = s[q.cat] = s[q.cat] || { pts: 0, pot: 0, n: 0 };
+    c.pts += raw; c.pot += pot(q); c.n++;
+    const ss = store.subStats[p] = store.subStats[p] || {}, sc = ss[subKey(q)] = ss[subKey(q)] || { pts: 0, pot: 0, n: 0 };
+    sc.pts += raw; sc.pot += pot(q); sc.n++;
+    updateProf(store.prof, p, q, raw, pot(q));
+    store.seen[q.id] = (store.seen[q.id] || 0) + 1; save();
+  }
   function record(t, raw, hit, items) {
-    const bonus = 0, r0 = store.qres[t.q.id] = store.qres[t.q.id] || { pts: 0, pot: 0, n: 0 };
-    r0.pts += raw; r0.pot += pot(t.q); r0.n++;
+    const bonus = 0;
     G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus });
-    const s = store.stats[t.p] = store.stats[t.p] || {}, c = s[t.q.cat] = s[t.q.cat] || { pts: 0, pot: 0, n: 0 };
-    c.pts += raw; c.pot += pot(t.q); c.n++;
-    const ss = store.subStats[t.p] = store.subStats[t.p] || {}, sc = ss[subKey(t.q)] = ss[subKey(t.q)] || { pts: 0, pot: 0, n: 0 };
-    sc.pts += raw; sc.pot += pot(t.q); sc.n++;
-    updateProf(store.prof, t.p, t.q, raw, pot(t.q));
-    store.seen[t.q.id] = (store.seen[t.q.id] || 0) + 1; save();
+    applyResult(t.p, t.q, raw);
     review(t, items, hit, raw, bonus, false);
   }
 
@@ -488,4 +495,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
+  window.LISTO = { store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

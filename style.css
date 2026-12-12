@@ -132,3 +132,7 @@ button.sm{width:auto;padding:6px 10px;font-size:13px;margin:0}
 .ib{width:40px;height:40px;padding:0;border-radius:12px;background:#f3f0fb;color:var(--ink);display:grid;place-items:center;flex:0 0 auto}.ib0{width:40px;flex:0 0 auto}
 .score.many{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.score.many div{padding:5px}.score.many big{font-size:22px}.score.many div span{font-size:12px}
 .hscroll{overflow-x:auto;margin-top:8px}#ssel{margin-bottom:4px}
+.otag{display:inline-block;font-size:12px;font-weight:700;color:#ddd6fe;background:rgba(255,255,255,.1);border-radius:999px;padding:3px 10px;margin:0 0 8px}
+.bigcode{font:800 52px/1.1 ui-monospace,monospace;letter-spacing:10px;color:var(--pri);margin:4px 0}
+.pname{flex:1;font-weight:700}
+.ans.veil{color:var(--mut)}.blur{filter:blur(5px);letter-spacing:1px;user-select:none}
