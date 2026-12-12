@@ -98,3 +98,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 1. 2e passe de vérification avec Wikipédia (1 174 questions non sourcées).
 2. Questions d'actualité, à renouveler.
 3. Choisir l'hébergement et tester l'installation sur Android.
+
+## v0.9.3 — Compte rendu pour Claude (notes + signalements de chacun)
+
+- `store.journal['qid|auteur'] = {qid, by, rate?, kinds?, comment?, bomb?, at, sent}` : chaque note de difficulté et chaque signalement est journalisé **avec le nom de son auteur** (hors ligne : le joueur noté sur la ligne ; signalement hors ligne : les joueurs de la partie ; en ligne : le profil de l'appareil qui note/signale). Les anciens `fixes` sont repris une fois comme « (signalement antérieur) ».
+- Fin de partie (un téléphone et en ligne, sur chaque appareil) : carte « 📮 Retours pour Claude » → bouton « 📋 Copier le compte rendu de la partie » (questions jouées, score de chacun, notes nominatives, signalements).
+- Données › « 📮 Retours pour Claude » : badge « N à envoyer », 3 étapes (Copier → coller dans la conversation avec Claude → « C’est envoyé »). Seules les nouveautés non envoyées sont copiées ; « Recopier tout l’historique » reste possible ; ticket GitHub (public) en option.

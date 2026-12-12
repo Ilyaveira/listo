@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.2 (18)';
+  const APP_V = '0.9.3 (19)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -304,7 +304,43 @@ if (typeof document !== 'undefined') (function () {
     $('#fxs').onclick = () => onSave({ kinds: $$('#rk .chip.on').map(b => b.dataset.kind), comment: $('#fxc').value.trim(), bomb: $('#fxb') ? $('#fxb').value.trim() : undefined });
   };
   // Enregistre (ou fusionne) un signalement sur la question
-  function saveReport(q, r, by) {
+  // Journal des retours pour Claude : une entrée par (question, personne), marquée « envoyée » ou non
+  store.journal = store.journal || {};
+  if (!Object.keys(store.journal).length) Object.entries(store.fixes).forEach(([id, f]) => { if ((f.kinds || []).length || f.comment || f.bomb) store.journal[id + '|(avant)'] = { qid: id, by: '(signalement antérieur)', kinds: f.kinds || [], comment: f.comment || '', bomb: f.bomb || '', at: f.at, sent: false }; });
+  const RATE_NAME = { easy: 'Facile', ok: 'Normale', hard: 'Dure' };
+  function fb(qid, by, patch) {
+    const k = qid + '|' + by, e = Object.assign({ qid, by }, store.journal[k] || {}, patch, { at: new Date().toISOString(), sent: false });
+    ['rate', 'comment', 'bomb'].forEach(f => { if (!e[f]) delete e[f]; }); if (!e.kinds || !e.kinds.length) delete e.kinds;
+    if (!e.rate && !e.kinds && !e.comment && !e.bomb) delete store.journal[k]; else store.journal[k] = e;
+    save();
+  }
+  // Texte lisible (à coller dans la conversation) : regroupé par question
+  function feedbackText(title, entries, results = [], names = []) {
+    const qs = DATA.questions, byId = id => qs.find(x => x.id === id) || { q: '(question absente de cette version)', forbidden: { t: '?' } };
+    const ids = [...new Set([...results.map(r => r.q.id), ...entries.map(e => e.qid)])];
+    const lines = [`${title} — ${new Date().toISOString().slice(0, 10)} — Listo ${APP_V}`];
+    if (names.length) lines.push('Joueurs : ' + names.join(', '));
+    lines.push(`${entries.filter(e => e.rate).length} notes · ${entries.filter(e => e.kinds || e.comment || e.bomb).length} signalements`, '');
+    ids.forEach(id => {
+      const q = byId(id); lines.push(`[${id}] ${q.q}`);
+      results.filter(r => r.q.id === id).forEach(r => lines.push(`- Jouée par ${r.name} : ${r.raw} pts / ${pot(q)} possibles${r.found != null ? `, ${r.found}/9 trouvées${r.boom ? ', bombe touchée' : ''}` : ''}`));
+      const es = entries.filter(e => e.qid === id), rates = es.filter(e => e.rate);
+      if (rates.length) lines.push('- Notes : ' + rates.map(e => `${e.by} = ${RATE_NAME[e.rate] || e.rate}`).join(' ; '));
+      es.filter(e => e.kinds || e.comment || e.bomb).forEach(e => lines.push(`- Signalement (${e.by}) : ${(e.kinds || []).map(kindName).join(' ; ') || 'non précisé'}${e.comment ? ` — « ${e.comment.replace(/\n/g, ' / ')} »` : ''}${e.bomb ? ` — bombe proposée : ${e.bomb} (actuelle : ${q.forbidden.t})` : ''}`));
+      lines.push('');
+    });
+    return lines.join('\n').trim();
+  }
+  function copyText(t) {
+    const ok = () => alert('Copié ✔\n\nOuvre ta conversation avec Claude et colle le texte (appui long › Coller).');
+    if (navigator.clipboard && window.isSecureContext !== false) navigator.clipboard.writeText(t).then(ok, () => prompt('Copie ce texte :', t)); else prompt('Copie ce texte :', t);
+  }
+  const feedbackCard = (n, idCopy) => `<section class="card fbcard"><h2>📮 Retours pour Claude</h2>
+      <p class="small">${n.notes} note${n.notes > 1 ? 's' : ''} · ${n.reps} signalement${n.reps > 1 ? 's' : ''} pendant cette partie. Le compte rendu liste aussi les questions jouées et les scores.</p>
+      <button class="sec" id="${idCopy}">📋 Copier le compte rendu de la partie</button>
+      <p class="small">Puis colle-le dans ta conversation avec Claude. Tout reste aussi dans 🗂️ Données › Retours pour Claude.</p></section>`;
+  function saveReport(q, r, by, jby) {
+    fb(q.id, jby || by || '?', { kinds: r.kinds, comment: r.comment, bomb: r.bomb || '' });
     const old = store.fixes[q.id] || {}, bomb = r.bomb !== undefined ? r.bomb : old.bomb || '';
     const comment = by ? [old.comment, r.comment ? `${by} : ${r.comment}` : ''].filter(Boolean).join('\n') : r.comment;
     const kinds = by ? [...new Set([...(old.kinds || []), ...r.kinds])] : r.kinds;
@@ -391,7 +427,8 @@ if (typeof document !== 'undefined') (function () {
   function applyResult(p, q, raw) { learn(q, raw); credit(store.slot[p], q, raw); bindSlots(); }
   function record(t, raw, hit, items) {
     const bonus = 0;
-    G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus });
+    const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb);
+    G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus, found, boom, name: store.players[t.p] });
     applyResult(t.p, t.q, raw);
     review(t, items, hit, raw, bonus, false);
   }
@@ -420,12 +457,16 @@ if (typeof document !== 'undefined') (function () {
       <button class="cta" id="nx">${last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>`, 'review');
     if (raw > 0 && !open && raw >= pot(t.q) * 0.6) SFX.win();
     const again = () => review(t, items, hit, raw, bonus, true);
-    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = store.slot[box.dataset.k], r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); again(); });
-    bindReportForm(r => { saveReport(t.q, r); items[items.length - 1].t = bombOf(t.q); again(); });
+    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = store.slot[box.dataset.k], r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); fb(t.q.id, store.people[k].name, { rate: r[k] || '' }); again(); });
+    bindReportForm(r => { saveReport(t.q, r, null, store.players.join(' / ')); items[items.length - 1].t = bombOf(t.q); again(); });
     $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(t.q.id); save(); again(); } };
     $('#nx').onclick = () => { if (last) roundEnd(); else { G.i++; intro(); } };
   }
 
+  function gameFb() {
+    const ids = new Set(G.results.map(r => r.q.id)), es = Object.values(store.journal).filter(e => ids.has(e.qid));
+    return { n: { notes: es.filter(e => e.rate).length, reps: es.filter(e => e.kinds || e.comment || e.bomb).length }, text: feedbackText('Compte rendu de partie (un téléphone)', es, G.results, store.players) };
+  }
   function roundEnd() {
     const N = G.N, T = G.totals, rank = [...Array(N).keys()].sort((a, b) => T[b] - T[a]);
     const top = T[rank[0]], winners = rank.filter(k => T[k] === top), win = winners.length === 1 ? winners[0] : -1;
@@ -443,7 +484,9 @@ if (typeof document !== 'undefined') (function () {
       <section class="card"><h2>Détail</h2>
         <table>${G.results.map(r => `<tr><td><i class="dot ${COLORS[r.p]}"></i>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.raw}${r.bonus ? `+${r.bonus}` : ''}</td></tr>`).join('')}</table>
       </section>
+      ${feedbackCard(gameFb().n, 'rcopy')}
       <button class="cta" id="again">🔁 Revanche</button><button class="ghost" id="hm">Accueil</button>`, 'end');
+    $('#rcopy').onclick = () => copyText(gameFb().text);
     if (win >= 0) { SFX.win(); confetti(); }
     $('#again').onclick = startRound; $('#hm').onclick = home;
   }
@@ -480,16 +523,21 @@ if (typeof document !== 'undefined') (function () {
   /* ---------- Données ---------- */
   function data() {
     const rated = Object.keys(store.ratings).length, fixed = Object.keys(store.fixes).length;
+    const all = Object.values(store.journal), unsent = all.filter(e => !e.sent), sentN = all.length - unsent.length, bombs = Object.values(store.fixes).filter(f => f.bomb).length;
     view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone. Version de l'appli : ${APP_V}</p>
       <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} signalées · ${DATA.questions.length} questions dans la base.</p>
         <p class="small" id="pst"></p></section>
-      <section class="card"><h2>⚑ Signalements (${fixed})</h2>
-        ${fixed ? `<div class="reps">${Object.entries(store.fixes).map(([id, f]) => { const q = DATA.questions.find(x => x.id === id) || { q: id }; return `<div class="repi"><b>${esc(q.q)}</b><br><span class="small">${(f.kinds || []).map(kindName).map(esc).join(' · ')}${f.bomb ? ` · bombe remplacée par « ${esc(f.bomb)} »` : ''}</span>${f.comment ? `<br><span class="small">${esc(f.comment).replace(/\n/g, '<br>')}</span>` : ''}</div>`; }).join('')}</div>
-        <p class="small">Pour que je corrige la base : envoie-les-moi, en copiant le texte dans notre conversation, ou en les publiant sur GitHub (dépôt public : visible par tous).</p>
-        <button class="cta" id="rcp">📋 Copier les signalements</button>
-        <button class="sec" id="rgh">Envoyer sur GitHub</button>
-        <button class="danger" id="rclr">Effacer les signalements envoyés</button>` : '<p class="small">Aucun signalement. Après une question : « Noter · signaler · retirer ».</p>'}</section>
-      <section class="card">
+      <section class="card fbcard"><h2>📮 Retours pour Claude ${unsent.length ? `<span class="badge">${unsent.length} à envoyer</span>` : ''}</h2>
+        <p class="small">Vos notes de difficulté et vos signalements, avec le nom de chacun, pour que Claude corrige et améliore les questions.</p>
+        ${unsent.length ? `<ol class="steps"><li>Appuie sur <b>Copier</b>.</li><li>Ouvre ta conversation avec Claude et <b>colle</b> le texte (appui long › Coller), puis envoie.</li><li>Reviens ici et appuie sur <b>C’est envoyé</b> : la prochaine copie ne contiendra que les nouveautés.</li></ol>
+        <button class="cta" id="rcp">📋 Copier (${unsent.filter(e => e.rate).length} notes · ${unsent.filter(e => e.kinds || e.comment || e.bomb).length} signalements)</button>
+        <button class="sec" id="rsent">✔ C’est envoyé</button>
+        <details class="more"><summary>Voir le détail · autres options</summary><pre class="fbtext">${esc(feedbackText('Retours', unsent))}</pre>
+          <button class="sec" id="rgh">Publier sur GitHub à la place (dépôt public : visible par tous)</button></details>`
+        : `<p class="small">✔ Rien de nouveau à envoyer. Après une question : « Noter · signaler · retirer » (un téléphone) ou « ⚑ Signaler » (en ligne).</p>`}
+        ${sentN ? `<button class="ghost sm" id="rall">Recopier tout l’historique (${sentN} déjà envoyés)</button>` : ''}
+        ${bombs ? `<p class="small">${bombs} bombe${bombs > 1 ? 's' : ''} remplacée${bombs > 1 ? 's' : ''} sur ce téléphone. <button class="ghost sm" id="rclr">Annuler les remplacements</button></p>` : ''}
+      </section>
       <section class="card"><h2>Profils enregistrés</h2>
         ${saved().map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
         <p class="small">Un profil en jeu (choisi à l'accueil) ne peut pas être supprimé. Pour ajouter un profil : « ＋ Nouveau profil… » dans la liste des joueurs de l'accueil. L'invité n'est pas enregistré : il repart de zéro à chaque fois qu'on le choisit.</p></section>
@@ -508,14 +556,12 @@ if (typeof document !== 'undefined') (function () {
     if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(ok => { const e = $('#pst'); if (e) e.textContent = ok ? '🔒 Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.' : '⚠️ Stockage non protégé : pensez à sauvegarder de temps en temps.'; });
     $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[b.dataset.ren], n = (prompt('Nouveau nom', pp.name) || '').trim().slice(0, 16); if (n) { pp.name = n; bindSlots(); data(); } });
     $$('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (confirm(`Supprimer ${store.people[id].name} et tout son profil ?`)) { delete store.people[id]; Object.values(store.ratings).forEach(r => delete r[id]); bindSlots(); data(); } });
-    const reportText = () => 'Signalements Listo (' + new Date().toISOString().slice(0, 10) + ', version ' + APP_V + ')\n\n' + Object.entries(store.fixes).map(([id, f]) => { const q = DATA.questions.find(x => x.id === id) || { q: '?' };
-      return `[${id}] ${q.q}\n- Problème : ${(f.kinds || []).map(kindName).join(' ; ') || '(non précisé)'}${f.bomb ? `\n- Bombe proposée : ${f.bomb} (actuelle : ${f.original})` : ''}${f.comment ? `\n- Précisions : ${f.comment.replace(/\n/g, ' / ')}` : ''}`; }).join('\n\n');
-    if ($('#rcp')) {
-      $('#rcp').onclick = () => { const t = reportText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('Copié ! Colle-le dans la conversation avec Claude.'), () => prompt('Copie ce texte :', t)); };
-      $('#rgh').onclick = () => { const t = reportText(), body = t.length > 6000 ? t.slice(0, 6000) + '\n…(tronqué : copier le reste à la main)' : t;
-        window.open('https://github.com/Ilyaveira/listo/issues/new?title=' + encodeURIComponent('Signalements ' + new Date().toISOString().slice(0, 10)) + '&body=' + encodeURIComponent(body), '_blank'); };
-      $('#rclr').onclick = () => { if (confirm('Effacer tous les signalements ? (les bombes remplacées reviennent à l’original)')) { store.fixes = {}; save(); data(); } };
-    }
+    if ($('#rcp')) $('#rcp').onclick = () => copyText(feedbackText('Retours Listo', unsent));
+    if ($('#rsent')) $('#rsent').onclick = () => { if (confirm('Marquer ces retours comme envoyés à Claude ?')) { unsent.forEach(e => e.sent = true); save(); data(); } };
+    if ($('#rall')) $('#rall').onclick = () => copyText(feedbackText('Retours Listo (historique complet)', all));
+    if ($('#rgh')) $('#rgh').onclick = () => { const t = feedbackText('Retours Listo', unsent), body = t.length > 6000 ? t.slice(0, 6000) + '\n…(tronqué : copier le reste à la main)' : t;
+      window.open('https://github.com/Ilyaveira/listo/issues/new?title=' + encodeURIComponent('Retours ' + new Date().toISOString().slice(0, 10)) + '&body=' + encodeURIComponent(body), '_blank'); };
+    if ($('#rclr')) $('#rclr').onclick = () => { if (confirm('Remettre les bombes d’origine sur ce téléphone ? (les retours restent)')) { Object.values(store.fixes).forEach(f => f.bomb = ''); save(); data(); } };
     $('#im').onclick = () => $('#imf').click();
     $('#imf').onchange = e => {
       const f = e.target.files[0]; if (!f) return;
@@ -533,5 +579,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { learn, credit, newProf, reportForm, bindReportForm, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

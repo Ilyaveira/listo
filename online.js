@@ -93,7 +93,7 @@
     } else if (a.t === 'fin' && O.phase === 'play' && canValidate(cid)) { finish(); return; }
     else if (a.t === 'rate' && (O.phase === 'review') && O.dev[cid] && G.players.includes(O.dev[cid])) {
       const q = turn().q, r = store.ratings[q.id] = store.ratings[q.id] || {}, me = O.dev[cid];
-      r[me] === a.v ? delete r[me] : r[me] = a.v; L.save();
+      r[me] === a.v ? delete r[me] : r[me] = a.v; L.save(); L.fb(q.id, nameOf(me), { rate: r[me] || '' });
     } else if (a.t === 'report' && O.phase === 'review' && Array.isArray(a.kinds)) {
       const by = O.dev[cid] ? nameOf(O.dev[cid]) : 'Spectateur';
       L.saveReport(turn().q, { kinds: a.kinds.filter(k => typeof k === 'string').slice(0, 6), comment: String(a.comment || '').slice(0, 600), bomb: cid === 'host' && typeof a.bomb === 'string' ? a.bomb.slice(0, 60) : undefined }, by);
@@ -120,7 +120,8 @@
     const G = O.G; clearInterval(O.timer);
     if (O.phase !== 'play') return;
     const t = turn(), raw = G.hit.reduce((s, i) => s + G.items[i].p, 0);
-    G.totals[t.p] += raw; G.results.push({ p: t.p, q: t.q, raw });
+    const found = G.hit.filter(j => !G.items[j].bomb).length, boom = G.hit.some(j => G.items[j].bomb);
+    G.totals[t.p] += raw; G.results.push({ p: t.p, q: t.q, raw, found, boom, name: nameOf(G.players[t.p]) });
     L.applyResult(t.p, t.q, raw);
     const owner = G.players[t.p];
     for (const [c, conn] of Object.entries(O.conns)) { try { conn.send({ t: 'res', qid: t.q.id, raw, mine: O.dev[c] === owner }); } catch { } }
@@ -156,6 +157,9 @@
     if (O.phase === 'end') {
       const T = G.totals; s.rank = [...Array(G.N).keys()].sort((a, b) => T[b] - T[a]).map(j => ({ k: j, pts: T[j], pot: G.pots[j], place: 1 + T.filter(x => x > T[j]).length }));
       s.gap = Math.round(gapRatio(Math.max(...G.pots), Math.min(...G.pots)) * 1000) / 10;
+      const ids = new Set(G.results.map(r => r.q.id)), es = Object.values(store.journal).filter(e => ids.has(e.qid));
+      s.fbN = { notes: es.filter(e => e.rate).length, reps: es.filter(e => e.kinds || e.comment || e.bomb).length };
+      s.fbText = L.feedbackText(`Compte rendu de partie en ligne (hôte : ${nameOf(O.dev.host) || '?'})`, es, G.results, G.players.map(nameOf));
     }
     return s;
   }
@@ -289,8 +293,9 @@
       </section>
       ${s.canNext ? `<button class="cta" id="onx">${s.last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>` : ''}`, 'online review', stay);
     if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (!b) return; send({ t: 'rate', v: b.dataset.v });
-      const pid = localStorage.getItem('listo-mypid'); if (!s.isHost && pid && store.people[pid] && s.qid) { const r = store.ratings[s.qid] = store.ratings[s.qid] || {}; r[pid] === b.dataset.v ? delete r[pid] : r[pid] = b.dataset.v; L.save(); } };
-    L.bindReportForm(r => { send({ t: 'report', kinds: r.kinds, comment: r.comment, bomb: r.bomb }); $('details.more').open = false; });
+      const pid = localStorage.getItem('listo-mypid'); if (!s.isHost && pid && store.people[pid] && s.qid) { const r = store.ratings[s.qid] = store.ratings[s.qid] || {}; r[pid] === b.dataset.v ? delete r[pid] : r[pid] = b.dataset.v; L.save(); L.fb(s.qid, store.people[pid].name, { rate: r[pid] || '' }); } };
+    L.bindReportForm(r => { send({ t: 'report', kinds: r.kinds, comment: r.comment, bomb: r.bomb });
+      const pid = localStorage.getItem('listo-mypid'); if (!s.isHost && pid && store.people[pid]) L.fb(s.qid, store.people[pid].name, { kinds: r.kinds, comment: r.comment }); $('details.more').open = false; });
     $('details.more').ontoggle = e => { if (!e.target.open && pendingReview) review(pendingReview, true); };
     if ($('#orm')) $('#orm').onclick = () => { if (confirm('Retirer définitivement cette question ?')) send({ t: 'remove' }); };
     if ($('#onx')) $('#onx').onclick = () => send({ t: 'next' });
@@ -304,9 +309,11 @@
         <table><tr><th></th><th></th><th>Points</th><th>Possibles</th><th>Réussite</th></tr>
         ${s.rank.map(r => `<tr><td>${['🥇', '🥈', '🥉'][r.place - 1] || r.place}</td><td>${who(s, r.k)}</td><td>${r.pts}</td><td>${r.pot}</td><td>${Math.round(100 * r.pts / r.pot)} %</td></tr>`).join('')}</table>
         <p class="small">Écart des points possibles (max / min) : ${s.gap} %.</p></section>
+      ${L.feedbackCard(s.fbN, 'ofb')}
       ${s.isHost ? '<button class="cta" id="oag">🔁 Revanche</button><button class="sec" id="olb">Retour au salon</button>' : '<p class="sub center">L’hôte peut relancer une revanche.</p>'}
       <button class="ghost" id="oq">${s.isHost ? 'Fermer la partie' : 'Quitter'}</button>`, 'online end', stay);
     if (!stay && win >= 0) { L.SFX.win(); L.confetti(); }
+    $('#ofb').onclick = () => L.copyText(s.fbText);
     if ($('#oag')) $('#oag').onclick = () => send({ t: 'start' });
     if ($('#olb')) $('#olb').onclick = () => send({ t: 'lobby' });
     $('#oq').onclick = () => { if (!s.isHost || confirm('Fermer la partie pour tout le monde ?')) leave(); };
