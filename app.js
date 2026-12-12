@@ -98,7 +98,10 @@ if (typeof document !== 'undefined') (function () {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const defaults = () => ({ players: ['Joueur 1', 'Joueur 2'], seen: {}, removed: [], ratings: {}, stats: {}, fixes: {}, prof: {}, qres: {}, subStats: {}, prefs: { subs: [], n: 5, seconds: 60, sound: true, hcap: 'normal' } });
   const store = (() => { const d = defaults(); try { const s = JSON.parse(localStorage.getItem(LS)) || {}; return Object.assign(d, s, { prefs: Object.assign(d.prefs, s.prefs || {}) }); } catch { return d; } })();
-  const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch { } };
+  // Les données par joueur vivent dans store.people[id] ; stats/subStats/prof/players sont des vues par case (0 = gauche, 1 = droite), non sauvegardées.
+  const VIEWS = ['players', 'stats', 'subStats', 'prof'];
+  const clean = o => Object.fromEntries(Object.entries(o).filter(([k]) => !VIEWS.includes(k)));
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(clean(store))); } catch { } };
   // Migration v0.6 : Football devient une sous-catégorie de Sport ; sélection par sous-catégories
   [0, 1].forEach(k => { const st = store.stats[k]; if (st && st.football) { const s = st.sport = st.sport || { pts: 0, pot: 0, n: 0 }; ['pts', 'pot', 'n'].forEach(x => s[x] += st.football[x]); delete st.football; }
     const pc = ((store.prof[k] || {}).cats) || {}; if (pc.football) { const s = pc.sport = pc.sport || { pts: 0, pot: 0, n: 0 }; ['pts', 'pot', 'n'].forEach(x => s[x] += pc.football[x]); delete pc.football; } });
@@ -108,6 +111,24 @@ if (typeof document !== 'undefined') (function () {
     const pr = store.prof[k] = store.prof[k] || { all: { pts: 0, pot: 0, n: 0 }, cats: {} };
     pr.cats[cat] = { pts: s.pts, pot: s.pot, n: s.n }; pr.all.pts += s.pts; pr.all.pot += s.pot; pr.all.n += s.n;
   }));
+  // Migration v0.7 : profils nommés (avant, le profil suivait la case gauche/droite)
+  if (!store.people) {
+    store.people = {}; store.slot = ['j1', 'j2'];
+    [0, 1].forEach(k => { store.people['j' + (k + 1)] = { name: store.players[k] || 'Joueur ' + (k + 1), stats: store.stats[k] || {}, subStats: store.subStats[k] || {}, prof: store.prof[k] || null }; });
+    Object.values(store.ratings).forEach(r => ['0', '1'].forEach(k => { if (k in r) { r['j' + (+k + 1)] = r[k]; delete r[k]; } }));
+  }
+  const newProf = () => ({ all: { pts: 0, pot: 0, n: 0 }, cats: {}, subs: {} });
+  const newId = () => 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+  function bindSlots() {
+    store.slot = (store.slot || []).filter(id => store.people[id]);
+    for (const id of Object.keys(store.people)) if (store.slot.length < 2 && !store.slot.includes(id)) store.slot.push(id);
+    while (store.slot.length < 2) { const id = newId(); store.people[id] = { name: 'Joueur ' + (store.slot.length + 1) }; store.slot.push(id); }
+    store.players = []; store.stats = {}; store.subStats = {}; store.prof = {};
+    store.slot.forEach((id, k) => { const pp = store.people[id]; pp.stats = pp.stats || {}; pp.subStats = pp.subStats || {}; pp.prof = pp.prof || newProf();
+      store.players[k] = pp.name; store.stats[k] = pp.stats; store.subStats[k] = pp.subStats; store.prof[k] = pp.prof; });
+    save();
+  }
+  bindSlots();
   let DATA = null, G = null, timer = null, wake = null;
   let openCat = null;
   const COLORS = ['p0', 'p1'];
@@ -166,8 +187,7 @@ if (typeof document !== 'undefined') (function () {
       <header class="hero"><div class="logo"><svg width="64" height="64" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
       <section class="card">
         <div class="row">
-          <div><label class="f"><i class="dot p0"></i>Joueur 1</label><input type="text" id="p0" value="${P(0)}" maxlength="16"></div>
-          <div><label class="f"><i class="dot p1"></i>Joueur 2</label><input type="text" id="p1" value="${P(1)}" maxlength="16"></div>
+          ${[0, 1].map(k => `<div><label class="f"><i class="dot p${k}"></i>${k ? 'À droite' : 'À gauche'}</label><select id="p${k}">${Object.entries(store.people).map(([id, pp]) => `<option value="${id}" ${store.slot[k] === id ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}<option value="+">＋ Nouveau joueur…</option></select></div>`).join('<button class="swap" id="sw" aria-label="Inverser les places"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>')}
         </div>
       </section>
       <section class="card">
@@ -189,7 +209,14 @@ if (typeof document !== 'undefined') (function () {
       ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
       <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
       <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>`, 'home');
-    const readNames = () => { store.players = [$('#p0').value.trim() || 'Joueur 1', $('#p1').value.trim() || 'Joueur 2']; save(); };
+    const readNames = () => { };
+    [0, 1].forEach(k => $('#p' + k).onchange = e => {
+      let id = e.target.value;
+      if (id === '+') { const n = (prompt('Nom du nouveau joueur') || '').trim().slice(0, 16); if (!n) return home(); id = newId(); store.people[id] = { name: n }; }
+      if (store.slot[1 - k] === id) store.slot[1 - k] = store.slot[k];
+      store.slot[k] = id; bindSlots(); home();
+    });
+    $('#sw').onclick = () => { store.slot.reverse(); bindSlots(); home(); };
     $$('.stepper').forEach(s => s.onclick = e => {
       const b = e.target.closest('.st'); if (!b) return; const id = s.dataset.id, d = +b.dataset.d;
       if (id === 'n') pf.n = Math.max(1, Math.min(10, pf.n + d)); else pf.seconds = Math.max(15, Math.min(180, pf.seconds + d * 15));
@@ -303,7 +330,7 @@ if (typeof document !== 'undefined') (function () {
   function review(t, items, hit, raw, bonus, open) {
     const last = G.i === G.order.length - 1, fx = store.fixes[t.q.id] || {}, removed = store.removed.includes(t.q.id);
     const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb);
-    const rateRow = k => { const cur = (store.ratings[t.q.id] || {})[k]; return `<div class="rl">${who(k)}<div class="rate" data-k="${k}">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`; };
+    const rateRow = k => { const cur = (store.ratings[t.q.id] || {})[store.slot[k]]; return `<div class="rl">${who(k)}<div class="rate" data-k="${k}">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`; };
     view(`
       ${progress()}
       <section class="card">${scoreBoard(-1)}</section>
@@ -330,7 +357,7 @@ if (typeof document !== 'undefined') (function () {
       <button class="cta" id="nx">${last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>`, 'review');
     if (raw > 0 && !open && raw >= pot(t.q) * 0.6) SFX.win();
     const again = () => review(t, items, hit, raw, bonus, true);
-    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = box.dataset.k, r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); again(); });
+    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = store.slot[box.dataset.k], r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); again(); });
     $('#fxs').onclick = () => { const bomb = $('#fxb').value.trim(), comment = $('#fxc').value.trim(); if (bomb || comment) store.fixes[t.q.id] = { bomb, comment, at: new Date().toISOString(), original: t.q.forbidden.t }; else delete store.fixes[t.q.id]; save(); items[items.length - 1].t = bomb || t.q.forbidden.t; again(); };
     $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(t.q.id); save(); again(); } };
     $('#nx').onclick = () => { if (last) roundEnd(); else { G.i++; intro(); } };
@@ -387,7 +414,11 @@ if (typeof document !== 'undefined') (function () {
     const rated = Object.keys(store.ratings).length, fixed = Object.keys(store.fixes).length;
     view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone.</p>
       <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} corrigées · ${DATA.questions.length} questions dans la base.</p>
-        <p class="small" id="pst"></p>
+        <p class="small" id="pst"></p></section>
+      <section class="card"><h2>Joueurs</h2>
+        ${Object.entries(store.people).map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
+        <p class="small">Un joueur en jeu (choisi à l'accueil) ne peut pas être supprimé.</p></section>
+      <section class="card">
         <button class="cta" id="ex">Sauvegarder tout (profils, stats, notes, corrections)</button>
         <button class="sec" id="im">Restaurer une sauvegarde</button><input type="file" id="imf" accept="application/json,.json" hidden>
         <button class="sec" id="rs" ${store.removed.length ? '' : 'disabled'}>Remettre les questions retirées</button>
@@ -396,25 +427,27 @@ if (typeof document !== 'undefined') (function () {
       <button class="ghost" id="hm">Retour</button>`, 'data');
     $('#ex').onclick = () => {
       const fixes = Object.fromEntries(Object.entries(store.fixes).map(([id, f]) => [id, { ...f, question: (DATA.questions.find(q => q.id === id) || {}).q }]));
-      const blob = new Blob([JSON.stringify({ app: 'listo', exportedAt: new Date().toISOString(), ...store, fixes }, null, 2)], { type: 'application/json' });
+      const blob = new Blob([JSON.stringify({ app: 'listo', exportedAt: new Date().toISOString(), ...clean(store), fixes }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'listo-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
     };
     if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(ok => { const e = $('#pst'); if (e) e.textContent = ok ? '🔒 Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.' : '⚠️ Stockage non protégé : pensez à sauvegarder de temps en temps.'; });
+    $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[b.dataset.ren], n = (prompt('Nouveau nom', pp.name) || '').trim().slice(0, 16); if (n) { pp.name = n; bindSlots(); data(); } });
+    $$('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (confirm(`Supprimer ${store.people[id].name} et tout son profil ?`)) { delete store.people[id]; Object.values(store.ratings).forEach(r => delete r[id]); bindSlots(); data(); } });
     $('#im').onclick = () => $('#imf').click();
     $('#imf').onchange = e => {
       const f = e.target.files[0]; if (!f) return;
       f.text().then(t => {
         let d; try { d = JSON.parse(t); } catch { return alert('Fichier illisible.'); }
-        if (!d || typeof d !== 'object' || !d.prof || !d.stats) return alert('Ce fichier n’est pas une sauvegarde complète de Listo.');
+        if (!d || typeof d !== 'object' || !(d.people || (d.prof && d.stats))) return alert('Ce fichier n’est pas une sauvegarde complète de Listo.');
         if (!confirm('Remplacer les profils, stats, notes et corrections de ce téléphone par ceux de la sauvegarde du ' + String(d.exportedAt || '?').slice(0, 10) + ' ?')) return;
         delete d.app; delete d.exportedAt;
         for (const id in d.fixes || {}) delete d.fixes[id].question;
-        Object.assign(store, d); save(); location.reload();
+        try { localStorage.setItem(LS, JSON.stringify(d)); } catch { return alert('Restauration impossible (stockage plein ?).'); } location.reload();
       });
     };
     $('#rs').onclick = () => { store.removed = []; save(); data(); };
     $('#sn').onclick = () => { if (confirm('Les questions déjà vues pourront revenir.')) { store.seen = {}; save(); data(); } };
-    $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { store.prof = {}; store.qres = {}; save(); data(); } };
+    $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
 })();
