@@ -1,4 +1,4 @@
-# Neuf — spec v0.1
+# Listo ! (ex-Neuf) — spec
 
 Jeu de quiz à deux sur un seul téléphone : 9 réponses « prévues » par question, 1 réponse piège à −5.
 

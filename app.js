@@ -162,7 +162,7 @@ if (typeof document !== 'undefined') (function () {
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = 2 * pf.n;
     view(`
-      <header class="hero"><div class="logo">9</div><div><h1>Neuf</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+      <header class="hero"><div class="logo">9</div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
       <section class="card">
         <div class="row">
           <div><label class="f"><i class="dot p0"></i>Joueur 1</label><input type="text" id="p0" value="${P(0)}" maxlength="16"></div>
@@ -394,7 +394,7 @@ if (typeof document !== 'undefined') (function () {
     $('#ex').onclick = () => {
       const fixes = Object.fromEntries(Object.entries(store.fixes).map(([id, f]) => [id, { ...f, question: (DATA.questions.find(q => q.id === id) || {}).q }]));
       const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), players: store.players, removed: store.removed, ratings: store.ratings, fixes, stats: store.stats, prof: store.prof, seen: store.seen }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'neuf-notes.json'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'listo-notes.json'; a.click();
     };
     $('#rs').onclick = () => { store.removed = []; save(); data(); };
     $('#sn').onclick = () => { if (confirm('Les questions déjà vues pourront revenir.')) { store.seen = {}; save(); data(); } };

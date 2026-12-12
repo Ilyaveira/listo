@@ -1,4 +1,4 @@
-# Neuf
+# Listo !
 
 Jeu de questions en duo, sur un seul téléphone : chaque question attend 9 réponses précises (1, 2 ou 5 points selon la difficulté) et cache une réponse « bombe » qui coûte −5.
 
@@ -9,5 +9,5 @@ Jeu de questions en duo, sur un seul téléphone : chaque question attend 9 rép
 - Noter, corriger ou retirer une question depuis le jeu ; stats par joueur et par thème
 - Application web installable (PWA), hors ligne, sans publicité
 
-Mise à jour des questions : remplacer `questions.json`, puis incrémenter la version `neuf-vN` dans `sw.js` pour que les téléphones récupèrent la mise à jour.
+Mise à jour des questions : remplacer `questions.json`, puis incrémenter la version `listo-vN` dans `sw.js` pour que les téléphones récupèrent la mise à jour.
 Règles détaillées et limites : `SPEC.md`.
