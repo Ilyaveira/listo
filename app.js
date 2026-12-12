@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.0 (16)';
+  const APP_V = '0.9.1 (17)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -289,6 +289,28 @@ if (typeof document !== 'undefined') (function () {
   const progress = () => `<div class="dots">${G.order.map((o, i) => `<i class="${COLORS[o.p]} ${i < G.i ? 'done' : i === G.i ? 'now' : ''}"></i>`).join('')}</div>`;
   const scoreBoard = turn => `<div class="score ${G.N > 3 ? 'many' : ''}">${G.totals.map((_, k) => `<div class="${COLORS[k]} ${turn === k ? 'turn' : ''}"><span>${P(k)}</span><big data-k="${k}">${G.totals[k]}</big></div>`).join('')}</div>`;
   const bombOf = q => (store.fixes[q.id] || {}).bomb || q.forbidden.t;
+  // Types de signalement : chacun vise une partie distincte de la question
+  const KINDS = [['question', 'Question ambiguë ou mal formulée'], ['wrong', 'Une réponse attendue est fausse'], ['missing', 'Une bonne réponse importante manque'], ['points', 'Points (1/2/5) mal répartis'], ['bomb', 'Bombe fausse, contestable ou pas tentante'], ['other', 'Autre']];
+  const kindName = k => (KINDS.find(x => x[0] === k) || [k, k])[1];
+  const reportForm = (fx, withBomb) => `<div class="fix"><p class="small"><b>⚑ Signaler un problème</b> (je corrigerai la base à partir de vos signalements)</p>
+      <div class="chips" id="rk">${KINDS.map(([k, l]) => `<button class="chip ${(fx.kinds || []).includes(k) ? 'on' : ''}" data-kind="${k}">${l}</button>`).join('')}</div>
+      <label class="f">Précisions (quelle réponse, pourquoi, source si vous en avez une)</label>
+      <textarea id="fxc" rows="3" maxlength="600">${esc(fx.comment || '')}</textarea>
+      ${withBomb ? `<label class="f">Bombe de remplacement (facultatif, appliquée tout de suite sur ce téléphone)</label><input type="text" id="fxb" maxlength="60" value="${esc(fx.bomb || '')}" placeholder="ex. une erreur tentante">` : ''}
+      <button class="sec" id="fxs">${fx.at ? '✔ Signalement enregistré · mettre à jour' : 'Enregistrer le signalement'}</button></div>`;
+  const bindReportForm = onSave => {
+    $('#rk').onclick = e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); };
+    $('#fxs').onclick = () => onSave({ kinds: $$('#rk .chip.on').map(b => b.dataset.kind), comment: $('#fxc').value.trim(), bomb: $('#fxb') ? $('#fxb').value.trim() : undefined });
+  };
+  // Enregistre (ou fusionne) un signalement sur la question
+  function saveReport(q, r, by) {
+    const old = store.fixes[q.id] || {}, bomb = r.bomb !== undefined ? r.bomb : old.bomb || '';
+    const comment = by ? [old.comment, r.comment ? `${by} : ${r.comment}` : ''].filter(Boolean).join('\n') : r.comment;
+    const kinds = by ? [...new Set([...(old.kinds || []), ...r.kinds])] : r.kinds;
+    if (!bomb && !comment && !kinds.length) { delete store.fixes[q.id]; save(); return; }
+    store.fixes[q.id] = { kinds, comment, bomb, at: new Date().toISOString(), original: q.forbidden.t };
+    save();
+  }
   const itemsOf = q => [...q.answers.map(a => ({ t: a.t, p: a.p, bomb: false })).sort((a, b) => a.t.localeCompare(b.t, 'fr', { sensitivity: 'base' })), { t: bombOf(q), p: -5, bomb: true }];
 
   function intro() {
@@ -382,15 +404,9 @@ if (typeof document !== 'undefined') (function () {
         <p class="small center">${esc(t.q.q)}</p>
         <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
         ${t.q.note ? `<p class="small">ℹ️ ${esc(t.q.note)}</p>` : ''}
-        <details class="more" ${open ? 'open' : ''}><summary>Noter · corriger · retirer</summary>
+        <details class="more" ${open ? 'open' : ''}><summary>Noter · signaler · retirer</summary>
           <p class="small">Difficulté ressentie (facultatif, chacun peut noter)</p>${G.totals.map((_, k) => rateRow(k)).join('')}
-          <div class="fix">
-            <label class="f">Bombe de remplacement (appliquée tout de suite sur ce téléphone)</label>
-            <input type="text" id="fxb" maxlength="60" value="${esc(fx.bomb || '')}" placeholder="ex. une erreur tentante">
-            <label class="f">Remarque (bombe absurde, réponse fausse, points mal répartis…)</label>
-            <textarea id="fxc" rows="2" maxlength="400">${esc(fx.comment || '')}</textarea>
-            <button class="sec" id="fxs">${fx.bomb || fx.comment ? '✔ Correction enregistrée · mettre à jour' : 'Enregistrer la correction'}</button>
-          </div>
+          ${reportForm(fx, true)}
           <button class="danger" id="rm" ${removed ? 'disabled' : ''}>${removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>
         </details>
       </section>
@@ -398,7 +414,7 @@ if (typeof document !== 'undefined') (function () {
     if (raw > 0 && !open && raw >= pot(t.q) * 0.6) SFX.win();
     const again = () => review(t, items, hit, raw, bonus, true);
     $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = store.slot[box.dataset.k], r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); again(); });
-    $('#fxs').onclick = () => { const bomb = $('#fxb').value.trim(), comment = $('#fxc').value.trim(); if (bomb || comment) store.fixes[t.q.id] = { bomb, comment, at: new Date().toISOString(), original: t.q.forbidden.t }; else delete store.fixes[t.q.id]; save(); items[items.length - 1].t = bomb || t.q.forbidden.t; again(); };
+    bindReportForm(r => { saveReport(t.q, r); items[items.length - 1].t = bombOf(t.q); again(); });
     $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(t.q.id); save(); again(); } };
     $('#nx').onclick = () => { if (last) roundEnd(); else { G.i++; intro(); } };
   }
@@ -458,8 +474,15 @@ if (typeof document !== 'undefined') (function () {
   function data() {
     const rated = Object.keys(store.ratings).length, fixed = Object.keys(store.fixes).length;
     view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone. Version de l'appli : ${APP_V}</p>
-      <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} corrigées · ${DATA.questions.length} questions dans la base.</p>
+      <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} signalées · ${DATA.questions.length} questions dans la base.</p>
         <p class="small" id="pst"></p></section>
+      <section class="card"><h2>⚑ Signalements (${fixed})</h2>
+        ${fixed ? `<div class="reps">${Object.entries(store.fixes).map(([id, f]) => { const q = DATA.questions.find(x => x.id === id) || { q: id }; return `<div class="repi"><b>${esc(q.q)}</b><br><span class="small">${(f.kinds || []).map(kindName).map(esc).join(' · ')}${f.bomb ? ` · bombe remplacée par « ${esc(f.bomb)} »` : ''}</span>${f.comment ? `<br><span class="small">${esc(f.comment).replace(/\n/g, '<br>')}</span>` : ''}</div>`; }).join('')}</div>
+        <p class="small">Pour que je corrige la base : envoie-les-moi, en copiant le texte dans notre conversation, ou en les publiant sur GitHub (dépôt public : visible par tous).</p>
+        <button class="cta" id="rcp">📋 Copier les signalements</button>
+        <button class="sec" id="rgh">Envoyer sur GitHub</button>
+        <button class="danger" id="rclr">Effacer les signalements envoyés</button>` : '<p class="small">Aucun signalement. Après une question : « Noter · signaler · retirer ».</p>'}</section>
+      <section class="card">
       <section class="card"><h2>Profils enregistrés</h2>
         ${saved().map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
         <p class="small">Un profil en jeu (choisi à l'accueil) ne peut pas être supprimé. Pour ajouter un profil : « ＋ Nouveau profil… » dans la liste des joueurs de l'accueil. L'invité n'est pas enregistré : il repart de zéro à chaque fois qu'on le choisit.</p></section>
@@ -478,6 +501,14 @@ if (typeof document !== 'undefined') (function () {
     if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(ok => { const e = $('#pst'); if (e) e.textContent = ok ? '🔒 Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.' : '⚠️ Stockage non protégé : pensez à sauvegarder de temps en temps.'; });
     $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[b.dataset.ren], n = (prompt('Nouveau nom', pp.name) || '').trim().slice(0, 16); if (n) { pp.name = n; bindSlots(); data(); } });
     $$('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (confirm(`Supprimer ${store.people[id].name} et tout son profil ?`)) { delete store.people[id]; Object.values(store.ratings).forEach(r => delete r[id]); bindSlots(); data(); } });
+    const reportText = () => 'Signalements Listo (' + new Date().toISOString().slice(0, 10) + ', version ' + APP_V + ')\n\n' + Object.entries(store.fixes).map(([id, f]) => { const q = DATA.questions.find(x => x.id === id) || { q: '?' };
+      return `[${id}] ${q.q}\n- Problème : ${(f.kinds || []).map(kindName).join(' ; ') || '(non précisé)'}${f.bomb ? `\n- Bombe proposée : ${f.bomb} (actuelle : ${f.original})` : ''}${f.comment ? `\n- Précisions : ${f.comment.replace(/\n/g, ' / ')}` : ''}`; }).join('\n\n');
+    if ($('#rcp')) {
+      $('#rcp').onclick = () => { const t = reportText(); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => alert('Copié ! Colle-le dans la conversation avec Claude.'), () => prompt('Copie ce texte :', t)); };
+      $('#rgh').onclick = () => { const t = reportText(), body = t.length > 6000 ? t.slice(0, 6000) + '\n…(tronqué : copier le reste à la main)' : t;
+        window.open('https://github.com/Ilyaveira/listo/issues/new?title=' + encodeURIComponent('Signalements ' + new Date().toISOString().slice(0, 10)) + '&body=' + encodeURIComponent(body), '_blank'); };
+      $('#rclr').onclick = () => { if (confirm('Effacer tous les signalements ? (les bombes remplacées reviennent à l’original)')) { store.fixes = {}; save(); data(); } };
+    }
     $('#im').onclick = () => $('#imf').click();
     $('#imf').onchange = e => {
       const f = e.target.files[0]; if (!f) return;
@@ -495,5 +526,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { reportForm, bindReportForm, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

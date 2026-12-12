@@ -89,6 +89,10 @@
     else if (a.t === 'rate' && (O.phase === 'review') && O.dev[cid] && G.players.includes(O.dev[cid])) {
       const q = turn().q, r = store.ratings[q.id] = store.ratings[q.id] || {}, me = O.dev[cid];
       r[me] === a.v ? delete r[me] : r[me] = a.v; L.save();
+    } else if (a.t === 'report' && O.phase === 'review' && Array.isArray(a.kinds)) {
+      const by = O.dev[cid] ? nameOf(O.dev[cid]) : 'Spectateur';
+      L.saveReport(turn().q, { kinds: a.kinds.filter(k => typeof k === 'string').slice(0, 6), comment: String(a.comment || '').slice(0, 600), bomb: cid === 'host' && typeof a.bomb === 'string' ? a.bomb.slice(0, 60) : undefined }, by);
+      O.reported = O.reported || {}; O.reported[cid + ':' + G.i] = true;
     } else if (a.t === 'remove' && cid === 'host' && O.phase === 'review') { const id = turn().q.id; if (!store.removed.includes(id)) store.removed.push(id); L.save(); }
     else if (a.t === 'next' && O.phase === 'review' && O.dev[cid] && G.players.includes(O.dev[cid]) || (a.t === 'next' && cid === 'host' && O.phase === 'review')) {
       if (G.i === G.order.length - 1) O.phase = 'end'; else { G.i++; O.phase = 'intro'; }
@@ -140,7 +144,7 @@
     if (O.phase === 'review') {
       s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) })); Object.assign(s, G.last);
       s.pot = pot(t.q); s.note = t.q.note || ''; s.last = G.i === G.order.length - 1;
-      s.canNext = !!(s.me && G.players.includes(s.me)) || cid === 'host'; s.myRate = s.me ? (store.ratings[t.q.id] || {})[s.me] || null : null; s.removed = store.removed.includes(t.q.id);
+      s.canNext = !!(s.me && G.players.includes(s.me)) || cid === 'host'; s.reported = !!(O.reported && O.reported[cid + ':' + G.i]); s.myRate = s.me ? (store.ratings[t.q.id] || {})[s.me] || null : null; s.removed = store.removed.includes(t.q.id);
     }
     if (O.phase === 'end') {
       const T = G.totals; s.rank = [...Array(G.N).keys()].sort((a, b) => T[b] - T[a]).map(j => ({ k: j, pts: T[j], pot: G.pots[j], place: 1 + T.filter(x => x > T[j]).length }));
@@ -250,7 +254,12 @@
     }, 100);
   }
 
+  let pendingReview = null;
   function review(s, stay) {
+    // formulaire de signalement ouvert : on ne redessine pas (sinon la saisie serait perdue) ; mise à jour à la fermeture
+    const open = $('details.more');
+    if (stay && open && open.open) { pendingReview = s; return; }
+    pendingReview = null;
     const inGame = s.myK >= 0;
     L.view(`${tag(s)}${dots(s)}<section class="card">${board(s, -1)}</section>
       <section class="card"><div class="verdict ${s.raw >= s.pot * 0.6 ? 'good' : s.raw <= 0 ? 'bad' : ''}"><big>${s.raw > 0 ? '+' : ''}${s.raw}</big><span>${esc(s.players[s.p].name)} · ${s.found}/9 trouvées${s.boom ? ' · 💣' : ''} · ${s.pot} pts possibles</span></div>
@@ -258,10 +267,13 @@
         <div class="list">${s.items.map(it => `<div class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
         ${s.note ? `<p class="small">ℹ️ ${esc(s.note)}</p>` : ''}
         ${inGame ? `<p class="small">Difficulté ressentie (facultatif)</p><div class="rate" id="orate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${s.myRate === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+        <details class="more"><summary>⚑ Signaler un problème${s.reported ? ' · ✔ envoyé' : ''}</summary>${L.reportForm({}, s.isHost)}</details>
         ${s.isHost ? `<button class="danger" id="orm" ${s.removed ? 'disabled' : ''}>${s.removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>` : ''}
       </section>
       ${s.canNext ? `<button class="cta" id="onx">${s.last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>` : ''}`, 'online review', stay);
     if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (b) send({ t: 'rate', v: b.dataset.v }); };
+    L.bindReportForm(r => { send({ t: 'report', kinds: r.kinds, comment: r.comment, bomb: r.bomb }); $('details.more').open = false; });
+    $('details.more').ontoggle = e => { if (!e.target.open && pendingReview) review(pendingReview, true); };
     if ($('#orm')) $('#orm').onclick = () => { if (confirm('Retirer définitivement cette question ?')) send({ t: 'remove' }); };
     if ($('#onx')) $('#onx').onclick = () => send({ t: 'next' });
   }

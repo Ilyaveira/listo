@@ -136,3 +136,5 @@ button.sm{width:auto;padding:6px 10px;font-size:13px;margin:0}
 .bigcode{font:800 52px/1.1 ui-monospace,monospace;letter-spacing:10px;color:var(--pri);margin:4px 0}
 .pname{flex:1;font-weight:700}
 .ans.veil{color:var(--mut)}.blur{filter:blur(5px);letter-spacing:1px;user-select:none}
+.reps{max-height:340px;overflow:auto;margin:6px 0 10px}.repi{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+#rk{margin:4px 0 8px}#rk .chip{font-size:13px}
