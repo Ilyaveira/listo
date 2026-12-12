@@ -179,11 +179,12 @@ if (typeof document !== 'undefined') (function () {
   const poolFor = subs => DATA.questions.filter(q => TX()[q.cat] && !store.removed.includes(q.id) && (!subs.length || subs.includes(subKey(q))));
   const P = k => esc(store.players[k]);
   const who = k => `<span class="who ${COLORS[k]}">${P(k)}</span>`;
-  const view = (html, cls = '') => { $$('.confetti,.float').forEach(e => e.remove()); $app.className = cls; $app.innerHTML = html; window.scrollTo(0, 0); };
+  // stay = mise à jour sur place (réglages de l'accueil) : ni animation d'entrée ni retour en haut de page
+  const view = (html, cls = '', stay = false) => { const y = window.scrollY; $$('.confetti,.float').forEach(e => e.remove()); $app.className = cls + (stay ? ' still' : ''); $app.innerHTML = html; window.scrollTo(0, stay ? y : 0); };
   const stepper = (id, val, unit) => `<div class="stepper" data-id="${id}"><button class="st" data-d="-1">−</button><span><b id="${id}">${val}</b> ${unit}</span><button class="st" data-d="1">+</button></div>`;
 
   /* ---------- Accueil ---------- */
-  function home() {
+  function home(stay = false) {
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = 2 * pf.n;
     view(`
@@ -211,32 +212,32 @@ if (typeof document !== 'undefined') (function () {
       </section>
       ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
       <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
-      <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>`, 'home');
+      <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>`, 'home', stay);
     const readNames = () => { };
     [0, 1].forEach(k => $('#p' + k).onchange = e => {
       let id = e.target.value;
-      if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim().slice(0, 16); if (!n) return home(); id = newId(); store.people[id] = { name: n }; }
+      if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim().slice(0, 16); if (!n) return home(true); id = newId(); store.people[id] = { name: n }; }
       if (id === GUEST && store.slot[k] !== GUEST && store.slot[1 - k] !== GUEST) store.people[GUEST] = { name: 'Invité', guest: true }; // invité : repart de zéro à chaque fois qu'on le choisit
       if (store.slot[1 - k] === id) store.slot[1 - k] = store.slot[k];
-      store.slot[k] = id; bindSlots(); home();
+      store.slot[k] = id; bindSlots(); home(true);
     });
-    $('#sw').onclick = () => { store.slot.reverse(); bindSlots(); home(); };
+    $('#sw').onclick = () => { store.slot.reverse(); bindSlots(); home(true); };
     $$('.stepper').forEach(s => s.onclick = e => {
       const b = e.target.closest('.st'); if (!b) return; const id = s.dataset.id, d = +b.dataset.d;
       if (id === 'n') pf.n = Math.max(1, Math.min(10, pf.n + d)); else pf.seconds = Math.max(15, Math.min(180, pf.seconds + d * 15));
-      readNames(); save(); home();
+      readNames(); save(); home(true);
     });
     $('#cats').onclick = e => {
       const b = e.target.closest('button'); if (!b) return; readNames();
-      if (b.dataset.o) { openCat = openCat === b.dataset.o ? null : b.dataset.o; return home(); }
+      if (b.dataset.o) { openCat = openCat === b.dataset.o ? null : b.dataset.o; return home(true); }
       const c = b.dataset.c; if (!c) { pf.subs = []; openCat = null; }
       else { const all = allSubs(c), full = all.every(x => pf.subs.includes(x)); pf.subs = full ? pf.subs.filter(x => !all.includes(x)) : [...new Set([...pf.subs, ...all])]; }
-      save(); home();
+      save(); home(true);
     };
-    if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(); };
-    $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(); };
+    if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(true); };
+    $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(true); };
     $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
-    $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(); };
+    $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(true); };
     $('#go').onclick = () => { readNames(); audio(); startRound(); };
     $('#st').onclick = () => { readNames(); stats(); };
     $('#dt').onclick = () => { readNames(); data(); };

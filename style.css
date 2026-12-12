@@ -122,3 +122,4 @@ table.stats tr.crow td{font-weight:700;border-top:2px solid var(--line)}table.st
 select{width:100%;font:inherit;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:inherit}
 .swap{flex:0 0 auto!important;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;color:var(--pri2);display:grid;place-items:center;padding:0;cursor:pointer}
 button.sm{width:auto;padding:6px 10px;font-size:13px;margin:0}
+.still .card{animation:none}
