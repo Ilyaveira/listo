@@ -27,7 +27,7 @@ button.ghost{background:transparent;color:#c4b5fd}
 button.danger{background:#ffe4ea;color:var(--bad);margin-top:8px}
 /* accueil */
 .hero{display:flex;align-items:center;gap:14px;margin:6px 0 14px}
-.logo{width:64px;height:64px;border-radius:18px;background:linear-gradient(135deg,#a78bfa,#6d28d9);color:#fff;font:800 42px/64px system-ui;text-align:center;box-shadow:0 5px 0 #4c1d95;animation:bob 3s ease-in-out infinite}
+.logo{width:64px;height:64px;border-radius:18px;box-shadow:0 5px 0 #4c1d95;animation:bob 3s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-4px) rotate(-4deg)}}
 .hero .sub{margin:0}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px;vertical-align:middle}

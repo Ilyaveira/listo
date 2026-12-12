@@ -162,7 +162,7 @@ if (typeof document !== 'undefined') (function () {
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = 2 * pf.n;
     view(`
-      <header class="hero"><div class="logo">9</div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+      <header class="hero"><div class="logo"><svg width="64" height="64" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><rect x="128" y="118" width="230" height="276" rx="30" fill="#fff"/><g fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#14b8a6" stroke-width="20"><path d="M160 178l16 16 28-32"/><path d="M160 252l16 16 28-32"/><path d="M160 326l16 16 28-32"/></g><g stroke="#ddd6fe" stroke-width="20"><path d="M232 182h96"/><path d="M232 256h80"/><path d="M232 330h56"/></g></g><circle cx="338" cy="352" r="58" fill="#1e1033"/><path d="M372 306q20-30 44-22" fill="none" stroke="#1e1033" stroke-width="12" stroke-linecap="round"/><circle cx="420" cy="282" r="13" fill="#f97316"/><circle cx="318" cy="334" r="13" fill="#fff" opacity=".35"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
       <section class="card">
         <div class="row">
           <div><label class="f"><i class="dot p0"></i>Joueur 1</label><input type="text" id="p0" value="${P(0)}" maxlength="16"></div>
