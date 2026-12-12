@@ -1,0 +1,79 @@
+# Neuf — spec v0.1
+
+Jeu de quiz à deux sur un seul téléphone : 9 réponses « prévues » par question, 1 réponse piège à −5.
+
+## Règles actées (décisions de l'utilisateur)
+- Chaque question : 9 réponses prévues valant 1, 2 ou 5 points (selon leur difficulté), plus 1 réponse interdite à −5. Seules les 9 prévues rapportent des points ; une réponse valide mais non prévue vaut 0.
+- Un joueur répond à voix haute, l'autre tient le téléphone et valide en touchant les réponses. Pas de reconnaissance vocale. Le piège touché fait −5 et le tour continue.
+- 60 s par question (réglable). 5 questions chacun, en alternance, score des deux joueurs affiché après chaque question. Multi-catégories possible.
+- Équité : pas de barème identique par question, mais sur une manche l'écart entre les **points possibles** des deux joueurs doit rester ≤ 10 % (implémenté dans `pickRound`).
+- Questions déjà vues : peuvent revenir, mais les moins vues sont tirées en priorité.
+- V1 : retirer une question du panel ; stats par catégorie et par joueur ; note de difficulté facultative par joueur, que chacun peut donner à une question posée à l'autre seulement.
+- V2 : profil et handicap par joueur.
+- Contenu : surtout intemporel, plus des questions d'actualité vérifiées en ligne et renouvelées de temps en temps.
+
+## Sons (Web Audio, générés, aucun fichier)
+Bip court à chaque seconde de 10 à 4 ; bip différent (plus aigu, plus long) à 3, 2, 1 ; sirène descendante à 0 ; explosion sur la bombe. Activables/coupables depuis l'accueil.
+
+## Livraison actuelle
+`node build.js` produit `dist/neuf.html` : fichier unique hors ligne (données intégrées), à ouvrir dans Chrome sur Android.
+
+## Difficulté adaptative (v0.5, remplace le bonus de points de la v0.4)
+Choix de l'utilisateur : adaptation « dans l'absolu » (un joueur fort sur un thème reçoit des questions plus dures sur ce thème), pas un bonus relatif à l'autre joueur. Points toujours bruts.
+- **Difficulté d'une question** : estimation a priori depuis ses points (hypothèses, à corriger par l'usage : une réponse à 1 pt trouvée ~75 % du temps, 2 pts ~45 %, 5 pts ~15 %), puis corrigée par les résultats réels sur la question (a priori = 2 parties) et les notes facile/normale/dure (une note = ½ partie). Convertie en rang 0..1 dans sa catégorie.
+- **Niveau d'un joueur par thème** : taux de réussite lissé (parties récentes plus pondérées, lissage vers son taux global).
+- **Difficulté idéale** = 0,5 pour un taux de 40 % (moyenne a priori de la banque : 0,398), +2 par point de taux, bornée 0..1.
+- **Progressif** : la difficulté visée glisse de 0,5 vers l'idéal, proportionnellement à la confiance (0 → 1 entre 0 et 15 questions jouées par le joueur) et au réglage (Légère 40 %, Normale 70 % par défaut, Forte 100 %, Désactivée).
+- **Tirage** : minimise l'écart difficulté/visée pour chaque joueur, sous contrainte écart des points possibles ≤ 10 %.
+- Stats : colonne « Niveau visé » (★☆☆ / ★★☆ / ★★★) par joueur et par thème. Remise à zéro dans Données.
+- Simulation (`/tmp`, non versionnée) : après 20 questions, joueur fort en arts → difficulté moyenne tirée 0,70 / 0,85 / 0,98 selon Légère / Normale / Forte ; joueur faible → 0,40 / 0,32 / 0,24 ; 0 manche > 10 %.
+- Limite v0.5 : ~26 questions par thème (levée en v0.6 : ~150 par catégorie, 8 à 35 par sous-catégorie).
+
+## Sous-catégories et profil hiérarchique (v0.6)
+- Taxonomie à 2 niveaux (`taxonomy.json`) : 8 catégories, 70 sous-catégories, quotas de génération validés par l'utilisatrice (sport 165, science 140, divertissement 135, histoire 130, géo 130, arts 110, divers 100, gastro 90). Le football devient une sous-catégorie de Sport (migration des stats et du profil).
+- Accueil : puces de catégorie (tout cocher) et ▾ pour choisir des sous-catégories ; sélection vide = tout.
+- Niveau d'un joueur : global → catégorie (a priori = milieu entre global et 0,4) → sous-catégorie. Un joueur très fort en basket est poussé en tennis (même catégorie) mais à peine en philosophie.
+- Difficulté d'une question : rang dans sa sous-catégorie (dans sa catégorie si moins de 8 questions).
+- Champ `lvl` (facile / moyenne / dure), cible 40/20/40.
+
+## Banque de questions (v3)
+1 223 questions = 240 anciennes reclassées (`gen2/reclass.json`) + 983 nouvelles (1 000 générées par lot `gen2/<lot>.json`, relues par un relecteur indépendant `gen2/<lot>.reviewed.json` + journal `.review.md`, moins 17 doublons inter-lots listés dans `gen2/dedup.json`). Fusion : `node merge2.js`.
+- Répartition : facile 483, moyenne 276, dure 464 ; chaque sous-catégorie a ≥ 8 questions.
+- `verified:true` : 49 seulement (les 9 réponses et la bombe confirmées par une source consultée). Wikipédia et la plupart des sites étaient bloqués : vérification par extraits de recherche web uniquement. 6 questions marquées vérifiées par les relecteurs sur des recoupements partiels ont été repassées à `false`.
+- Équilibrage : 1 580 manches simulées (toutes catégories et sous-catégories) : 0 au-delà de 10 %.
+- Pour une 2e passe de vérification : autoriser fr.wikipedia.org dans l'environnement (depuis un PC) puis relancer REVIEW2.md sur les questions `verified:false`.
+
+## Banque de questions (v2, historique)
+240 questions : 15 d'essai + 225 générées (25 par catégorie) puis relues par un relecteur indépendant (journaux `gen/*.review.md`). Les relecteurs n'avaient pas accès à Wikipédia depuis cette session : seules 7 questions sont `verified:true` (sourcées). `merge.js` fusionne les lots relus.
+
+## Limite assumée de l'équilibrage
+Le ≤ 10 % porte sur le total de points possibles, pas sur la connaissance de chacun (NBA contre littérature). Seul le profil par joueur (V2) peut compenser cela, à partir des stats et notes collectées en V1.
+
+## Données (`questions.json`)
+`id, cat, q, answers[9]{t,p}, forbidden{t}, evergreen, verified, source, note`.
+Principes de rédaction :
+- L'ensemble des réponses valides peut dépasser 11 (décision de l'utilisateur) : une réponse valide non prévue vaut 0, c'est le concept.
+- La bombe doit être une **vraie erreur**, incontestable (pas une variante de recette ni un cas limite), **et tentante** : une réponse qu'on pourrait vraiment dire dans la précipitation (ex. zodiaque → « Dragon », signe chinois ; pas « Ophiuchus », juste mais auquel personne ne pense).
+- Points 1/2/5 = difficulté réelle de la réponse. Une question facile n'a pas besoin de réponse à 5 points.
+
+## Affichage
+Question affichée avant le lancement du chrono. Bonnes réponses par ordre alphabétique, bombe toujours en bas.
+
+## Corrections par les joueurs
+Écran résultat → « Corriger cette question » : bombe de remplacement (appliquée tout de suite sur le téléphone) + remarque libre. Incluses dans l'export JSON (avec la bombe d'origine et le texte de la question), pour reporter les corrections dans la base.
+Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
+
+## Stockage
+`localStorage` : joueurs, questions vues, retirées, notes, stats. Export JSON depuis l'écran Données, pour que la base soit réajustée depuis vos notes.
+
+## Distribution gratuite
+- PWA hébergeable gratuitement (ex. GitHub Pages), installable sur Android depuis Chrome, hors ligne via `sw.js`.
+- Play Store (plus tard) : frais d'inscription uniques de 25 USD ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/6112435)), donc pas « gratuit ».
+- Compte personnel créé après le 13/11/2023 : test fermé avec ≥ 12 testeurs pendant 14 jours avant production ([Play Console Help](https://support.google.com/googleplay/android-developer/answer/14151465)).
+- Emballage d'une PWA en app Android : Trusted Web Activity via Bubblewrap ou PWABuilder ([web.dev](https://web.dev/articles/using-a-pwa-in-your-android-app)).
+- À vérifier avant toute publication : la vérification des développeurs Android ([Android Developer Console Help](https://support.google.com/android-developer-console/answer/16561738)), dont je n'ai lu que le titre.
+
+## À faire
+1. 2e passe de vérification avec Wikipédia (1 174 questions non sourcées).
+2. Questions d'actualité, à renouveler.
+3. Choisir l'hébergement et tester l'installation sur Android.

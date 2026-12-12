@@ -1,0 +1,404 @@
+'use strict';
+/* =====================================================================
+   Logique pure (testable sous Node)
+   ===================================================================== */
+const pot = q => q.answers.reduce((s, a) => s + a.p, 0);
+const gapRatio = (a, b) => Math.max(a, b) === 0 ? 0 : Math.abs(a - b) / Math.max(a, b);
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+/* ---------- Difficulté des questions ----------
+   Estimation a priori à partir des points (une réponse à 1 pt est trouvée ~75 % du temps, 2 pts ~45 %, 5 pts ~15 %),
+   puis corrigée par vos résultats réels sur la question et vos notes facile / normale / dure. */
+const P_FIND = { 1: 0.75, 2: 0.45, 5: 0.15 };
+const LVL_RATE = { facile: 0.6, moyenne: 0.4, dure: 0.2 };   // estimation a priori selon le niveau annoncé par le rédacteur
+const ptsRate = q => q.answers.reduce((s, a) => s + a.p * P_FIND[a.p], 0) / pot(q);
+const priorRate = q => q.lvl in LVL_RATE ? (ptsRate(q) + LVL_RATE[q.lvl]) / 2 : ptsRate(q);
+const RATE_OF_RATING = { easy: 0.75, ok: 0.45, hard: 0.15 };
+function qRate(q, qres, ratings) {
+  const r = (qres || {})[q.id] || { pts: 0, pot: 0 }, k = 2 * pot(q);     // a priori = 2 parties
+  let num = Math.max(0, r.pts) + k * priorRate(q), den = r.pot + k;
+  Object.values((ratings || {})[q.id] || {}).forEach(v => { num += 0.5 * pot(q) * RATE_OF_RATING[v]; den += 0.5 * pot(q); }); // une note = ½ partie
+  return num / den;
+}
+// Difficulté = rang (0 = la plus facile, 1 = la plus dure) parmi les questions de la même sous-catégorie
+// (ou de la catégorie si la sous-catégorie compte moins de 8 questions)
+const subKey = q => q.cat + '/' + (q.sub || '');
+function difficultyMap(questions, qres, ratings) {
+  const by = {}, out = {}, n = {};
+  questions.forEach(q => n[subKey(q)] = (n[subKey(q)] || 0) + 1);
+  questions.forEach(q => { const k = n[subKey(q)] >= 8 ? subKey(q) : q.cat; (by[k] = by[k] || []).push(q); });
+  Object.values(by).forEach(list => {
+    const s = list.map(q => ({ id: q.id, r: qRate(q, qres, ratings) })).sort((a, b) => b.r - a.r);
+    s.forEach((x, i) => out[x.id] = s.length > 1 ? i / (s.length - 1) : 0.5);
+  });
+  return out;
+}
+
+/* ---------- Profil joueur & adaptation ----------
+   prof[p] = { all:{pts,pot,n}, cats:{[cat]:…}, subs:{['cat/sub']:…} } ; parties récentes plus pondérées.
+   Niveau dans une sous-catégorie = lissé vers le niveau dans la catégorie, lui-même lissé vers le niveau global.
+   Adaptation « dans l'absolu » : plus un joueur réussit un thème, plus on lui tire des questions dures dans ce thème
+   (indépendamment de l'autre joueur). Les points restent bruts. Effet progressif (confiance) et réglable. */
+const ADAPT = { off: 0, light: 0.4, normal: 0.7, strong: 1 };   // part du chemin vers la difficulté visée
+const ADAPT_LABEL = { off: 'Désactivée', light: 'Légère', normal: 'Normale', strong: 'Forte' };
+const K_SMOOTH = 40, PRIOR = 0.4, RAMP = 15, DECAY_CAT = 0.9, DECAY_ALL = 0.97;
+const Z = { pts: 0, pot: 0 };
+const smooth = (x, prior) => (Math.max(0, x.pts) + K_SMOOTH * prior) / (x.pot + K_SMOOTH);
+// q = une question (ou {cat, sub}) ; sans sub, niveau de la catégorie
+function rateOf(prof, p, q) {
+  const pr = (prof && prof[p]) || {};
+  // un thème jamais joué part à mi-chemin entre la moyenne a priori et votre niveau global (débordement modéré)
+  const rAll = smooth(pr.all || Z, PRIOR), rCat = smooth((pr.cats || {})[q.cat] || Z, (rAll + PRIOR) / 2);
+  return q.sub ? smooth((pr.subs || {})[subKey(q)] || Z, rCat) : rCat;
+}
+const confidenceOf = (prof, p) => Math.min(1, ((((prof || {})[p] || {}).all || {}).n || 0) / RAMP);
+// Difficulté idéale (0..1) pour un joueur dans un thème : 0,5 pour un taux de réussite « moyen » (PRIOR), 1 vers +25 pts de réussite
+const targetDiff = (prof, p, q) => Math.max(0, Math.min(1, 0.5 + (rateOf(prof, p, q) - PRIOR) * 2));
+// Difficulté réellement visée : glisse progressivement de 0,5 vers l'idéal, selon le réglage et la confiance
+const effTarget = (prof, p, q, level) => 0.5 + (targetDiff(prof, p, q) - 0.5) * (ADAPT[level] || 0) * confidenceOf(prof, p);
+function updateProf(prof, p, q, raw, qpot) {
+  const pr = prof[p] = prof[p] || { all: { pts: 0, pot: 0, n: 0 }, cats: {} }; pr.subs = pr.subs || {};
+  const add = (o, k) => { const c = o[k] = o[k] || { pts: 0, pot: 0, n: 0 }; c.pts = c.pts * DECAY_CAT + raw; c.pot = c.pot * DECAY_CAT + qpot; c.n++; };
+  add(pr.cats, q.cat); if (q.sub) add(pr.subs, subKey(q));
+  pr.all.pts = pr.all.pts * DECAY_ALL + raw; pr.all.pot = pr.all.pot * DECAY_ALL + qpot; pr.all.n++;
+  return prof;
+}
+// Coût d'une question pour un joueur : écart entre sa difficulté et la difficulté visée (0 si adaptation désactivée)
+const costFn = (prof, dmap, level) => (p, q) => (ADAPT[level] || 0) ? Math.abs((dmap[q.id] ?? 0.5) - effTarget(prof, p, q, level)) : 0;
+
+/* Tire 2n questions (moins vues en priorité), les répartit entre les deux joueurs en minimisant le coût
+   d'adaptation, sous contrainte : écart des points possibles <= maxGap. */
+function pickRound(pool, seen, n, maxGap = 0.10, cost = null) {
+  if (pool.length < 2 * n) return null;
+  const ranked = shuffle(pool).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
+  const cand = ranked.slice(0, Math.min(ranked.length, Math.max(2 * n * 3, cost ? 2 * n * 6 : 0)));
+  const c = cost || (() => 0);
+  let best = null;
+  for (let t = 0; t < 2000; t++) {
+    const s = shuffle(cand), pickFor = (p, from) => from.map(q => ({ q, k: c(p, q) + Math.random() * 0.12 })).sort((a, b) => a.k - b.k).slice(0, n).map(x => x.q);
+    const first = t % 2, X = pickFor(first, s), rest = s.filter(q => !X.includes(q)), Y = pickFor(1 - first, rest);
+    const A = first === 0 ? X : Y, B = first === 0 ? Y : X;
+    const gap = gapRatio(A.reduce((x, q) => x + pot(q), 0), B.reduce((x, q) => x + pot(q), 0));
+    const score = (gap > maxGap ? 100 + gap : 0) + A.reduce((x, q) => x + c(0, q), 0) + B.reduce((x, q) => x + c(1, q), 0);
+    if (!best || score < best.score) best = { A, B, gap, score };
+  }
+  return best;
+}
+
+if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
+
+/* =====================================================================
+   Application (navigateur)
+   ===================================================================== */
+if (typeof document !== 'undefined') (function () {
+  const LS = 'neuf-v1';
+  const $app = document.getElementById('app');
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const defaults = () => ({ players: ['Joueur 1', 'Joueur 2'], seen: {}, removed: [], ratings: {}, stats: {}, fixes: {}, prof: {}, qres: {}, subStats: {}, prefs: { subs: [], n: 5, seconds: 60, sound: true, hcap: 'normal' } });
+  const store = (() => { const d = defaults(); try { const s = JSON.parse(localStorage.getItem(LS)) || {}; return Object.assign(d, s, { prefs: Object.assign(d.prefs, s.prefs || {}) }); } catch { return d; } })();
+  const save = () => { try { localStorage.setItem(LS, JSON.stringify(store)); } catch { } };
+  // Migration v0.6 : Football devient une sous-catégorie de Sport ; sélection par sous-catégories
+  [0, 1].forEach(k => { const st = store.stats[k]; if (st && st.football) { const s = st.sport = st.sport || { pts: 0, pot: 0, n: 0 }; ['pts', 'pot', 'n'].forEach(x => s[x] += st.football[x]); delete st.football; }
+    const pc = ((store.prof[k] || {}).cats) || {}; if (pc.football) { const s = pc.sport = pc.sport || { pts: 0, pot: 0, n: 0 }; ['pts', 'pot', 'n'].forEach(x => s[x] += pc.football[x]); delete pc.football; } });
+  if (store.prefs.cats) { delete store.prefs.cats; store.prefs.subs = store.prefs.subs || []; }
+  // Migration : amorce le profil joueur avec les stats déjà jouées
+  if (!Object.keys(store.prof).length) [0, 1].forEach(k => Object.entries(store.stats[k] || {}).forEach(([cat, s]) => {
+    const pr = store.prof[k] = store.prof[k] || { all: { pts: 0, pot: 0, n: 0 }, cats: {} };
+    pr.cats[cat] = { pts: s.pts, pot: s.pot, n: s.n }; pr.all.pts += s.pts; pr.all.pot += s.pot; pr.all.n += s.n;
+  }));
+  let DATA = null, G = null, timer = null, wake = null;
+  let openCat = null;
+  const COLORS = ['p0', 'p1'];
+
+  /* ---------- Sons (Web Audio, générés : hors ligne) ---------- */
+  let AC = null;
+  const audio = () => { if (!AC) { const C = window.AudioContext || window.webkitAudioContext; if (C) AC = new C(); } if (AC && AC.state === 'suspended') AC.resume(); return AC; };
+  function tone(freq, dur, { type = 'sine', vol = 0.3, to = null, at = 0 } = {}) {
+    const ac = audio(); if (!ac || !store.prefs.sound) return;
+    const t0 = ac.currentTime + at, o = ac.createOscillator(), g = ac.createGain();
+    o.type = type; o.frequency.setValueAtTime(freq, t0); if (to) o.frequency.exponentialRampToValueAtTime(to, t0 + dur);
+    g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(vol, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    o.connect(g).connect(ac.destination); o.start(t0); o.stop(t0 + dur + 0.02);
+  }
+  function noise(dur, vol) {
+    const ac = audio(); if (!ac || !store.prefs.sound) return;
+    const b = ac.createBuffer(1, Math.floor(ac.sampleRate * dur), ac.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 2);
+    const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter();
+    f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start();
+  }
+  const SFX = {
+    tick: () => tone(880, 0.09, { vol: 0.25 }),
+    last: () => tone(1320, 0.22, { type: 'square', vol: 0.22 }),
+    zero: () => { tone(660, 0.9, { type: 'sawtooth', vol: 0.3, to: 220 }); tone(330, 0.9, { type: 'square', vol: 0.15, to: 110 }); },
+    bomb: () => { noise(0.7, 0.9); tone(160, 0.6, { type: 'square', vol: 0.3, to: 40 }); },
+    hit: p => tone(p >= 5 ? 1046 : p >= 2 ? 784 : 659, 0.12, { vol: 0.12, type: 'triangle' }),
+    win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, { at: i * 0.12, vol: 0.18, type: 'triangle' })),
+  };
+  const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
+  const keepAwake = async on => { try { if (on && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); else if (!on && wake) { await wake.release(); wake = null; } } catch { } };
+
+  const boot = d => { DATA = d; home(); };
+  if (window.NEUF_DATA) setTimeout(() => boot(window.NEUF_DATA));
+  else fetch('questions.json').then(r => r.json()).then(boot).catch(() => { $app.innerHTML = '<p style="color:#fff">Impossible de charger questions.json</p>'; });
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+
+  const TX = () => DATA.taxonomy;
+  const catIcon = c => (TX()[c] || {}).icon || '❓';
+  const catName = c => (TX()[c] || {}).label || c;
+  const subName = q => (((TX()[q.cat] || {}).subs || {})[q.sub] || [q.sub])[0];
+  const catLabel = q => `${catIcon(q.cat)} ${esc(catName(q.cat))}${q.sub ? ` › ${esc(subName(q))}` : ''}`;
+  const allSubs = c => Object.keys(TX()[c].subs).map(s => c + '/' + s);
+  const poolFor = subs => DATA.questions.filter(q => TX()[q.cat] && !store.removed.includes(q.id) && (!subs.length || subs.includes(subKey(q))));
+  const P = k => esc(store.players[k]);
+  const who = k => `<span class="who ${COLORS[k]}">${P(k)}</span>`;
+  const view = (html, cls = '') => { $$('.confetti,.float').forEach(e => e.remove()); $app.className = cls; $app.innerHTML = html; window.scrollTo(0, 0); };
+  const stepper = (id, val, unit) => `<div class="stepper" data-id="${id}"><button class="st" data-d="-1">−</button><span><b id="${id}">${val}</b> ${unit}</span><button class="st" data-d="1">+</button></div>`;
+
+  /* ---------- Accueil ---------- */
+  function home() {
+    clearInterval(timer); keepAwake(false);
+    const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = 2 * pf.n;
+    view(`
+      <header class="hero"><div class="logo">9</div><div><h1>Neuf</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+      <section class="card">
+        <div class="row">
+          <div><label class="f"><i class="dot p0"></i>Joueur 1</label><input type="text" id="p0" value="${P(0)}" maxlength="16"></div>
+          <div><label class="f"><i class="dot p1"></i>Joueur 2</label><input type="text" id="p1" value="${P(1)}" maxlength="16"></div>
+        </div>
+      </section>
+      <section class="card">
+        <div class="head"><h2>Catégories</h2><span class="small">${pool.length} / ${total} questions</span></div>
+        <div class="chips" id="cats">
+          <button class="chip ${pf.subs.length === 0 ? 'on' : ''}" data-c="">✨ Toutes</button>
+          ${Object.keys(TX()).map(c => { const all = allSubs(c), k = all.filter(x => pf.subs.includes(x)).length;
+            return `<span class="cgrp"><button class="chip ${k === all.length ? 'on' : k ? 'part' : ''}" data-c="${c}">${catIcon(c)} ${esc(catName(c))}${k && k < all.length ? ` <small>${k}/${all.length}</small>` : ''}</button><button class="chip more ${openCat === c ? 'open' : ''}" data-o="${c}" aria-label="Sous-catégories">▾</button></span>`; }).join('')}
+        </div>
+        ${openCat ? `<div class="subs"><p class="small">${catIcon(openCat)} ${esc(catName(openCat))} : choisis des sous-catégories</p><div class="chips" id="subs">${Object.entries(TX()[openCat].subs).map(([s, v]) => { const key = openCat + '/' + s, n = DATA.questions.filter(q => subKey(q) === key && !store.removed.includes(q.id)).length; return `<button class="chip ${pf.subs.includes(key) ? 'on' : ''}" data-s="${key}">${esc(v[0])} <small>${n}</small></button>`; }).join('')}</div></div>` : ''}
+      </section>
+      <section class="card">
+        <div class="setting"><span>Questions par joueur</span>${stepper('n', pf.n, '')}</div>
+        <div class="setting"><span>Chrono</span>${stepper('s', pf.seconds, 's')}</div>
+        <div class="setting col"><span>Difficulté adaptative <button class="info" id="hi">?</button></span>
+          <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${ADAPT_LABEL[k]}</button>`).join('')}</div></div>
+        <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${handicapStatus()}</p>
+      </section>
+      ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
+      <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
+      <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>`, 'home');
+    const readNames = () => { store.players = [$('#p0').value.trim() || 'Joueur 1', $('#p1').value.trim() || 'Joueur 2']; save(); };
+    $$('.stepper').forEach(s => s.onclick = e => {
+      const b = e.target.closest('.st'); if (!b) return; const id = s.dataset.id, d = +b.dataset.d;
+      if (id === 'n') pf.n = Math.max(1, Math.min(10, pf.n + d)); else pf.seconds = Math.max(15, Math.min(180, pf.seconds + d * 15));
+      readNames(); save(); home();
+    });
+    $('#cats').onclick = e => {
+      const b = e.target.closest('button'); if (!b) return; readNames();
+      if (b.dataset.o) { openCat = openCat === b.dataset.o ? null : b.dataset.o; return home(); }
+      const c = b.dataset.c; if (!c) { pf.subs = []; openCat = null; }
+      else { const all = allSubs(c), full = all.every(x => pf.subs.includes(x)); pf.subs = full ? pf.subs.filter(x => !all.includes(x)) : [...new Set([...pf.subs, ...all])]; }
+      save(); home();
+    };
+    if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(); };
+    $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(); };
+    $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
+    $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(); };
+    $('#go').onclick = () => { readNames(); audio(); startRound(); };
+    $('#st').onclick = () => { readNames(); stats(); };
+    $('#dt').onclick = () => { readNames(); data(); };
+  }
+  function handicapStatus() {
+    return `Aujourd'hui : ${[0, 1].map(k => `${P(k)} ${Math.round(confidenceOf(store.prof, k) * 100)} %`).join(', ')}.`;
+  }
+
+  /* ---------- Manche ---------- */
+  function startRound() {
+    const pf = store.prefs, dmap = difficultyMap(DATA.questions, store.qres, store.ratings);
+    const r = pickRound(poolFor(pf.subs), store.seen, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
+    if (!r) return home();
+    const order = [];
+    for (let i = 0; i < pf.n; i++) order.push({ p: 0, q: r.A[i] }, { p: 1, q: r.B[i] });
+    G = { order, i: 0, totals: [0, 0], pots: [r.A.reduce((s, q) => s + pot(q), 0), r.B.reduce((s, q) => s + pot(q), 0)], results: [], dmap };
+    intro();
+  }
+  const progress = () => `<div class="dots">${G.order.map((o, i) => `<i class="${COLORS[o.p]} ${i < G.i ? 'done' : i === G.i ? 'now' : ''}"></i>`).join('')}</div>`;
+  const scoreBoard = turn => `<div class="score">${[0, 1].map(k => `<div class="${COLORS[k]} ${turn === k ? 'turn' : ''}"><span>${P(k)}</span><big data-k="${k}">${G.totals[k]}</big></div>`).join('')}</div>`;
+  const bombOf = q => (store.fixes[q.id] || {}).bomb || q.forbidden.t;
+  const itemsOf = q => [...q.answers.map(a => ({ t: a.t, p: a.p, bomb: false })).sort((a, b) => a.t.localeCompare(b.t, 'fr', { sensitivity: 'base' })), { t: bombOf(q), p: -5, bomb: true }];
+
+  function intro() {
+    const t = G.order[G.i], other = 1 - t.p, d = G.dmap[t.q.id] ?? 0.5;
+    const lvl = d < 0.34 ? ['★☆☆', 'plutôt facile'] : d < 0.67 ? ['★★☆', 'moyenne'] : ['★★★', 'plutôt dure'];
+    const adapt = (ADAPT[store.prefs.hcap] || 0) * confidenceOf(store.prof, t.p) > 0.05;
+    view(`
+      ${progress()}
+      <section class="card">${scoreBoard(t.p)}</section>
+      <section class="card turncard ${COLORS[t.p]}">
+        <div class="cat">${catLabel(t.q)}</div>
+        <p class="q">${esc(t.q.q)}</p>
+        <p class="roles">${who(t.p)} répond · ${who(other)} tient le téléphone</p>
+        <p class="hbadge">${lvl[0]} Question ${lvl[1]} dans ce thème${adapt ? ` · choisie selon le niveau de ${P(t.p)}` : ''}</p>
+        <button class="cta big" id="play">▶ Jouer · ${store.prefs.seconds} s</button>
+      </section>`, 'intro');
+    $('#play').onclick = play;
+  }
+
+  function play() {
+    const t = G.order[G.i], secs = store.prefs.seconds, items = itemsOf(t.q);
+    const hit = new Set(), end = Date.now() + secs * 1000; let done = false;
+    const raw = () => [...hit].reduce((s, i) => s + items[i].p, 0);
+    const R = 52, C = 2 * Math.PI * R;
+    view(`
+      ${progress()}
+      <section class="card playcard">
+        <div class="playhead">
+          <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><b id="tm">${secs}</b></div>
+          <div class="pq"><div class="cat">${catLabel(t.q)} · ${who(t.p)}</div><p class="q sm">${esc(t.q.q)}</p></div>
+        </div>
+        <div id="list" class="list">${items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>
+        <div class="playfoot"><span class="live"><b id="pts">0</b> pt · <span id="cnt">0</span>/9</span><button id="fin" class="sec">Terminer</button></div>
+      </section>`, 'play');
+    keepAwake(true);
+    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(false); const r = raw(); record(t, r, hit, items); };
+    $('#list').onclick = e => {
+      const b = e.target.closest('.ans'); if (!b || done) return; const i = +b.dataset.i, it = items[i], on = !hit.has(i);
+      on ? hit.add(i) : hit.delete(i); b.classList.toggle('hit', on);
+      $('#pts').textContent = raw(); $('#cnt').textContent = [...hit].filter(j => !items[j].bomb).length;
+      if (on) { floatText(b, it.bomb ? '−5' : '+' + it.p, it.bomb); if (it.bomb) { SFX.bomb(); buzz([80, 40, 80]); $app.classList.remove('shake'); void $app.offsetWidth; $app.classList.add('shake'); } else { SFX.hit(it.p); buzz(15); } }
+      if ([...hit].filter(j => !items[j].bomb).length === 9) setTimeout(finish, 400);
+    };
+    $('#fin').onclick = finish;
+    let lastSec = secs;
+    timer = setInterval(() => {
+      const left = Math.max(0, end - Date.now()), sec = Math.ceil(left / 1000);
+      $('#tm').textContent = sec; $('#rg').style.strokeDashoffset = C * (1 - left / (secs * 1000));
+      if (sec !== lastSec) { lastSec = sec; if (sec <= 10) $('.ring').classList.add('hot'); if (sec === 0) SFX.zero(); else if (sec <= 3) { SFX.last(); pulse(); } else if (sec <= 10) SFX.tick(); }
+      if (left <= 0) finish();
+    }, 100);
+  }
+  const pulse = () => { const r = $('.ring'); if (!r) return; r.classList.remove('pulse'); void r.offsetWidth; r.classList.add('pulse'); };
+  function floatText(el, txt, bad) {
+    const r = el.getBoundingClientRect(), f = document.createElement('div');
+    f.className = 'float' + (bad ? ' bad' : ''); f.textContent = txt; f.style.left = (r.right - 60) + 'px'; f.style.top = (r.top + window.scrollY) + 'px';
+    document.body.appendChild(f); setTimeout(() => f.remove(), 800);
+  }
+
+  // Enregistre une seule fois le résultat d'une question
+  function record(t, raw, hit, items) {
+    const bonus = 0, r0 = store.qres[t.q.id] = store.qres[t.q.id] || { pts: 0, pot: 0, n: 0 };
+    r0.pts += raw; r0.pot += pot(t.q); r0.n++;
+    G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus });
+    const s = store.stats[t.p] = store.stats[t.p] || {}, c = s[t.q.cat] = s[t.q.cat] || { pts: 0, pot: 0, n: 0 };
+    c.pts += raw; c.pot += pot(t.q); c.n++;
+    const ss = store.subStats[t.p] = store.subStats[t.p] || {}, sc = ss[subKey(t.q)] = ss[subKey(t.q)] || { pts: 0, pot: 0, n: 0 };
+    sc.pts += raw; sc.pot += pot(t.q); sc.n++;
+    updateProf(store.prof, t.p, t.q, raw, pot(t.q));
+    store.seen[t.q.id] = (store.seen[t.q.id] || 0) + 1; save();
+    review(t, items, hit, raw, bonus, false);
+  }
+
+  function review(t, items, hit, raw, bonus, open) {
+    const last = G.i === G.order.length - 1, fx = store.fixes[t.q.id] || {}, removed = store.removed.includes(t.q.id);
+    const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb);
+    const rateRow = k => { const cur = (store.ratings[t.q.id] || {})[k]; return `<div class="rl">${who(k)}<div class="rate" data-k="${k}">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`; };
+    view(`
+      ${progress()}
+      <section class="card">${scoreBoard(-1)}</section>
+      <section class="card">
+        <div class="verdict ${raw >= pot(t.q) * 0.6 ? 'good' : raw <= 0 ? 'bad' : ''}">
+          <big>${raw > 0 ? '+' : ''}${raw}${bonus ? ` <small>+${bonus} ⚖️</small>` : ''}</big>
+          <span>${P(t.p)} · ${found}/9 trouvées${boom ? ' · 💣' : ''} · ${pot(t.q)} pts possibles</span>
+        </div>
+        <p class="small center">${esc(t.q.q)}</p>
+        <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        ${t.q.note ? `<p class="small">ℹ️ ${esc(t.q.note)}</p>` : ''}
+        <details class="more" ${open ? 'open' : ''}><summary>Noter · corriger · retirer</summary>
+          <p class="small">Difficulté ressentie (facultatif, chacun peut noter)</p>${rateRow(0)}${rateRow(1)}
+          <div class="fix">
+            <label class="f">Bombe de remplacement (appliquée tout de suite sur ce téléphone)</label>
+            <input type="text" id="fxb" maxlength="60" value="${esc(fx.bomb || '')}" placeholder="ex. une erreur tentante">
+            <label class="f">Remarque (bombe absurde, réponse fausse, points mal répartis…)</label>
+            <textarea id="fxc" rows="2" maxlength="400">${esc(fx.comment || '')}</textarea>
+            <button class="sec" id="fxs">${fx.bomb || fx.comment ? '✔ Correction enregistrée · mettre à jour' : 'Enregistrer la correction'}</button>
+          </div>
+          <button class="danger" id="rm" ${removed ? 'disabled' : ''}>${removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>
+        </details>
+      </section>
+      <button class="cta" id="nx">${last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>`, 'review');
+    if (raw > 0 && !open && raw >= pot(t.q) * 0.6) SFX.win();
+    const again = () => review(t, items, hit, raw, bonus, true);
+    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = box.dataset.k, r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); again(); });
+    $('#fxs').onclick = () => { const bomb = $('#fxb').value.trim(), comment = $('#fxc').value.trim(); if (bomb || comment) store.fixes[t.q.id] = { bomb, comment, at: new Date().toISOString(), original: t.q.forbidden.t }; else delete store.fixes[t.q.id]; save(); items[items.length - 1].t = bomb || t.q.forbidden.t; again(); };
+    $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(t.q.id); save(); again(); } };
+    $('#nx').onclick = () => { if (last) roundEnd(); else { G.i++; intro(); } };
+  }
+
+  function roundEnd() {
+    const [a, b] = G.totals, win = a === b ? -1 : a > b ? 0 : 1;
+    const raws = [0, 1].map(k => G.results.filter(r => r.p === k).reduce((s, r) => s + r.raw, 0));
+    const bon = [0, 1].map(k => G.results.filter(r => r.p === k).reduce((s, r) => s + r.bonus, 0));
+    const potGap = Math.round(gapRatio(G.pots[0], G.pots[1]) * 1000) / 10;
+    view(`
+      <div class="trophy">${win < 0 ? '🤝' : '🏆'}</div>
+      <h1 class="center">${win < 0 ? 'Égalité !' : `${P(win)} gagne !`}</h1>
+      <section class="card">${scoreBoard(win)}
+        <table><tr><th></th><th>${P(0)}</th><th>${P(1)}</th></tr>
+          <tr><td>Points bruts</td><td>${raws[0]}</td><td>${raws[1]}</td></tr>
+          <tr><td>Points possibles</td><td>${G.pots[0]}</td><td>${G.pots[1]}</td></tr>
+          <tr><td>Réussite</td><td>${Math.round(100 * raws[0] / G.pots[0])} %</td><td>${Math.round(100 * raws[1] / G.pots[1])} %</td></tr></table>
+        <p class="small">Écart des points possibles : ${potGap} %${potGap > 10 ? ' (au-delà de 10 % : pas assez de questions pour mieux équilibrer)' : ''}. Difficulté adaptative : ${ADAPT_LABEL[store.prefs.hcap]}.</p>
+      </section>
+      <section class="card"><h2>Détail</h2>
+        <table>${G.results.map(r => `<tr><td><i class="dot ${COLORS[r.p]}"></i>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.raw}${r.bonus ? `+${r.bonus}` : ''}</td></tr>`).join('')}</table>
+      </section>
+      <button class="cta" id="again">🔁 Revanche</button><button class="ghost" id="hm">Accueil</button>`, 'end');
+    if (win >= 0) { SFX.win(); confetti(); }
+    $('#again').onclick = startRound; $('#hm').onclick = home;
+  }
+  function confetti() {
+    const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.className = 'confetti'; document.body.appendChild(cv);
+    const W = cv.width = innerWidth, H = cv.height = innerHeight, cols = ['#a78bfa', '#14b8a6', '#f59e0b', '#f43f5e', '#fff'];
+    const ps = Array.from({ length: 120 }, () => ({ x: Math.random() * W, y: -20 - Math.random() * H / 2, v: 2 + Math.random() * 3, s: 4 + Math.random() * 6, c: cols[Math.floor(Math.random() * cols.length)], a: Math.random() * 6 }));
+    let f = 0; (function step() { ctx.clearRect(0, 0, W, H); ps.forEach(p => { p.y += p.v; p.x += Math.sin((p.a += 0.05)) * 1.5; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s * 0.6); }); if (++f < 180) requestAnimationFrame(step); else cv.remove(); })();
+  }
+
+  /* ---------- Stats & profil ---------- */
+  function stats() {
+    const lvl = store.prefs.hcap, stars = x => x < 0.34 ? '★☆☆' : x < 0.67 ? '★★☆' : '★★★';
+    const cellOf = (s, k) => { if (!s) return '<td class="mut">–</td>'; const pc = Math.round(100 * Math.max(0, s.pts) / s.pot); return `<td><div class="mini"><i style="width:${pc}%" class="${COLORS[k]}"></i></div>${pc}%<span class="mut"> ·${s.n}</span></td>`; };
+    const hcell = q => `<td class="bn"><span class="who p0">${stars(effTarget(store.prof, 0, q, lvl))}</span><br><span class="who p1">${stars(effTarget(store.prof, 1, q, lvl))}</span></td>`;
+    const rows = Object.keys(TX()).map(c => {
+      const head = `<tr class="crow"><td>${catIcon(c)} ${esc(catName(c))}</td>${cellOf((store.stats[0] || {})[c], 0)}${cellOf((store.stats[1] || {})[c], 1)}${hcell({ cat: c })}</tr>`;
+      const subs = Object.entries(TX()[c].subs).filter(([s]) => [0, 1].some(k => (store.subStats[k] || {})[c + '/' + s]))
+        .map(([s, v]) => `<tr class="srow"><td>› ${esc(v[0])}</td>${cellOf((store.subStats[0] || {})[c + '/' + s], 0)}${cellOf((store.subStats[1] || {})[c + '/' + s], 1)}${hcell({ cat: c, sub: s })}</tr>`).join('');
+      return head + subs;
+    }).join('');
+    view(`<h1>📊 Stats</h1><p class="sub">Réussite = points bruts / points possibles (· nb de questions). Niveau visé = difficulté des questions que le jeu choisit pour chacun. Les sous-catégories apparaissent une fois jouées. Adaptation : ${ADAPT_LABEL[lvl]} (${handicapStatus().replace("Aujourd'hui : ", 'active à ').replace(/\.$/, '')}).</p>
+      <section class="card"><table class="stats"><tr><th></th><th>${who(0)}</th><th>${who(1)}</th><th>Niveau visé</th></tr>${rows}</table></section>
+      <button class="cta" id="hm">Retour</button>`, 'stats');
+    $('#hm').onclick = home;
+  }
+
+  /* ---------- Données ---------- */
+  function data() {
+    const rated = Object.keys(store.ratings).length, fixed = Object.keys(store.fixes).length;
+    view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone.</p>
+      <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} corrigées · ${DATA.questions.length} questions dans la base.</p>
+        <button class="cta" id="ex">Exporter notes et corrections (JSON)</button>
+        <button class="sec" id="rs" ${store.removed.length ? '' : 'disabled'}>Remettre les questions retirées</button>
+        <button class="sec" id="sn">Oublier l'historique « déjà vues »</button>
+        <button class="danger" id="rp">Remettre le profil de niveau à zéro</button></section>
+      <button class="ghost" id="hm">Retour</button>`, 'data');
+    $('#ex').onclick = () => {
+      const fixes = Object.fromEntries(Object.entries(store.fixes).map(([id, f]) => [id, { ...f, question: (DATA.questions.find(q => q.id === id) || {}).q }]));
+      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), players: store.players, removed: store.removed, ratings: store.ratings, fixes, stats: store.stats, prof: store.prof, seen: store.seen }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'neuf-notes.json'; a.click();
+    };
+    $('#rs').onclick = () => { store.removed = []; save(); data(); };
+    $('#sn').onclick = () => { if (confirm('Les questions déjà vues pourront revenir.')) { store.seen = {}; save(); data(); } };
+    $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { store.prof = {}; store.qres = {}; save(); data(); } };
+    $('#hm').onclick = home;
+  }
+})();
