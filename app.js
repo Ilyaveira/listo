@@ -118,10 +118,13 @@ if (typeof document !== 'undefined') (function () {
     Object.values(store.ratings).forEach(r => ['0', '1'].forEach(k => { if (k in r) { r['j' + (+k + 1)] = r[k]; delete r[k]; } }));
   }
   const newProf = () => ({ all: { pts: 0, pot: 0, n: 0 }, cats: {}, subs: {} });
+  const GUEST = 'guest';
+  const saved = () => Object.entries(store.people).filter(([id]) => id !== GUEST).sort((a, b) => a[1].name.localeCompare(b[1].name, 'fr', { sensitivity: 'base' }));
   const newId = () => 'j' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
   function bindSlots() {
+    if ((store.slot || []).includes(GUEST) && !store.people[GUEST]) store.people[GUEST] = { name: 'Invité', guest: true };
     store.slot = (store.slot || []).filter(id => store.people[id]);
-    for (const id of Object.keys(store.people)) if (store.slot.length < 2 && !store.slot.includes(id)) store.slot.push(id);
+    for (const [id] of saved()) if (store.slot.length < 2 && !store.slot.includes(id)) store.slot.push(id);
     while (store.slot.length < 2) { const id = newId(); store.people[id] = { name: 'Joueur ' + (store.slot.length + 1) }; store.slot.push(id); }
     store.players = []; store.stats = {}; store.subStats = {}; store.prof = {};
     store.slot.forEach((id, k) => { const pp = store.people[id]; pp.stats = pp.stats || {}; pp.subStats = pp.subStats || {}; pp.prof = pp.prof || newProf();
@@ -187,7 +190,7 @@ if (typeof document !== 'undefined') (function () {
       <header class="hero"><div class="logo"><svg width="64" height="64" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
       <section class="card">
         <div class="row">
-          ${[0, 1].map(k => `<div><label class="f"><i class="dot p${k}"></i>${k ? 'À droite' : 'À gauche'}</label><select id="p${k}">${Object.entries(store.people).map(([id, pp]) => `<option value="${id}" ${store.slot[k] === id ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}<option value="+">＋ Nouveau joueur…</option></select></div>`).join('<button class="swap" id="sw" aria-label="Inverser les places"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>')}
+          ${[0, 1].map(k => `<div><label class="f"><i class="dot p${k}"></i>${k ? 'À droite' : 'À gauche'}</label><select id="p${k}">${saved().map(([id, pp]) => `<option value="${id}" ${store.slot[k] === id ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}<option value="${GUEST}" ${store.slot[k] === GUEST ? 'selected' : ''}>👤 Invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select></div>`).join('<button class="swap" id="sw" aria-label="Inverser les places"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h15l-4-4M20 16H5l4 4"/></svg></button>')}
         </div>
       </section>
       <section class="card">
@@ -212,7 +215,8 @@ if (typeof document !== 'undefined') (function () {
     const readNames = () => { };
     [0, 1].forEach(k => $('#p' + k).onchange = e => {
       let id = e.target.value;
-      if (id === '+') { const n = (prompt('Nom du nouveau joueur') || '').trim().slice(0, 16); if (!n) return home(); id = newId(); store.people[id] = { name: n }; }
+      if (id === '+') { const n = (prompt('Nom du nouveau profil') || '').trim().slice(0, 16); if (!n) return home(); id = newId(); store.people[id] = { name: n }; }
+      if (id === GUEST && store.slot[k] !== GUEST && store.slot[1 - k] !== GUEST) store.people[GUEST] = { name: 'Invité', guest: true }; // invité : repart de zéro à chaque fois qu'on le choisit
       if (store.slot[1 - k] === id) store.slot[1 - k] = store.slot[k];
       store.slot[k] = id; bindSlots(); home();
     });
@@ -415,9 +419,9 @@ if (typeof document !== 'undefined') (function () {
     view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone.</p>
       <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} corrigées · ${DATA.questions.length} questions dans la base.</p>
         <p class="small" id="pst"></p></section>
-      <section class="card"><h2>Joueurs</h2>
-        ${Object.entries(store.people).map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
-        <p class="small">Un joueur en jeu (choisi à l'accueil) ne peut pas être supprimé.</p></section>
+      <section class="card"><h2>Profils enregistrés</h2>
+        ${saved().map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
+        <p class="small">Un profil en jeu (choisi à l'accueil) ne peut pas être supprimé. Pour ajouter un profil : « ＋ Nouveau profil… » dans la liste des joueurs de l'accueil. L'invité n'est pas enregistré : il repart de zéro à chaque fois qu'on le choisit.</p></section>
       <section class="card">
         <button class="cta" id="ex">Sauvegarder tout (profils, stats, notes, corrections)</button>
         <button class="sec" id="im">Restaurer une sauvegarde</button><input type="file" id="imf" accept="application/json,.json" hidden>

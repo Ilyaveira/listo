@@ -38,6 +38,7 @@ Choix de l'utilisateur : adaptation « dans l'absolu » (un joueur fort sur un t
 
 ## Profils nommés et sauvegarde (v0.7)
 - Chaque joueur a un profil enregistré (`store.people[id]` : nom, stats, sous-stats, profil de niveau) ; les notes de difficulté sont rattachées à la personne. À l'accueil on choisit qui joue à gauche et à droite (liste + « Nouveau joueur », bouton ⇄). Avant la v0.7 le profil suivait la case : migration automatique (case gauche → 1er joueur, case droite → 2e).
+- Nombre de profils enregistrés illimité (« ＋ Nouveau profil… ») et un profil « Invité » non enregistré, remis à zéro chaque fois qu’on le choisit (adaptation neutre).
 - Données : renommer / supprimer un joueur (pas s'il est en jeu), sauvegarde complète datée et restauration, demande de stockage persistant (`navigator.storage.persist`).
 - Tout reste dans le stockage local de Chrome pour l'adresse du site : effacé si on vide les « données des sites », non partagé entre téléphones (d'où la sauvegarde).
 
