@@ -143,6 +143,7 @@ if (typeof document !== 'undefined') (function () {
   const boot = d => { DATA = d; home(); };
   if (window.NEUF_DATA) setTimeout(() => boot(window.NEUF_DATA));
   else fetch('questions.json').then(r => r.json()).then(boot).catch(() => { $app.innerHTML = '<p style="color:#fff">Impossible de charger questions.json</p>'; });
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
 
   const TX = () => DATA.taxonomy;
@@ -386,15 +387,30 @@ if (typeof document !== 'undefined') (function () {
     const rated = Object.keys(store.ratings).length, fixed = Object.keys(store.fixes).length;
     view(`<h1>🗂️ Données</h1><p class="sub">Tout reste sur ce téléphone.</p>
       <section class="card"><p class="small">${Object.keys(store.seen).length} questions déjà vues · ${store.removed.length} retirées · ${rated} notées · ${fixed} corrigées · ${DATA.questions.length} questions dans la base.</p>
-        <button class="cta" id="ex">Exporter notes et corrections (JSON)</button>
+        <p class="small" id="pst"></p>
+        <button class="cta" id="ex">Sauvegarder tout (profils, stats, notes, corrections)</button>
+        <button class="sec" id="im">Restaurer une sauvegarde</button><input type="file" id="imf" accept="application/json,.json" hidden>
         <button class="sec" id="rs" ${store.removed.length ? '' : 'disabled'}>Remettre les questions retirées</button>
         <button class="sec" id="sn">Oublier l'historique « déjà vues »</button>
         <button class="danger" id="rp">Remettre le profil de niveau à zéro</button></section>
       <button class="ghost" id="hm">Retour</button>`, 'data');
     $('#ex').onclick = () => {
       const fixes = Object.fromEntries(Object.entries(store.fixes).map(([id, f]) => [id, { ...f, question: (DATA.questions.find(q => q.id === id) || {}).q }]));
-      const blob = new Blob([JSON.stringify({ exportedAt: new Date().toISOString(), players: store.players, removed: store.removed, ratings: store.ratings, fixes, stats: store.stats, prof: store.prof, seen: store.seen }, null, 2)], { type: 'application/json' });
-      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'listo-notes.json'; a.click();
+      const blob = new Blob([JSON.stringify({ app: 'listo', exportedAt: new Date().toISOString(), ...store, fixes }, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'listo-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
+    };
+    if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(ok => { const e = $('#pst'); if (e) e.textContent = ok ? '🔒 Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.' : '⚠️ Stockage non protégé : pensez à sauvegarder de temps en temps.'; });
+    $('#im').onclick = () => $('#imf').click();
+    $('#imf').onchange = e => {
+      const f = e.target.files[0]; if (!f) return;
+      f.text().then(t => {
+        let d; try { d = JSON.parse(t); } catch { return alert('Fichier illisible.'); }
+        if (!d || typeof d !== 'object' || !d.prof || !d.stats) return alert('Ce fichier n’est pas une sauvegarde complète de Listo.');
+        if (!confirm('Remplacer les profils, stats, notes et corrections de ce téléphone par ceux de la sauvegarde du ' + String(d.exportedAt || '?').slice(0, 10) + ' ?')) return;
+        delete d.app; delete d.exportedAt;
+        for (const id in d.fixes || {}) delete d.fixes[id].question;
+        Object.assign(store, d); save(); location.reload();
+      });
     };
     $('#rs').onclick = () => { store.removed = []; save(); data(); };
     $('#sn').onclick = () => { if (confirm('Les questions déjà vues pourront revenir.')) { store.seen = {}; save(); data(); } };
