@@ -116,3 +116,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.9.6 — Choix du son de fin du temps
 
 - Accueil › réglages (si le son est activé) : « Son de fin du temps » = 🔔 Ding (cloche unique, par défaut) ou 📢 Buzzer (jeu télé : 2 ondes carrées graves désaccordées, tenues 0,85 s). Le choix est joué en aperçu, enregistré dans `prefs.endSnd`, et propre à chaque téléphone (aussi en ligne).
+
+## v0.9.7 — Diagnostic de connexion en ligne
+
+- Le message d’échec côté invité dit à quelle étape ça bloque : `[diag : serveur]` (service de mise en relation injoignable), `[diag : code]` / `[diag : hôte]` (partie inconnue ou hôte en veille), `[diag : liaison …]` (hôte trouvé mais liaison directe WebRTC échouée : réseaux différents / Wi-Fi isolant ; conseil : partage de connexion de l’hôte). Délai d’attente porté de 12 à 20 s ; échec ICE détecté immédiatement.

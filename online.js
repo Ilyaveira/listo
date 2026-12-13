@@ -36,7 +36,12 @@
     $('#hm').onclick = () => { leave(); };
   }
   const wait = txt => L.view(`<h1>🌐 Partie en ligne</h1><section class="card"><p class="center">${esc(txt)}</p></section><button class="ghost" id="hm">Annuler</button>`, 'online') || ($('#hm').onclick = leave);
-  const failMsg = e => e && e.message === 'lib' ? 'Impossible de charger le module en ligne : ouvre le jeu depuis son adresse web, avec du réseau.' : 'Connexion au service en ligne impossible (réseau ?). Réessaie.';
+  const stuckMsg = (code, stage, ice) => stage === 'serveur'
+    ? 'Ce téléphone n’arrive pas à joindre le service de mise en relation (réseau du téléphone ? réseau d’entreprise ou d’école qui bloque ?). [diag : serveur]'
+    : stage === 'hote'
+    ? 'Partie ' + code + ' : pas de réponse. Vérifie le code, et que le téléphone qui l’a créée a toujours l’appli ouverte au premier plan, écran allumé. [diag : hôte]'
+    : 'La partie ' + code + ' a été trouvée, mais la liaison directe entre ce téléphone et celui de l’hôte a échoué. Cause la plus probable : réseaux différents, ou Wi-Fi qui isole les appareils (Wi-Fi invité, certaines box, 4G). Solution la plus sûre : l’hôte active le partage de connexion de son téléphone et tous les autres s’y connectent en Wi-Fi ; sinon, tout le monde sur le même Wi-Fi. [diag : liaison ' + (ice || '?') + ']';
+  const failMsg = e => e && e.message === 'lib' ? 'Impossible de charger le module en ligne : ouvre le jeu depuis son adresse web, avec du réseau.' : 'Connexion au service en ligne impossible (réseau du téléphone ?). Réessaie. [diag : serveur]';
 
   /* =================== HÔTE =================== */
   function host() {
@@ -174,9 +179,12 @@
     wait('Connexion à la partie ' + code + '…');
     loadLib().then(() => {
       peer = new Peer(undefined, peerOpts()); O = { role: 'guest', code, s: null };
-      const timeout = setTimeout(() => { if (O && !O.s) { try { peer.destroy(); } catch { } menu('Partie ' + code + ' introuvable : vérifie le code, et que le téléphone qui l’a créée a l’appli ouverte.'); } }, 12000);
+      let stage = 'serveur', ice = '';
+      const timeout = setTimeout(() => { if (O && !O.s) { try { peer.destroy(); } catch { } menu(stuckMsg(code, stage, ice)); } }, 20000);
       peer.on('open', () => {
-        const c = peer.connect(PREFIX + code, { reliable: true }); O.conn = c;
+        stage = 'hote'; const c = peer.connect(PREFIX + code, { reliable: true }); O.conn = c;
+        const watch = () => { const pc = c.peerConnection; if (!pc) return setTimeout(watch, 300); stage = 'direct'; ice = pc.iceConnectionState; pc.addEventListener('iceconnectionstatechange', () => { ice = pc.iceConnectionState; if (ice === 'failed' && O && !O.s) { clearTimeout(timeout); try { peer.destroy(); } catch { } menu(stuckMsg(code, 'direct', ice)); } }); };
+        watch();
         c.on('open', () => { c.send({ t: 'hello', cid: myCid() }); L.keepAwake(true); });
         c.on('data', d => {
           if (d && d.t === 'state') { clearTimeout(timeout); O.s = d.s; render(d.s); }
@@ -185,7 +193,7 @@
         });
         c.on('close', () => { if (O && O.role === 'guest') lost(); });
       });
-      peer.on('error', e => { clearTimeout(timeout); if (!O || O.role !== 'guest') return; if (e.type === 'peer-unavailable') menu('Partie ' + code + ' introuvable : vérifie le code.'); else if (O.s) lost(); else menu(failMsg(e)); });
+      peer.on('error', e => { clearTimeout(timeout); if (!O || O.role !== 'guest') return; if (e.type === 'peer-unavailable') menu('Partie ' + code + ' introuvable : vérifie le code, et que le téléphone qui l’a créée a l’appli ouverte au premier plan (s’il est passé en veille ou sur une autre appli, recrée la partie). [diag : code]'); else if (O.s) lost(); else menu(failMsg(e)); });
     }).catch(e => menu(failMsg(e)));
   }
   function lost() {
