@@ -112,3 +112,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.9.5 — Son de fin de temps
 
 - Le « gong » descendant (dents de scie + carré) est remplacé par un carillon de 3 notes descendantes (mi–do–sol, timbre doux).
+
+## v0.9.6 — Choix du son de fin du temps
+
+- Accueil › réglages (si le son est activé) : « Son de fin du temps » = 🔔 Ding (cloche unique, par défaut) ou 📢 Buzzer (jeu télé : 2 ondes carrées graves désaccordées, tenues 0,85 s). Le choix est joué en aperçu, enregistré dans `prefs.endSnd`, et propre à chaque téléphone (aussi en ligne).

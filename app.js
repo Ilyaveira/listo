@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.5 (21)';
+  const APP_V = '0.9.6 (22)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -161,10 +161,15 @@ if (typeof document !== 'undefined') (function () {
     const s = ac.createBufferSource(), g = ac.createGain(), f = ac.createBiquadFilter();
     f.type = 'lowpass'; f.frequency.value = 900; g.gain.value = vol; s.buffer = b; s.connect(f).connect(g).connect(ac.destination); s.start();
   }
+  function buzzer() { // buzzer de jeu télé : son grave tenu, deux ondes carrées désaccordées
+    const ac = audio(); if (!ac || !store.prefs.sound) return; const t0 = ac.currentTime, g = ac.createGain(), f = ac.createBiquadFilter();
+    f.type = 'lowpass'; f.frequency.value = 1800; g.gain.setValueAtTime(0.0001, t0); g.gain.exponentialRampToValueAtTime(0.22, t0 + 0.02); g.gain.setValueAtTime(0.22, t0 + 0.7); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.85);
+    f.connect(g).connect(ac.destination); [146, 151].forEach(fr => { const o = ac.createOscillator(); o.type = 'square'; o.frequency.value = fr; o.connect(f); o.start(t0); o.stop(t0 + 0.9); });
+  }
   const SFX = {
     tick: () => tone(880, 0.09, { vol: 0.25 }),
     last: () => tone(1320, 0.22, { type: 'square', vol: 0.22 }),
-    zero: () => [1318, 1046, 784].forEach((f, i) => { tone(f, 0.4, { at: i * 0.14, vol: 0.22, type: 'triangle' }); tone(f * 2, 0.2, { at: i * 0.14, vol: 0.05 }); }),
+    zero: () => (store.prefs.endSnd === 'buzz' ? buzzer() : (tone(1046, 1.5, { vol: 0.3 }), tone(2093, 0.8, { vol: 0.08 }), tone(2887, 0.45, { vol: 0.04 }))),
     bomb: () => { noise(0.7, 0.9); tone(160, 0.6, { type: 'square', vol: 0.3, to: 40 }); },
     hit: p => tone(p >= 5 ? 1046 : p >= 2 ? 784 : 659, 0.12, { vol: 0.12, type: 'triangle' }),
     win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, { at: i * 0.12, vol: 0.18, type: 'triangle' })),
@@ -235,6 +240,7 @@ if (typeof document !== 'undefined') (function () {
         <div class="setting"><span>Chrono</span>${stepper('s', pf.seconds, 's')}</div>
         <div class="setting col"><span>Difficulté adaptative <button class="info" id="hi">?</button></span>
           <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${ADAPT_LABEL[k]}</button>`).join('')}</div></div>
+        ${pf.sound ? `<div class="setting"><span>Son de fin du temps</span><div class="seg" id="es">${[['ding', '🔔 Ding'], ['buzz', '📢 Buzzer']].map(([k, l]) => `<button data-e="${k}" class="${(pf.endSnd || 'ding') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : ''}
         <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${handicapStatus()}</p>
       </section>
       ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
@@ -267,6 +273,7 @@ if (typeof document !== 'undefined') (function () {
     if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(true); };
     $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(true); };
     $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
+    if ($('#es')) $('#es').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.endSnd = b.dataset.e; save(); SFX.zero(); home(true); };
     $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(true); };
     $('#go').onclick = () => { readNames(); audio(); startRound(); };
     $('#st').onclick = () => { readNames(); stats(); };

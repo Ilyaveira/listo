@@ -144,3 +144,4 @@ button.sm{width:auto;padding:6px 10px;font-size:13px;margin:0}
 .fbcard{border:2px solid #ddd6fe}
 button.ghost.sm{width:auto;padding:4px 8px;font-size:13px;margin:4px 0}
 .card button.ghost{color:var(--pri)}
+#es button{white-space:nowrap}
