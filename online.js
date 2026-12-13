@@ -43,6 +43,9 @@
     : 'La partie ' + code + ' a été trouvée, mais la liaison directe entre ce téléphone et celui de l’hôte a échoué. Cause la plus probable : réseaux différents, ou Wi-Fi qui isole les appareils (Wi-Fi invité, certaines box, 4G). Solution la plus sûre : l’hôte active le partage de connexion de son téléphone et tous les autres s’y connectent en Wi-Fi ; sinon, tout le monde sur le même Wi-Fi. [diag : liaison ' + (ice || '?') + ']';
   const failMsg = e => e && e.message === 'lib' ? 'Impossible de charger le module en ligne : ouvre le jeu depuis son adresse web, avec du réseau.' : 'Connexion au service en ligne impossible (réseau du téléphone ?). Réessaie. [diag : serveur]';
 
+  // « déjà vues » de tous les téléphones connectés (hôte + invités) : on évite les questions déjà jouées sur l'un d'eux
+  const seenAll = () => { const m = { ...store.seen }; Object.entries((O && O.seenOf) || {}).forEach(([cid, sn]) => { if (!O.conns[cid]) return; for (const [id, k] of Object.entries(sn)) m[id] = (m[id] || 0) + (+k || 0); }); return m; };
+
   /* =================== HÔTE =================== */
   function host() {
     wait('Création de la partie…');
@@ -54,7 +57,7 @@
       peer.on('error', e => { if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } host(); } else if (O && O.phase === 'lobby' && !Object.keys(O.conns).length && e.type !== 'peer-unavailable') { menu(failMsg(e)); } });
       peer.on('disconnected', () => { try { peer.reconnect(); } catch { } });
       peer.on('connection', c => {
-        c.on('data', d => { if (d && d.t === 'hello' && d.cid) { O.conns[d.cid] = c; c.cid = d.cid; if (!O.order.includes(d.cid) && O.phase === 'lobby') O.order.push(d.cid); push(); } else if (c.cid) act(c.cid, d); });
+        c.on('data', d => { if (d && d.t === 'hello' && d.cid) { O.conns[d.cid] = c; c.cid = d.cid; if (d.seen && typeof d.seen === 'object') (O.seenOf = O.seenOf || {})[d.cid] = d.seen; if (!O.order.includes(d.cid) && O.phase === 'lobby') O.order.push(d.cid); push(); } else if (c.cid) act(c.cid, d); });
         c.on('close', () => { if (c.cid && O && O.conns[c.cid] === c) { delete O.conns[c.cid]; if (O.phase === 'lobby' && !O.dev[c.cid]) O.order = O.order.filter(x => x !== c.cid); push(); } });
       });
     }).catch(e => menu(failMsg(e)));
@@ -114,7 +117,7 @@
     if (ids.length < 2) return false;
     store.slot = ids; L.bindSlots();
     const pf = store.prefs, N = ids.length, dmap = difficultyMap(L.data().questions, store.qres, store.ratings);
-    const r = pickRoundN(L.poolFor(pf.subs), store.seen, N, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
+    const r = pickRoundN(L.poolFor(pf.subs), seenAll(), N, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
     if (!r) { O.msg = `Pas assez de questions dans les catégories choisies (${N * pf.n} nécessaires).`; return true; }
     O.msg = '';
     const order = []; for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][i] });
@@ -152,7 +155,7 @@
       s.left = Math.max(0, G.end - Date.now()); s.secs = store.prefs.seconds; s.ev = G.ev;
       s.raw = G.hit.reduce((x, i) => x + G.items[i].p, 0); s.cnt = G.hit.filter(j => !G.items[j].bomb).length;
       if (s.role === 'validate') s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) }));
-      else { s.found = G.hit.map(i => ({ t: G.items[i].t, p: G.items[i].p, bomb: G.items[i].bomb })); s.rest = G.items.filter((it, i) => !it.bomb && !G.hit.includes(i)).map(it => ({ p: it.p, n: Math.max(4, Math.min(14, it.t.length)) })).sort((a, b) => a.p - b.p); }
+      else { const hit = i => G.hit.includes(i); s.slots = G.items.map((it, i) => it.bomb ? null : hit(i) ? { t: it.t, p: it.p, hit: 1 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean); s.boom = G.items.some((it, i) => it.bomb && hit(i)) ? G.items.find(it => it.bomb).t : null; }
     }
     if (O.phase === 'review') {
       s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) })); Object.assign(s, G.last);
@@ -185,7 +188,7 @@
         stage = 'hote'; const c = peer.connect(PREFIX + code, { reliable: true }); O.conn = c;
         const watch = () => { const pc = c.peerConnection; if (!pc) return setTimeout(watch, 300); stage = 'direct'; ice = pc.iceConnectionState; pc.addEventListener('iceconnectionstatechange', () => { ice = pc.iceConnectionState; if (ice === 'failed' && O && !O.s) { clearTimeout(timeout); try { peer.destroy(); } catch { } menu(stuckMsg(code, 'direct', ice)); } }); };
         watch();
-        c.on('open', () => { c.send({ t: 'hello', cid: myCid() }); L.keepAwake(true); });
+        c.on('open', () => { c.send({ t: 'hello', cid: myCid(), seen: store.seen }); L.keepAwake(true); });
         c.on('data', d => {
           if (d && d.t === 'state') { clearTimeout(timeout); O.s = d.s; render(d.s); }
           else if (d && d.t === 'res') { const q = L.data().questions.find(x => x.id === d.qid); if (!q || typeof d.raw !== 'number') return;
@@ -264,7 +267,7 @@
     localEnd = Date.now() + s.left;
     let list;
     if (val) list = `<div id="olist" class="list">${s.items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>`;
-    else list = `<div class="list">${s.found.map(it => `<div class="ans hit ${it.bomb ? 'bomb' : ''}"><span>${it.bomb ? '💣 ' : '✔ '}${esc(it.t)}</span><b>${it.bomb ? '−5' : '+' + it.p}</b></div>`).join('')}${s.rest.map(it => `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}</div>`;
+    else list = `<div class="list">${s.slots.map(it => it.hit ? `<div class="ans hit"><span>✔ ${esc(it.t)}</span><b>+${it.p}</b></div>` : `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}${s.boom ? `<div class="ans hit bomb"><span>💣 ${esc(s.boom)}</span><b>−5</b></div>` : ''}</div>`;
     const head = val ? `Tu valides : touche ce que dit ${who(s, s.p)}` : ans ? 'À toi ! Dis tes réponses à voix haute' : `${who(s, s.p)} répond · ${who(s, s.v)} valide`;
     L.view(`${tag(s)}${dots(s)}<section class="card playcard">
         <div class="playhead"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><b id="tm">${Math.ceil(s.left / 1000)}</b></div>

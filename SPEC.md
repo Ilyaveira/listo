@@ -120,3 +120,10 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.9.7 — Diagnostic de connexion en ligne
 
 - Le message d’échec côté invité dit à quelle étape ça bloque : `[diag : serveur]` (service de mise en relation injoignable), `[diag : code]` / `[diag : hôte]` (partie inconnue ou hôte en veille), `[diag : liaison …]` (hôte trouvé mais liaison directe WebRTC échouée : réseaux différents / Wi-Fi isolant ; conseil : partage de connexion de l’hôte). Délai d’attente porté de 12 à 20 s ; échec ICE détecté immédiatement.
+
+## v0.9.8 — Jeu en ligne : flash, ordre des réponses, questions déjà vues
+
+- Flash noir : `view()` testait `classList.contains("online play")` (deux classes dans une chaîne → toujours faux), donc chaque validation reconstruisait l’écran et rejouait l’animation d’entrée de la carte. Le test vérifie maintenant chaque classe.
+- Liste de celui qui répond / observe : ordre fixe, identique à celle du validateur ; une réponse validée se dévoile à sa place ; la bombe touchée s’ajoute en dernier.
+- Tirage en ligne : chaque invité envoie ses « déjà vues » à la connexion ; l’hôte tire en évitant les questions vues sur n’importe quel téléphone connecté.
+- Constat : le tirage était déjà aléatoire (deux téléphones neufs : 0 question commune sur 10 en adaptatif désactivé, 0,4 en adaptatif normal, mesuré sur 6 tirages).

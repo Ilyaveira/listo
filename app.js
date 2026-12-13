@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.7 (23)';
+  const APP_V = '0.9.8 (24)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -205,7 +205,7 @@ if (typeof document !== 'undefined') (function () {
   };
   const view = (html, cls = '', stay = false) => {
     $$('.confetti,.float').forEach(e => e.remove());
-    if (stay && $app.classList.contains(cls)) {
+    if (stay && cls && cls.split(' ').every(c => $app.classList.contains(c))) {
       const t = document.createElement('div'); t.innerHTML = html; $app.classList.add('still');
       const ac = [...$app.children], bc = [...t.children];
       if (ac.length === bc.length) { ac.forEach((n, i) => morph(n, bc[i], 6)); return; }
