@@ -153,3 +153,8 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.12.1 — Retours du 13/12/2026
 
 - physchim-008 (lois de physique) et moyen-age-009 (saints du Moyen Âge) : moyenne → dure (notées « Dure », 2 réponses à 5 pts). sci-g002 (os) : facile, confirmée par la note « Facile ».
+
+## v0.13.0 — Accueil sans défilement
+
+- Accueil réorganisé pour tenir sur un écran : en-tête compact ; « ＋ Ajouter » dans l’en-tête Joueurs ; catégories en grille 3×3 aux libellés courts (`CAT_SHORT` : Culture pop = Divertissement, Géo = Géographie / Économie, Société = Sociales et divers ; nom complet en infobulle) avec ▾ intégré ; réglages repliés dans « ⚙️ Réglages » (résumé : questions/joueur · chrono · adaptatif ; état ouvert conservé) ; barre d’icônes En ligne · Animateur · Stats · Données · Son. Variante plus serrée si hauteur ≤ 700 px.
+- Mesuré sans défilement : 360×640 jusqu’à 4 joueurs, 390×750 jusqu’à 6, 375×560 jusqu’à 3. Défilement léger au-delà (ex. 6 joueurs en 360×640 : +31 px) et quand on ouvre sous-catégories ou réglages.

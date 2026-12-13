@@ -125,7 +125,7 @@ if (typeof module !== 'undefined') module.exports = { nameKey, pot, gapRatio, pi
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.12.1 (30)';
+  const APP_V = '0.13.0 (31)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -246,38 +246,38 @@ if (typeof document !== 'undefined') (function () {
   const stepper = (id, val, unit) => `<div class="stepper" data-id="${id}"><button class="st" data-d="-1">−</button><span><b id="${id}">${val}</b> ${unit}</span><button class="st" data-d="1">+</button></div>`;
 
   /* ---------- Accueil ---------- */
+  let cfgOpen = false;
+  const CAT_SHORT = { sport: 'Sport', arts: 'Arts', divertissement: 'Culture pop', histoire: 'Histoire', geo: 'Géo', gastro: 'Gastro', science: 'Sciences', divers: 'Société' };
   function home(stay = false) {
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = store.slot.length * pf.n;
     view(`
-      <header class="hero"><div class="logo"><svg width="64" height="64" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+      <header class="hero"><div class="logo"><svg width="42" height="42" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
       <section class="card">
-        <div class="head"><h2>Joueurs</h2><span class="small">dans l'ordre de jeu · ${store.slot.length}/${MAXP}</span></div>
+        <div class="head"><h2>Joueurs <span class="small">· ordre de jeu</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
         ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
-        ${store.slot.length < MAXP ? '<button class="sec" id="addp">＋ Ajouter un joueur</button>' : ''}
       </section>
       <section class="card">
         <div class="head"><h2>Catégories</h2><span class="small">${pool.length} / ${total} questions</span></div>
-        <div class="chips" id="cats">
-          <button class="chip ${pf.subs.length === 0 ? 'on' : ''}" data-c="">✨ Toutes</button>
+        <div class="cgrid" id="cats">
+          <span class="cc"><button class="ccm ${pf.subs.length === 0 ? 'on' : ''}" data-c=""><i>✨</i>Toutes</button></span>
           ${Object.keys(TX()).map(c => { const all = allSubs(c), k = all.filter(x => pf.subs.includes(x)).length;
-            return `<span class="cgrp"><button class="chip ${k === all.length ? 'on' : k ? 'part' : ''}" data-c="${c}">${catIcon(c)} ${esc(catName(c))}${k && k < all.length ? ` <small>${k}/${all.length}</small>` : ''}</button><button class="chip more ${openCat === c ? 'open' : ''}" data-o="${c}" aria-label="Sous-catégories">▾</button></span>`; }).join('')}
+            return `<span class="cc"><button class="ccm ${k === all.length ? 'on' : k ? 'part' : ''}" data-c="${c}" title="${esc(catName(c))}"><i>${catIcon(c)}</i>${esc(CAT_SHORT[c] || catName(c))}${k && k < all.length ? ` <small>${k}/${all.length}</small>` : ''}</button><button class="cco ${openCat === c ? 'open' : ''}" data-o="${c}" aria-label="Sous-catégories de ${esc(catName(c))}">▾</button></span>`; }).join('')}
         </div>
         <div class="subs" ${openCat ? '' : 'hidden'}>${openCat ? `<p class="small">${catIcon(openCat)} ${esc(catName(openCat))} : choisis des sous-catégories</p><div class="chips" id="subs">${Object.entries(TX()[openCat].subs).map(([s, v]) => { const key = openCat + '/' + s, n = DATA.questions.filter(q => subKey(q) === key && !store.removed.includes(q.id)).length; return `<button class="chip ${pf.subs.includes(key) ? 'on' : ''}" data-s="${key}">${esc(v[0])} <small>${n}</small></button>`; }).join('')}</div>` : ''}</div>
       </section>
-      <section class="card">
+      <section class="card cfgcard"><details class="cfg" id="cfg" ${cfgOpen ? 'open' : ''}><summary><span>⚙️ Réglages</span><span class="small">${pf.n} q./joueur · ${pf.seconds} s · adapt. ${ADAPT_LABEL[pf.hcap].toLowerCase()}</span></summary>
         <div class="setting"><span>Questions par joueur</span>${stepper('n', pf.n, '')}</div>
         <div class="setting"><span>Chrono</span>${stepper('s', pf.seconds, 's')}</div>
         <div class="setting col"><span>Difficulté adaptative <button class="info" id="hi">?</button></span>
           <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${ADAPT_LABEL[k]}</button>`).join('')}</div></div>
         ${pf.sound ? `<div class="setting"><span>Son de fin du temps</span><div class="seg" id="es">${[['ding', '🔔 Ding'], ['buzz', '📢 Buzzer']].map(([k, l]) => `<button data-e="${k}" class="${(pf.endSnd || 'ding') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : ''}
         <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${handicapStatus()}</p>
-      </section>
+      </details></section>
       ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
       <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
-      <nav class="tabs"><button id="st">📊 Stats</button><button id="snd">${pf.sound ? '🔊 Son' : '🔇 Muet'}</button><button id="dt">🗂️ Données</button></nav>
-      <button class="sec" id="onl">🌐 Jouer en ligne, chacun sur son téléphone</button>
-      <button class="sec" id="anim">🎤 Mode animateur : une personne pose les questions à tous</button>`, 'home', stay);
+      <nav class="tabs icons"><button id="onl"><i>🌐</i>En ligne</button><button id="anim"><i>🎤</i>Animateur</button><button id="st"><i>📊</i>Stats</button><button id="dt"><i>🗂️</i>Données</button><button id="snd"><i>${pf.sound ? '🔊' : '🔇'}</i>${pf.sound ? 'Son' : 'Muet'}</button></nav>`, 'home', stay);
+    $('#cfg').ontoggle = () => { cfgOpen = $('#cfg').open; };
     const readNames = () => { };
     $$('.prow select').forEach(sel => sel.onchange = e => {
       const k = +sel.dataset.k; let id = e.target.value;

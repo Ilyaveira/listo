@@ -159,3 +159,42 @@ button.ghost.sm{width:auto;padding:4px 8px;font-size:13px;margin:4px 0}
 .play .playfoot{margin-top:8px}
 .play .playfoot .live b{font-size:clamp(17px,2.6dvh,22px)}
 .play .playfoot button{padding-top:clamp(8px,1.4dvh,14px);padding-bottom:clamp(8px,1.4dvh,14px)}
+/* accueil compact (tient sans défiler) */
+.home .hero{margin:0 0 8px;gap:10px}.home .logo{width:42px;height:42px;border-radius:12px;box-shadow:0 3px 0 #4c1d95}.home .hero h1{font-size:24px;margin:0}.home .hero .sub{font-size:12.5px}
+.home .card{padding:10px 12px;margin-bottom:8px}
+.home .head{margin-bottom:6px;align-items:center}.home .head h2{font-size:16px;margin:0}
+.home .prow{margin:0 0 6px}.home .prow select{padding:8px 10px}.home .ib{width:36px;height:36px}.home .ib0{width:36px}
+button.addp{background:#efeaff;color:var(--pri);border-radius:10px}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cc{position:relative;display:block}
+.ccm{width:100%;padding:6px 22px 6px 6px;border-radius:12px;background:#f3f0fb;color:var(--ink);font-size:12.5px;font-weight:600;border:2px solid transparent;display:flex;align-items:center;gap:4px;min-height:40px;line-height:1.1;text-align:left}
+.ccm i{font-style:normal;font-size:16px}.ccm small{opacity:.7;font-size:10px}
+.ccm.on{background:#e6fbf8;border-color:var(--ok);color:#0f766e}.ccm.part{background:#fff7e6;border-color:var(--warn);color:#92400e}
+.cco{position:absolute;right:2px;top:2px;bottom:2px;width:22px;padding:0;border-radius:0 10px 10px 0;background:transparent;color:var(--mut);font-size:12px}
+.cco.open{background:var(--pri);color:#fff}
+.cc:first-child .ccm{padding-right:6px}
+.home .subs{margin-top:8px}
+details.cfg summary{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;cursor:pointer;list-style:none;padding:2px 0}
+details.cfg summary::-webkit-details-marker{display:none}
+details.cfg summary .small{margin:0;text-align:right}
+details.cfg[open] summary{margin-bottom:6px}
+.home button.cta{margin:2px 0 8px;padding:14px}
+.tabs.icons button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:7px 2px;line-height:1.1}
+.tabs.icons i{font-style:normal;font-size:19px}
+.cgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+details.cfg summary>span:first-child{white-space:nowrap}
+details.cfg summary .small{font-size:12px}
+#app.home{padding-bottom:8px}
+.home .prow{margin:0 0 5px}.home .prow select{padding:6px 10px;min-height:36px}.home .ib{width:34px;height:34px}.home .ib0{width:34px}
+.home .card{padding:9px 11px;margin-bottom:7px}
+.ccm{min-height:38px}
+@media (max-height:700px){
+  .home .hero .sub{display:none}.home .hero{margin-bottom:5px}.home .logo,.home .logo svg{width:34px;height:34px}.home .hero h1{font-size:21px}
+  .ccm{min-height:33px;padding-top:4px;padding-bottom:4px}.cgrid{gap:5px}
+  .home button.cta{padding:11px;font-size:17px;margin-bottom:6px}
+  .home .prow select{min-height:33px;padding:4px 10px}.home .ib{width:32px;height:32px}.home .ib0{width:32px}
+  .tabs.icons button{padding:5px 2px}.tabs.icons i{font-size:17px}
+  .home .card{margin-bottom:6px}
+}
+#app.home{padding-top:max(10px,env(safe-area-inset-top))}
+.ccm{padding-right:19px}.cco{width:18px}@media (max-width:370px){.ccm{font-size:12px;gap:3px}.ccm i{font-size:15px}}
