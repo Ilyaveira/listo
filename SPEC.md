@@ -144,3 +144,8 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.11.1 — Écran de jeu sans défilement
 
 - Écran de jeu (`#app.play`, hors ligne et en ligne) compacté et proportionné à la hauteur visible (`dvh`, `clamp`) : liste des 9 réponses + bombe + « Terminer » visibles sans défiler. Mesuré : validateur en ligne, bouton Terminer en bas à 536 px sur un écran de 560 px, 562/640, 691/750.
+
+## v0.12.0 — Mode animateur
+
+- Accueil › « 🎤 Mode animateur » : un seul téléphone ; l’animateur (qui ne joue pas) lit la question, lance le chrono et coche les réponses dites par le groupe, qui répond en même temps. Réglages : nombre de questions (1-50, `prefs.animN`), « Toutes » ou « Plutôt faciles » (`prefs.animLvl`, lvl = facile) ; catégories et chrono de l’accueil. Possibilité de passer une question.
+- Pas de points ni de classement. Aucun profil modifié (ni stats, ni niveau, ni `qres`) : seulement `seen` (+1) et, si le groupe note, `ratings[qid]._anim` (affine la difficulté estimée de la question). Signalement / retrait comme en partie normale ; compte rendu « mode animateur » copiable en fin de partie.
