@@ -149,3 +149,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - Accueil › « 🎤 Mode animateur » : un seul téléphone ; l’animateur (qui ne joue pas) lit la question, lance le chrono et coche les réponses dites par le groupe, qui répond en même temps. Réglages : nombre de questions (1-50, `prefs.animN`), « Toutes » ou « Plutôt faciles » (`prefs.animLvl`, lvl = facile) ; catégories et chrono de l’accueil. Possibilité de passer une question.
 - Pas de points ni de classement. Aucun profil modifié (ni stats, ni niveau, ni `qres`) : seulement `seen` (+1) et, si le groupe note, `ratings[qid]._anim` (affine la difficulté estimée de la question). Signalement / retrait comme en partie normale ; compte rendu « mode animateur » copiable en fin de partie.
+
+## v0.12.1 — Retours du 13/12/2026
+
+- physchim-008 (lois de physique) et moyen-age-009 (saints du Moyen Âge) : moyenne → dure (notées « Dure », 2 réponses à 5 pts). sci-g002 (os) : facile, confirmée par la note « Facile ».
