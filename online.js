@@ -8,7 +8,7 @@
   const L = window.LISTO; if (!L) return;
   const { $, $$, esc, store } = L;
   const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', PREFIX = 'listo-';
-  let peer = null, O = null, tick = null, localEnd = 0, lastSec = null, lastEv = 0, lastKey = '';
+  let peer = null, O = null, tick = null, localEnd = 0, lastSec = null, lastEv = 0, lastKey = '', zeroDone = false, lastRole = '';
 
   // Serveur de signalisation : nuage PeerJS gratuit par défaut ; ?peer=hote:port pour un serveur local (tests)
   const peerOpts = () => { const u = new URLSearchParams(location.search).get('peer'); if (!u) return { debug: 0 }; const [host, port] = u.split(':'); return { host, port: +port, path: '/', secure: false, debug: 0 }; };
@@ -133,7 +133,7 @@
     L.applyResult(t.p, t.q, raw);
     const owner = G.players[t.p];
     for (const [c, conn] of Object.entries(O.conns)) { try { conn.send({ t: 'res', qid: t.q.id, raw, mine: O.dev[c] === owner }); } catch { } }
-    G.last = { raw, found: G.hit.filter(j => !G.items[j].bomb).length, boom: G.hit.some(j => G.items[j].bomb) };
+    G.last = { timeUp: Date.now() >= G.end - 150, raw, found: G.hit.filter(j => !G.items[j].bomb).length, boom: G.hit.some(j => G.items[j].bomb) };
     O.phase = 'review'; push();
   }
   // État vu par chaque téléphone (la liste n'est envoyée en clair qu'au validateur)
@@ -219,6 +219,9 @@
     if (!s) return;
     const key = s.phase + ':' + (s.i ?? '');
     const stay = key === lastKey; lastKey = key;
+    // son de fin du temps : joué dès que l'hôte clôt le tour au chrono (le compte à rebours local peut ne pas atteindre 0 avant)
+    if (s.phase === 'play' && !stay) zeroDone = false;
+    if (s.phase === 'review' && !stay && s.timeUp && !zeroDone && (lastRole === 'validate' || lastRole === 'answer')) { zeroDone = true; L.SFX.zero(); }
     if (s.phase !== 'play') { stopTick(); lastSec = null; }
     if (s.phase === 'lobby') return lobby(s, stay);
     if (s.phase === 'intro') return intro(s, stay);
@@ -263,7 +266,7 @@
   }
 
   function play(s, stay) {
-    const R = 52, CIRC = 2 * Math.PI * R, val = s.role === 'validate', ans = s.role === 'answer';
+    const R = 52, CIRC = 2 * Math.PI * R, val = s.role === 'validate', ans = s.role === 'answer'; lastRole = s.role;
     localEnd = Date.now() + s.left;
     let list;
     if (val) list = `<div id="olist" class="list">${s.items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>`;
@@ -282,7 +285,7 @@
       const left = Math.max(0, localEnd - Date.now()), sec = Math.ceil(left / 1000), tm = $('#tm'), rg = $('#rg'); if (!tm) return;
       tm.textContent = sec; rg.style.strokeDashoffset = CIRC * (1 - left / (s.secs * 1000));
       if (sec !== lastSec) { lastSec = sec; const ring = $('.ring'); if (sec <= 10 && ring) ring.classList.add('hot');
-        if (val) { if (sec === 0) L.SFX.zero(); else if (sec <= 3) L.SFX.last(); else if (sec <= 10) L.SFX.tick(); } }
+        if (sec === 0 && !zeroDone && (val || ans)) { zeroDone = true; L.SFX.zero(); } else if (val) { if (sec === 0) { } else if (sec <= 3) L.SFX.last(); else if (sec <= 10) L.SFX.tick(); } }
     }, 100);
   }
 

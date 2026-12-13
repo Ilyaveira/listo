@@ -127,3 +127,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Liste de celui qui répond / observe : ordre fixe, identique à celle du validateur ; une réponse validée se dévoile à sa place ; la bombe touchée s’ajoute en dernier.
 - Tirage en ligne : chaque invité envoie ses « déjà vues » à la connexion ; l’hôte tire en évitant les questions vues sur n’importe quel téléphone connecté.
 - Constat : le tirage était déjà aléatoire (deux téléphones neufs : 0 question commune sur 10 en adaptatif désactivé, 0,4 en adaptatif normal, mesuré sur 6 tirages).
+
+## v0.9.9 — Son de fin du temps en ligne
+
+- Bug : l’hôte clôt le tour dès la fin du chrono et l’écran de bilan arrêtait le compte à rebours local du validateur avant qu’il atteigne 0 → son souvent absent. Désormais le bilan porte `timeUp` et le son (ding ou buzzer, réglage de chaque téléphone) est joué une seule fois, chez celui qui répond et chez le validateur, au compte à rebours local ou à l’arrivée du bilan, selon ce qui arrive en premier.

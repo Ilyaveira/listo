@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.8 (24)';
+  const APP_V = '0.9.9 (25)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
