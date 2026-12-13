@@ -108,3 +108,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.9.4 — Retrait de questions jugées trop savantes
 
 - Supprimées à la demande (appartenance à un groupe de classification que le grand public ne maîtrise pas) : animaux-013 (passereaux), animaux-015 (cervidés), animaux-016 (mustélidés). Base : 1220 questions.
+
+## v0.9.5 — Son de fin de temps
+
+- Le « gong » descendant (dents de scie + carré) est remplacé par un carillon de 3 notes descendantes (mi–do–sol, timbre doux).

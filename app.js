@@ -95,7 +95,7 @@ if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, 
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.4 (20)';
+  const APP_V = '0.9.5 (21)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -164,7 +164,7 @@ if (typeof document !== 'undefined') (function () {
   const SFX = {
     tick: () => tone(880, 0.09, { vol: 0.25 }),
     last: () => tone(1320, 0.22, { type: 'square', vol: 0.22 }),
-    zero: () => { tone(660, 0.9, { type: 'sawtooth', vol: 0.3, to: 220 }); tone(330, 0.9, { type: 'square', vol: 0.15, to: 110 }); },
+    zero: () => [1318, 1046, 784].forEach((f, i) => { tone(f, 0.4, { at: i * 0.14, vol: 0.22, type: 'triangle' }); tone(f * 2, 0.2, { at: i * 0.14, vol: 0.05 }); }),
     bomb: () => { noise(0.7, 0.9); tone(160, 0.6, { type: 'square', vol: 0.3, to: 40 }); },
     hit: p => tone(p >= 5 ? 1046 : p >= 2 ? 784 : 659, 0.12, { vol: 0.12, type: 'triangle' }),
     win: () => [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, { at: i * 0.12, vol: 0.18, type: 'triangle' })),
