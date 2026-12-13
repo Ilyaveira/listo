@@ -2452,6 +2452,7 @@
    "source": null,
    "note": "Valides non prévus : Sadi Carnot, Jean Casimir-Perier, Émile Loubet, Armand Fallières, Paul Deschanel, Alexandre Millerand, Gaston Doumergue, Albert Lebrun. Clemenceau fut président du Conseil, jamais président de la République.",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -2504,6 +2505,7 @@
    "source": null,
    "note": "Nombreux valides non prévus : Debré, Pompidou, Chirac, Fabius, Cresson, Bérégovoy, Balladur, Raffarin, Villepin, Fillon, Ayrault, Valls, Cazeneuve, Borne, Attal, Barnier, Couve de Murville.",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -2868,6 +2870,7 @@
    "source": null,
    "note": "Nombreux valides non prévus : Trump, Biden, Clinton, George Bush, George W. Bush, Nixon, Franklin D. Roosevelt, Theodore Roosevelt, Lyndon Johnson, Ford, Wilson, Adams…",
    "sub": "pol-int",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -2920,6 +2923,7 @@
    "source": null,
    "note": "Valides non prévus : Rousseau, Pierre Curie, André Malraux, Jean Monnet, René Cassin, Missak et Mélinée Manouchian, Maurice Genevoix, Germaine Tillion, Geneviève de Gaulle-Anthonioz, Félix Éboué, Condorcet, Monge, Lazare Carnot. Joséphine Baker : cénotaphe seulement (inhumée à Monaco). De Gaulle repose à Colombey-les-Deux-Églises.",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -3076,6 +3080,7 @@
    "source": null,
    "note": "Valides non prévus : Juan Sebastián Elcano, Francis Drake, Sébastien Cabot, Hernán Cortés et Francisco Pizarro (conquistadors, à l'appréciation). Marco Polo voyage au XIIIe siècle ; Cook et La Pérouse au XVIIIe.",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -3128,6 +3133,7 @@
    "source": null,
    "note": "Valides non prévus : Menahem Begin, Frederik de Klerk, Theodore Roosevelt, Lech Wałęsa, Kim Dae-jung, Óscar Arias, Juan Manuel Santos, Ellen Johnson Sirleaf, Abiy Ahmed, Aristide Briand, Lester Pearson, Eisaku Satō. Yasser Arafat : à l'appréciation. Gandhi n'a jamais reçu le prix.",
    "sub": "pol-int",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -3336,6 +3342,7 @@
    "source": null,
    "note": "Valides non prévus : Charles de Gaulle (1965), Georges Pompidou, Valéry Giscard d'Estaing, François Hollande. Liste complète : 13 personnes.",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -3440,6 +3447,7 @@
    "source": null,
    "note": "Liste complète en 9. Julie Gayet : relation pendant le mandat de Hollande mais jamais compagne officielle, à l'appréciation. Ségolène Royal s'est séparée de François Hollande en 2007, avant son mandat.",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -3856,6 +3864,7 @@
    "source": null,
    "note": "Valides non prévus : Ousmane Dembélé (2025), Ronaldo (brésilien), Ronaldinho, Kaká, Luka Modrić, Rodri, Marco van Basten, Franz Beckenbauer, Gerd Müller, Eusébio, Alfredo Di Stéfano, George Best, Andriy Shevchenko, Pavel Nedvěd, Fabio Cannavaro, Michael Owen, Lothar Matthäus, Ruud Gullit… Thierry Henry ne l'a jamais remporté. Dembélé lauréat 2025 confirmé (UEFA).",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -3908,6 +3917,7 @@
    "source": null,
    "note": "Valides non prévus : Laurent Blanc, Thierry Henry, Youri Djorkaeff, David Trezeguet, Christian Karembeu, Frank Lebœuf, Christophe Dugarry, Robert Pirès, Patrick Vieira, Vincent Candela, Bernard Diomède, Bernard Lama, Lionel Charbonnier.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -3960,6 +3970,7 @@
    "source": null,
    "note": "Valides non prévus : Olivier Giroud, Blaise Matuidi, Lucas Hernandez, Ousmane Dembélé, Nabil Fekir, Corentin Tolisso, Thomas Lemar, Florian Thauvin, Presnel Kimpembe, Adil Rami, Djibril Sidibé, Benjamin Mendy, Steve Mandanda, Alphonse Areola.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -4220,6 +4231,7 @@
    "source": null,
    "note": "Valides non prévus : Nicolas Anelka, Lassana Diarra, Ferland Mendy, Theo Hernández, Julien Faubert. Griezmann a joué à l'Atlético de Madrid et au FC Barcelone.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -4272,6 +4284,7 @@
    "source": null,
    "note": "Valides non prévus : Henri Michel, Stefan Kovács, Albert Batteux, Georges Boulogne, Just Fontaine. Arsène Wenger n'a jamais été sélectionneur. Zidane écarté comme bombe (succession de Deschamps après 2026 : donnée récente).",
    "sub": "football",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -4480,6 +4493,7 @@
    "source": null,
    "note": "Valide non prévu : Jean-Pierre Papin (30 buts). Liste complète : 10 joueurs. Cantona : 20 buts ; Zidane : 31 ; Fontaine : 30.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -4584,6 +4598,7 @@
    "source": null,
    "note": "Valides non prévus : Maxwell, Nenê, Alex, Ricardo, Ceará, Rafinha… Ronaldo (le Brésilien) n'a jamais joué au PSG.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -4688,6 +4703,7 @@
    "source": null,
    "note": "Valides non prévus : Jupp Heynckes, Hansi Flick, Frank Rijkaard, Vicente del Bosque, Rafael Benítez, Thomas Tuchel, Roberto Di Matteo, Arrigo Sacchi, Fabio Capello, Johan Cruyff, Louis van Gaal, Marcello Lippi, Bob Paisley, Ernst Happel. Wenger n'a jamais gagné la C1.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -4792,6 +4808,7 @@
    "source": null,
    "note": "Nombreux valides non prévus : Fabien Barthez, Didier Deschamps, Marcel Desailly, Éric Cantona, Steve Mandanda, Mathieu Valbuena, Samir Nasri, Robert Pirès, André-Pierre Gignac, Florian Thauvin, Fabrizio Ravanelli, Jean Tigana, Alain Giresse… Zidane, né à Marseille, n'a jamais joué à l'OM.",
    "sub": "football",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -4896,6 +4913,7 @@
    "source": null,
    "note": "Valides non prévus : Achraf Hakimi, Sergio Ramos, Keylor Navas, Gianluigi Donnarumma, Gianluigi Buffon, Thiago Motta, Javier Pastore, Ezequiel Lavezzi, Mauricio Pochettino, Vitinha, Kvaratskhelia… Cristiano Ronaldo n'a jamais joué au PSG.",
    "sub": "football",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -5156,6 +5174,7 @@
    "source": null,
    "note": "Manet n'a jamais exposé avec les impressionnistes. Valides non prévus : Mary Cassatt, Armand Guillaumin, Seurat, Signac (1886)…",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -5416,6 +5435,7 @@
    "source": null,
    "note": "Ronsard : XVIe siècle. Valides non prévus : Théophile Gautier, Leconte de Lisle, Lautréamont, José-Maria de Heredia, Tristan Corbière…",
    "sub": "poesie-theatre",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -5468,6 +5488,7 @@
    "source": null,
    "note": "Rubens : flamand, baroque. Valides non prévus : Piero della Francesca, Giovanni Bellini, Giorgione, Le Corrège, Uccello, Masaccio…",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -5572,6 +5593,7 @@
    "source": null,
    "note": "Prix créé en 1901, Hugo mort en 1885. Valides non prévus : Jean-Paul Sartre (1964, a refusé le prix), Sully Prudhomme, Frédéric Mistral, Henri Bergson, Roger Martin du Gard, Saint-John Perse, Gao Xingjian.",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -5832,6 +5854,7 @@
    "source": null,
    "note": "Dürer : allemand. Valides non prévus : Van Dyck, Memling, Rogier van der Weyden, Escher, Jordaens…",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -5988,6 +6011,7 @@
    "source": null,
    "note": "Poirot est un personnage. Valides non prévus : Dashiell Hammett, Jean-Christophe Grangé, Franck Thilliez, Harlan Coben, Henning Mankell, Jo Nesbø, Edgar Allan Poe…",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -6092,6 +6116,7 @@
    "source": null,
    "note": "Valides non prévus : Neville Londubat, McGonagall, Dobby, Luna Lovegood, Ginny Weasley, Bellatrix Lestrange…",
    "sub": "jeunesse",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -6352,6 +6377,7 @@
    "source": null,
    "note": "Mortimer : héros de Blake et Mortimer (E. P. Jacobs, collaborateur d'Hergé), confusion possible avec Tournesol. Valides non prévus : Général Alcazar, Abdallah, Irma, Allan, Oliveira da Figueira…",
    "sub": "bd",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -6664,6 +6690,7 @@
    "source": null,
    "note": "Spock : Star Trek. Anakin Skywalker = Dark Vador (même personnage). Valides non prévus : R2-D2, C-3PO, Palpatine, Boba Fett, Padmé, Qui-Gon Jinn, Rey, Kylo Ren…",
    "sub": "cine-int",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -7236,6 +7263,7 @@
    "source": null,
    "note": "Tom et Jerry : MGM, pas Looney Tunes. Valides non prévus : Porky Pig, Sam le pirate, Pépé le putois, Charlie le coq, Marvin le Martien, Lola Bunny…",
    "sub": "animation",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -7340,6 +7368,7 @@
    "source": null,
    "note": "Batman : DC Comics. Valides non prévus : Deadpool, Black Widow, Ant-Man, Captain Marvel, Hawkeye, la Torche humaine, Silver Surfer, Cyclope…",
    "sub": "bd",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -7548,6 +7577,7 @@
    "source": "https://www.lalibre.be/culture/musique/2017/12/06/des-retrouvailles-manquees-entre-johnny-et-la-belgique-de-son-pere-RTRKHRSFTNA7JGL4IAZRMTSIAI/",
    "note": "Johnny Hallyday : français (père belge) ; a demandé la nationalité belge en 2006, ne l'a jamais obtenue (renonce en 2007). Lara Fabian : belgo-canadienne. Valides non prévus : Salvatore Adamo, Typh Barrow…",
    "sub": "chanson-fr",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -7652,6 +7682,7 @@
    "source": null,
    "note": "Poulidor n'a jamais gagné le Tour. Valides non prévus : André Leducq, Henri Pélissier, Roger Lapébie, Roger Walkowiak, Georges Speicher, Lucien Aimar, Gustave Garrigou…",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -7704,6 +7735,7 @@
    "source": null,
    "note": "Sampras n'a jamais gagné Roland-Garros. Valides non prévus : Carlos Alcaraz (2024), Ivan Lendl, Mats Wilander, Jim Courier, Sergi Bruguera, Thomas Muster, Kafelnikov, Juan Carlos Ferrero, Guillermo Vilas…",
    "sub": "tennis",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -7756,6 +7788,7 @@
    "source": null,
    "note": "Kournikova n'a gagné le Grand Chelem qu'en double. Valides non prévus : Venus Williams, Monica Seles, Chris Evert, Martina Hingis, Kim Clijsters, Iga Świątek, Naomi Osaka…",
    "sub": "tennis",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -7808,6 +7841,7 @@
    "source": null,
    "note": "Valides non prévus : Mika Häkkinen, Kimi Räikkönen, Nelson Piquet, Jackie Stewart, Jim Clark, Damon Hill, Jenson Button, Nico Rosberg…",
    "sub": "mecanique",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -7964,6 +7998,7 @@
    "source": "https://www.olympedia.org/athletes/125882",
    "note": "Lacourt : 5e du 100 m dos à Rio 2016, champion du monde mais aucune médaille olympique (relais compris). Valides non prévus : Frédérick Bousquet, Amaury Leveaux, Clément Lefert, Coralie Balmy, Maxime Grousset…",
    "sub": "nautique",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -8120,6 +8155,7 @@
    "source": null,
    "note": "Kevin Mayer : deux fois médaillé d'argent, jamais champion olympique. Valides non prévus : très nombreux (Guy Drut, Carole Montillet, Florian Rousseau, Nikola Karabatic, Brice Guyart, Laura Flessel…).",
    "sub": "jo",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -8276,6 +8312,7 @@
    "source": null,
    "note": "Rocky Balboa : personnage de fiction. Valides non prévus : Manny Pacquiao, Lennox Lewis, Joe Louis, Rocky Marciano, Sugar Ray Robinson, Larry Holmes, Jean-Marc Mormeck…",
    "sub": "combat",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -8328,6 +8365,7 @@
    "source": null,
    "note": "Barkley (Dream Team 1992) : finaliste 1993, jamais champion NBA, retraité en 2000. Valides non prévus : Tim Duncan, Scottie Pippen, Dennis Rodman, Kevin Durant, Dirk Nowitzki, Giannis Antetokounmpo, Bill Russell, Wilt Chamberlain, Manu Ginóbili…",
    "sub": "basket",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -8380,6 +8418,7 @@
    "source": null,
    "note": "Martin Fourcade : biathlète. Edgar Grospiron (ski de bosses) n'est pas non plus un skieur alpin. Valides non prévus : Perrine Pelen, Jean-Baptiste Grange, Guy Périllat, Florence Masnada, Julien Lizeroux, Johan Clarey…",
    "sub": "hiver",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -8432,6 +8471,7 @@
    "source": null,
    "note": "Wilkinson : international anglais (a joué à Toulon). Valides non prévus : très nombreux (Philippe Saint-André, Thomas Ramos, Imanol Harinordoquy, Vincent Clerc, Fabien Pelous, Abdelatif Benazzi…).",
    "sub": "rugby",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -8640,6 +8680,7 @@
    "source": null,
    "note": "Pérec : championne olympique mais française (énoncé : étrangers). Valides non prévus : Haile Gebreselassie, Mo Farah, Jackie Joyner-Kersee, Paavo Nurmi, Abebe Bikila, Kenenisa Bekele, Edwin Moses…",
    "sub": "jo",
+   "person": true,
    "lvl": "moyenne"
   },
   {
@@ -8796,6 +8837,7 @@
    "source": null,
    "note": "Wawrinka : suisse. Valides non prévus : Sébastien Grosjean, Arnaud Clément, Lucas Pouille, Ugo Humbert, Arthur Fils, Benoît Paire, Julien Benneteau, Nicolas Mahut…",
    "sub": "tennis",
+   "person": true,
    "lvl": "facile"
   },
   {
@@ -10460,6 +10502,7 @@
    "source": null,
    "note": "Hawking n'a jamais eu le Nobel. Valides non prévus : Schrödinger, Dirac, Fermi, Peter Higgs, Pierre-Gilles de Gennes, Georges Charpak, Serge Haroche, Alain Aspect, Gérard Mourou, Pierre Agostini, Louis de Broglie, Marconi.",
    "sub": "inventions",
+   "person": true,
    "lvl": "dure"
   },
   {
@@ -13014,6 +13057,7 @@
    "id": "football-006",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 footballeurs français ayant joué en Premier League anglaise",
    "answers": [
@@ -13066,6 +13110,7 @@
    "id": "football-007",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant joué au FC Barcelone (équipe première)",
    "answers": [
@@ -13118,6 +13163,7 @@
    "id": "football-008",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 footballeurs ayant joué pour une sélection nationale africaine",
    "answers": [
@@ -13222,6 +13268,7 @@
    "id": "football-010",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 footballeurs célèbres dont le nom de famille commence par la lettre M",
    "answers": [
@@ -13274,6 +13321,7 @@
    "id": "football-011",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant joué à la Juventus de Turin",
    "answers": [
@@ -13326,6 +13374,7 @@
    "id": "football-012",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant joué (titulaire ou entré en jeu) la finale de la Coupe du monde 2022, Argentine-France",
    "answers": [
@@ -13378,6 +13427,7 @@
    "id": "football-013",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 entraîneurs ayant dirigé le Paris Saint-Germain (jusqu'en 2024)",
    "answers": [
@@ -13430,6 +13480,7 @@
    "id": "football-014",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 footballeurs français ayant remporté la Coupe des clubs champions / Ligue des champions (jusqu'en 2024)",
    "answers": [
@@ -13638,6 +13689,7 @@
    "id": "football-018",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs de la liste des 23 Français retenus pour l'Euro 2016",
    "answers": [
@@ -13690,6 +13742,7 @@
    "id": "football-019",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez les 9 joueurs ayant atteint au moins 100 sélections en équipe de France masculine (jusqu'en 2024)",
    "answers": [
@@ -13742,6 +13795,7 @@
    "id": "football-020",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs de l'Olympique de Marseille vainqueur de la Ligue des champions 1993",
    "answers": [
@@ -13846,6 +13900,7 @@
    "id": "football-022",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant marqué au moins 10 buts en phases finales de Coupe du monde (jusqu'en 2022)",
    "answers": [
@@ -13950,6 +14005,7 @@
    "id": "football-024",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs comptant au moins 5 Coupes des clubs champions / Ligues des champions à leur palmarès (titres comptés même sans avoir joué la finale, jusqu'en 2024)",
    "answers": [
@@ -14054,6 +14110,7 @@
    "id": "football-026",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs de l'équipe des Pays-Bas finaliste de la Coupe du monde 1974",
    "answers": [
@@ -14106,6 +14163,7 @@
    "id": "football-027",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant marqué au moins un but lors d'une finale de Coupe du monde (hors tirs au but)",
    "answers": [
@@ -14366,6 +14424,7 @@
    "id": "football-032",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 lauréats du Ballon d'or adidas du meilleur joueur de la Coupe du monde (1982-2022)",
    "answers": [
@@ -14470,6 +14529,7 @@
    "id": "football-035",
    "cat": "sport",
    "sub": "football",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs de l'équipe de France championne d'Europe 1984",
    "answers": [
@@ -14574,6 +14634,7 @@
    "id": "basket-002",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 basketteurs français ayant joué en NBA",
    "answers": [
@@ -14626,6 +14687,7 @@
    "id": "basket-003",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant joué pour les Los Angeles Lakers",
    "answers": [
@@ -14782,6 +14844,7 @@
    "id": "basket-006",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs élus MVP de la saison régulière NBA (jusqu'en 2024)",
    "answers": [
@@ -14834,6 +14897,7 @@
    "id": "basket-007",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 des 12 joueurs de la « Dream Team » américaine des JO de Barcelone 1992",
    "answers": [
@@ -14886,6 +14950,7 @@
    "id": "basket-008",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs NBA nés hors des États-Unis",
    "answers": [
@@ -14938,6 +15003,7 @@
    "id": "basket-009",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué pour les Chicago Bulls",
    "answers": [
@@ -14990,6 +15056,7 @@
    "id": "basket-010",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué pour les San Antonio Spurs",
    "answers": [
@@ -15094,6 +15161,7 @@
    "id": "basket-012",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 entraîneurs ayant remporté au moins un titre NBA (jusqu'en 2024)",
    "answers": [
@@ -15146,6 +15214,7 @@
    "id": "basket-013",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant marqué plus de 25 000 points en carrière NBA, saison régulière (jusqu'en 2024)",
    "answers": [
@@ -15198,6 +15267,7 @@
    "id": "basket-014",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs choisis en premier lors d'une draft NBA (jusqu'en 2024)",
    "answers": [
@@ -15354,6 +15424,7 @@
    "id": "basket-017",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant remporté au moins 5 titres de champion NBA (jusqu'en 2024)",
    "answers": [
@@ -15406,6 +15477,7 @@
    "id": "basket-018",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs élus meilleur défenseur de la saison NBA (Defensive Player of the Year, 1983-2024)",
    "answers": [
@@ -15458,6 +15530,7 @@
    "id": "basket-019",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs NBA nés sur le continent africain",
    "answers": [
@@ -15510,6 +15583,7 @@
    "id": "basket-020",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 des 12 joueurs de l'équipe de France médaillée d'argent aux JO de Sydney 2000",
    "answers": [
@@ -15562,6 +15636,7 @@
    "id": "basket-021",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs élus MVP des Finales NBA (jusqu'en 2024)",
    "answers": [
@@ -15614,6 +15689,7 @@
    "id": "basket-022",
    "cat": "sport",
    "sub": "basket",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant passé toute leur carrière NBA, longue d'au moins 15 saisons, dans une seule et même franchise (situation à l'issue de la saison 2023-2024)",
    "answers": [
@@ -15666,6 +15742,7 @@
    "id": "tennis-001",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant été numéro 1 mondial au classement ATP (jusqu'en 2024)",
    "answers": [
@@ -15718,6 +15795,7 @@
    "id": "tennis-002",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant remporté le simple messieurs de Wimbledon depuis 1968 (jusqu'en 2024)",
    "answers": [
@@ -15822,6 +15900,7 @@
    "id": "tennis-004",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueuses de tennis françaises (professionnelles)",
    "answers": [
@@ -15978,6 +16057,7 @@
    "id": "tennis-007",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ou joueuses ayant remporté au moins 10 titres du Grand Chelem en simple (jusqu'en 2024)",
    "answers": [
@@ -16030,6 +16110,7 @@
    "id": "tennis-008",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ou joueuses de tennis gauchers",
    "answers": [
@@ -16082,6 +16163,7 @@
    "id": "tennis-009",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ou joueuses de tennis argentins",
    "answers": [
@@ -16134,6 +16216,7 @@
    "id": "tennis-010",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant remporté le Masters de fin de saison (ATP Finals / Masters Cup, jusqu'en 2024)",
    "answers": [
@@ -16186,6 +16269,7 @@
    "id": "tennis-011",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueuses de tennis américaines (professionnelles)",
    "answers": [
@@ -16238,6 +16322,7 @@
    "id": "tennis-012",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 champions ou championnes olympiques de tennis en simple (depuis 1988, jusqu'en 2024)",
    "answers": [
@@ -16290,6 +16375,7 @@
    "id": "tennis-013",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 Français ou Françaises ayant remporté un tournoi du Grand Chelem en simple (toutes époques ; Roland-Garros compté à partir de 1925, année de son ouverture aux étrangers)",
    "answers": [
@@ -16342,6 +16428,7 @@
    "id": "tennis-014",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs français ayant joué au moins un match lors d'une finale de Coupe Davis remportée par la France",
    "answers": [
@@ -16394,6 +16481,7 @@
    "id": "tennis-015",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant perdu au moins une finale de Grand Chelem en simple messieurs sans jamais en remporter (ère Open, jusqu'en 2024)",
    "answers": [
@@ -16446,6 +16534,7 @@
    "id": "tennis-016",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant remporté à la fois Roland-Garros et Wimbledon en simple messieurs (toutes époques, jusqu'en 2024)",
    "answers": [
@@ -16550,6 +16639,7 @@
    "id": "tennis-018",
    "cat": "sport",
    "sub": "tennis",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant remporté le simple messieurs de l'Open d'Australie (ère Open, jusqu'en 2024)",
    "answers": [
@@ -16758,6 +16848,7 @@
    "id": "rugby-004",
    "cat": "sport",
    "sub": "rugby",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 joueurs ayant joué au Stade toulousain",
    "answers": [
@@ -16966,6 +17057,7 @@
    "id": "rugby-008",
    "cat": "sport",
    "sub": "rugby",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué pour les All Blacks (équipe de Nouvelle-Zélande)",
    "answers": [
@@ -17018,6 +17110,7 @@
    "id": "rugby-009",
    "cat": "sport",
    "sub": "rugby",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 sélectionneurs (entraîneurs principaux) du XV de France depuis 1981 (jusqu'en 2024)",
    "answers": [
@@ -17122,6 +17215,7 @@
    "id": "rugby-011",
    "cat": "sport",
    "sub": "rugby",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs ayant remporté au moins deux Coupes du monde de rugby (jusqu'en 2023)",
    "answers": [
@@ -17174,6 +17268,7 @@
    "id": "rugby-012",
    "cat": "sport",
    "sub": "rugby",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs de l'équipe de France finaliste de la Coupe du monde de rugby 2011",
    "answers": [
@@ -17382,6 +17477,7 @@
    "id": "rugby-016",
    "cat": "sport",
    "sub": "rugby",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 joueurs internationaux d'une autre nation que la France ayant joué au RC Toulon",
    "answers": [
@@ -17538,6 +17634,7 @@
    "id": "mecanique-003",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 pilotes ayant couru en Formule 1 pour la Scuderia Ferrari (jusqu'en 2024)",
    "answers": [
@@ -17590,6 +17687,7 @@
    "id": "mecanique-004",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 pilotes ayant remporté le Grand Prix de Monaco de Formule 1 (jusqu'en 2024)",
    "answers": [
@@ -17642,6 +17740,7 @@
    "id": "mecanique-005",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 pilotes britanniques ayant couru en Formule 1",
    "answers": [
@@ -17746,6 +17845,7 @@
    "id": "mecanique-007",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 pilotes français ayant remporté au moins un Grand Prix de Formule 1 (jusqu'en 2024)",
    "answers": [
@@ -17798,6 +17898,7 @@
    "id": "mecanique-008",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 pilotes champions du monde de vitesse moto dans la catégorie reine (500 cm³ puis MotoGP, jusqu'en 2024)",
    "answers": [
@@ -18006,6 +18107,7 @@
    "id": "mecanique-012",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 pilotes champions du monde des rallyes (WRC, jusqu'en 2024)",
    "answers": [
@@ -18058,6 +18160,7 @@
    "id": "mecanique-013",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 pilotes ou motards vainqueurs du rallye Dakar au classement général de leur catégorie (auto ou moto, jusqu'en 2025)",
    "answers": [
@@ -18110,6 +18213,7 @@
    "id": "mecanique-014",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 pilotes vainqueurs des 24 Heures du Mans au classement général (jusqu'en 2024)",
    "answers": [
@@ -18214,6 +18318,7 @@
    "id": "mecanique-016",
    "cat": "sport",
    "sub": "mecanique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 pilotes ayant gagné au moins un Grand Prix de F1 sans avoir jamais été champions du monde (situation fin 2024)",
    "answers": [
@@ -18266,6 +18371,7 @@
    "id": "jo-001",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 sportifs ou sportives français médaillés aux Jeux olympiques de Paris 2024",
    "answers": [
@@ -18474,6 +18580,7 @@
    "id": "jo-005",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 sportifs ou sportives américains (États-Unis) champions olympiques (jusqu'en 2024)",
    "answers": [
@@ -18526,6 +18633,7 @@
    "id": "jo-006",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 sportifs ou sportives ayant remporté au moins 5 médailles d'or olympiques (JO d'été et d'hiver confondus, jusqu'en 2024)",
    "answers": [
@@ -18578,6 +18686,7 @@
    "id": "jo-007",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 sportifs ou sportives français ayant remporté au moins deux médailles d'or olympiques (été ou hiver, jusqu'en 2024)",
    "answers": [
@@ -18630,6 +18739,7 @@
    "id": "jo-008",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 sprinteurs ayant couru le 100 m en moins de 10 secondes (chrono électronique homologué, jusqu'en 2024)",
    "answers": [
@@ -18682,6 +18792,7 @@
    "id": "jo-009",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 athlètes ayant représenté la Jamaïque en athlétisme",
    "answers": [
@@ -18734,6 +18845,7 @@
    "id": "jo-010",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 athlètes français (athlétisme) médaillés aux Jeux olympiques (jusqu'en 2024)",
    "answers": [
@@ -18942,6 +19054,7 @@
    "id": "jo-014",
    "cat": "sport",
    "sub": "jo",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 vainqueurs du marathon olympique (hommes ou femmes, jusqu'en 2024)",
    "answers": [
@@ -19098,6 +19211,7 @@
    "id": "cyclisme-001",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 coureurs étrangers (non français) vainqueurs du Tour de France (palmarès officiel, jusqu'en 2024)",
    "answers": [
@@ -19254,6 +19368,7 @@
    "id": "cyclisme-004",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 coureurs cyclistes professionnels belges",
    "answers": [
@@ -19410,6 +19525,7 @@
    "id": "cyclisme-007",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 vainqueurs du Tour d'Italie (Giro, jusqu'en 2024)",
    "answers": [
@@ -19514,6 +19630,7 @@
    "id": "cyclisme-009",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 coureurs ayant remporté le classement du meilleur grimpeur (maillot à pois) du Tour de France (jusqu'en 2024)",
    "answers": [
@@ -19566,6 +19683,7 @@
    "id": "cyclisme-010",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 vainqueurs de Paris-Roubaix (jusqu'en 2024)",
    "answers": [
@@ -19618,6 +19736,7 @@
    "id": "cyclisme-011",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 champions du monde de cyclisme sur route (course en ligne masculine professionnelle, jusqu'en 2024)",
    "answers": [
@@ -19670,6 +19789,7 @@
    "id": "cyclisme-012",
    "cat": "sport",
    "sub": "cyclisme",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 coureurs français ayant remporté au moins une étape du Tour de France entre 2000 et 2024",
    "answers": [
@@ -19878,6 +19998,7 @@
    "id": "hiver-004",
    "cat": "sport",
    "sub": "hiver",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 skieurs ou skieuses alpins étrangers (non français) célèbres",
    "answers": [
@@ -19930,6 +20051,7 @@
    "id": "hiver-005",
    "cat": "sport",
    "sub": "hiver",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 sportifs ou sportives français champions olympiques aux Jeux d'hiver (jusqu'en 2022)",
    "answers": [
@@ -19982,6 +20104,7 @@
    "id": "hiver-006",
    "cat": "sport",
    "sub": "hiver",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 biathlètes français (hommes ou femmes)",
    "answers": [
@@ -20034,6 +20157,7 @@
    "id": "hiver-007",
    "cat": "sport",
    "sub": "hiver",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 skieurs vainqueurs du classement général de la Coupe du monde de ski alpin masculine (jusqu'en 2024)",
    "answers": [
@@ -20086,6 +20210,7 @@
    "id": "hiver-008",
    "cat": "sport",
    "sub": "hiver",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 champions ou championnes olympiques de patinage artistique (individuel, couple ou danse, jusqu'en 2022)",
    "answers": [
@@ -20294,6 +20419,7 @@
    "id": "nautique-002",
    "cat": "sport",
    "sub": "nautique",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 nageurs ou nageuses champions olympiques (toutes nationalités, jusqu'en 2024)",
    "answers": [
@@ -20398,6 +20524,7 @@
    "id": "nautique-004",
    "cat": "sport",
    "sub": "nautique",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 skippers ayant pris le départ du Vendée Globe (jusqu'à l'édition 2024-2025)",
    "answers": [
@@ -20502,6 +20629,7 @@
    "id": "nautique-006",
    "cat": "sport",
    "sub": "nautique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 vainqueurs de la Route du Rhum au classement général (jusqu'en 2022)",
    "answers": [
@@ -20554,6 +20682,7 @@
    "id": "nautique-007",
    "cat": "sport",
    "sub": "nautique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 champions olympiques du 100 m nage libre masculin (jusqu'en 2024)",
    "answers": [
@@ -20606,6 +20735,7 @@
    "id": "nautique-008",
    "cat": "sport",
    "sub": "nautique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 surfeurs ou surfeuses célèbres",
    "answers": [
@@ -20658,6 +20788,7 @@
    "id": "combat-001",
    "cat": "sport",
    "sub": "combat",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 judokas français médaillés olympiques (jusqu'en 2024)",
    "answers": [
@@ -20814,6 +20945,7 @@
    "id": "combat-004",
    "cat": "sport",
    "sub": "combat",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 combattants ou combattantes de MMA (arts martiaux mixtes) célèbres",
    "answers": [
@@ -20866,6 +20998,7 @@
    "id": "combat-005",
    "cat": "sport",
    "sub": "combat",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 boxeurs ayant affronté Mohamed Ali (Cassius Clay) en combat professionnel",
    "answers": [
@@ -21178,6 +21311,7 @@
    "id": "autres-005",
    "cat": "sport",
    "sub": "autres",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 golfeurs ayant remporté au moins un tournoi du Grand Chelem (majeur) masculin (jusqu'en 2024)",
    "answers": [
@@ -21386,6 +21520,7 @@
    "id": "litt-fr-003",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivaines (femmes de lettres) françaises",
    "answers": [
@@ -21490,6 +21625,7 @@
    "id": "litt-fr-005",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivains français connus sous un pseudonyme (le pseudonyme suffit)",
    "answers": [
@@ -21542,6 +21678,7 @@
    "id": "litt-fr-006",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivains français dont le nom de famille commence par la lettre « B »",
    "answers": [
@@ -21594,6 +21731,7 @@
    "id": "litt-fr-007",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages des romans de Jules Verne",
    "answers": [
@@ -21698,6 +21836,7 @@
    "id": "litt-fr-009",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de Notre-Dame de Paris de Victor Hugo",
    "answers": [
@@ -21854,6 +21993,7 @@
    "id": "litt-fr-012",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 écrivains de langue française dont l'œuvre principale date du XVIIIe siècle",
    "answers": [
@@ -21958,6 +22098,7 @@
    "id": "litt-fr-014",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de Madame Bovary de Gustave Flaubert",
    "answers": [
@@ -22010,6 +22151,7 @@
    "id": "litt-fr-015",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages du Comte de Monte-Cristo d'Alexandre Dumas",
    "answers": [
@@ -22062,6 +22204,7 @@
    "id": "litt-fr-016",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 héros récurrents (enquêteurs ou criminels) de romans policiers écrits en français",
    "answers": [
@@ -22114,6 +22257,7 @@
    "id": "litt-fr-017",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages des Liaisons dangereuses de Choderlos de Laclos",
    "answers": [
@@ -22270,6 +22414,7 @@
    "id": "litt-fr-020",
    "cat": "arts",
    "sub": "litt-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages d'À la recherche du temps perdu de Marcel Proust (hors le narrateur)",
    "answers": [
@@ -22322,6 +22467,7 @@
    "id": "litt-etr-001",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivains de langue russe",
    "answers": [
@@ -22374,6 +22520,7 @@
    "id": "litt-etr-002",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivains américains (États-Unis)",
    "answers": [
@@ -22426,6 +22573,7 @@
    "id": "litt-etr-003",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivains britanniques",
    "answers": [
@@ -22530,6 +22678,7 @@
    "id": "litt-etr-005",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages des aventures de Sherlock Holmes (Arthur Conan Doyle)",
    "answers": [
@@ -22686,6 +22835,7 @@
    "id": "litt-etr-008",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 écrivains de langue allemande",
    "answers": [
@@ -22738,6 +22888,7 @@
    "id": "litt-etr-009",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 écrivains d'Amérique latine",
    "answers": [
@@ -22790,6 +22941,7 @@
    "id": "litt-etr-010",
    "cat": "arts",
    "sub": "litt-etr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de Guerre et Paix de Léon Tolstoï",
    "answers": [
@@ -23206,6 +23358,7 @@
    "id": "poesie-theatre-003",
    "cat": "arts",
    "sub": "poesie-theatre",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 poètes français du XXe siècle",
    "answers": [
@@ -23414,6 +23567,7 @@
    "id": "poesie-theatre-007",
    "cat": "arts",
    "sub": "poesie-theatre",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de Roméo et Juliette de Shakespeare",
    "answers": [
@@ -23466,6 +23620,7 @@
    "id": "poesie-theatre-008",
    "cat": "arts",
    "sub": "poesie-theatre",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de Cyrano de Bergerac d'Edmond Rostand",
    "answers": [
@@ -23726,6 +23881,7 @@
    "id": "beaux-arts-001",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 peintres espagnols",
    "answers": [
@@ -23778,6 +23934,7 @@
    "id": "beaux-arts-002",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 sculpteurs (toutes époques, toutes nationalités)",
    "answers": [
@@ -24038,6 +24195,7 @@
    "id": "beaux-arts-007",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 peintres dont le nom de famille commence par la lettre « M »",
    "answers": [
@@ -24090,6 +24248,7 @@
    "id": "beaux-arts-008",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 architectes",
    "answers": [
@@ -24246,6 +24405,7 @@
    "id": "beaux-arts-011",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 peintres américains (États-Unis)",
    "answers": [
@@ -24402,6 +24562,7 @@
    "id": "beaux-arts-014",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 peintres français actifs principalement aux XVIIe ou XVIIIe siècles",
    "answers": [
@@ -24454,6 +24615,7 @@
    "id": "beaux-arts-015",
    "cat": "arts",
    "sub": "beaux-arts",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 peintres ou artistes du mouvement surréaliste",
    "answers": [
@@ -25546,6 +25708,7 @@
    "id": "classique-003",
    "cat": "arts",
    "sub": "classique",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 compositeurs russes",
    "answers": [
@@ -25598,6 +25761,7 @@
    "id": "classique-004",
    "cat": "arts",
    "sub": "classique",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 compositeurs français de musique classique",
    "answers": [
@@ -25702,6 +25866,7 @@
    "id": "classique-006",
    "cat": "arts",
    "sub": "classique",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 chanteurs ou chanteuses d'opéra",
    "answers": [
@@ -25858,6 +26023,7 @@
    "id": "classique-009",
    "cat": "arts",
    "sub": "classique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 compositeurs de la période baroque (environ 1600-1750)",
    "answers": [
@@ -25910,6 +26076,7 @@
    "id": "classique-010",
    "cat": "arts",
    "sub": "classique",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 chefs d'orchestre",
    "answers": [
@@ -25962,6 +26129,7 @@
    "id": "jeunesse-001",
    "cat": "arts",
    "sub": "jeunesse",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages du roman Alice au pays des merveilles de Lewis Carroll (1865, pas sa suite)",
    "answers": [
@@ -26014,6 +26182,7 @@
    "id": "jeunesse-002",
    "cat": "arts",
    "sub": "jeunesse",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages de Winnie l'ourson (livres d'A. A. Milne ou dessins animés Disney)",
    "answers": [
@@ -26170,6 +26339,7 @@
    "id": "jeunesse-005",
    "cat": "arts",
    "sub": "jeunesse",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de Peter Pan (pièce et roman de J. M. Barrie, ou film Disney)",
    "answers": [
@@ -26326,6 +26496,7 @@
    "id": "jeunesse-008",
    "cat": "arts",
    "sub": "jeunesse",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages des Mille et Une Nuits (version d'Antoine Galland incluse)",
    "answers": [
@@ -26378,6 +26549,7 @@
    "id": "jeunesse-009",
    "cat": "arts",
    "sub": "jeunesse",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de L'Île au trésor de Robert Louis Stevenson",
    "answers": [
@@ -26482,6 +26654,7 @@
    "id": "philo-001",
    "cat": "arts",
    "sub": "philo",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 philosophes français",
    "answers": [
@@ -26534,6 +26707,7 @@
    "id": "philo-002",
    "cat": "arts",
    "sub": "philo",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 philosophes allemands",
    "answers": [
@@ -26638,6 +26812,7 @@
    "id": "philo-004",
    "cat": "arts",
    "sub": "philo",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 philosophes dont le nom usuel commence par la lettre « S »",
    "answers": [
@@ -26690,6 +26865,7 @@
    "id": "philo-005",
    "cat": "arts",
    "sub": "philo",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 philosophes britanniques (Angleterre, Écosse, pays de Galles)",
    "answers": [
@@ -26950,6 +27126,7 @@
    "id": "philo-010",
    "cat": "arts",
    "sub": "philo",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 femmes philosophes",
    "answers": [
@@ -27730,6 +27907,7 @@
    "id": "cine-fr-015",
    "cat": "divertissement",
    "sub": "cine-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 acteurs ayant reçu le César du meilleur acteur",
    "answers": [
@@ -28510,6 +28688,7 @@
    "id": "cine-int-014",
    "cat": "divertissement",
    "sub": "cine-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 acteurs ayant remporté au moins deux Oscars du meilleur acteur (premier rôle), jusqu'en 2024",
    "answers": [
@@ -28614,6 +28793,7 @@
    "id": "cine-int-016",
    "cat": "divertissement",
    "sub": "cine-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages du film Le Parrain (1972)",
    "answers": [
@@ -28770,6 +28950,7 @@
    "id": "series-001",
    "cat": "divertissement",
    "sub": "series",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages de la série Game of Thrones",
    "answers": [
@@ -29030,6 +29211,7 @@
    "id": "series-006",
    "cat": "divertissement",
    "sub": "series",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages de la série The Big Bang Theory",
    "answers": [
@@ -29082,6 +29264,7 @@
    "id": "series-007",
    "cat": "divertissement",
    "sub": "series",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de la série Breaking Bad",
    "answers": [
@@ -29186,6 +29369,7 @@
    "id": "series-009",
    "cat": "divertissement",
    "sub": "series",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de la série Desperate Housewives",
    "answers": [
@@ -29290,6 +29474,7 @@
    "id": "series-011",
    "cat": "divertissement",
    "sub": "series",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de la série Les Soprano",
    "answers": [
@@ -29394,6 +29579,7 @@
    "id": "series-013",
    "cat": "divertissement",
    "sub": "series",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de la série Lost : Les Disparus",
    "answers": [
@@ -30018,6 +30204,7 @@
    "id": "animation-011",
    "cat": "divertissement",
    "sub": "animation",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages de Dragon Ball (manga ou dessin animé)",
    "answers": [
@@ -30694,6 +30881,7 @@
    "id": "chanson-fr-010",
    "cat": "divertissement",
    "sub": "chanson-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 artistes ayant représenté la France au Concours Eurovision de la chanson (jusqu'en 2024)",
    "answers": [
@@ -31526,6 +31714,7 @@
    "id": "musique-int-011",
    "cat": "divertissement",
    "sub": "musique-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 artistes ayant interprété la chanson-titre (générique) d'un film de James Bond",
    "answers": [
@@ -31630,6 +31819,7 @@
    "id": "musique-int-013",
    "cat": "divertissement",
    "sub": "musique-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 musiciens ou chanteurs morts à 27 ans (« Club des 27 »)",
    "answers": [
@@ -31734,6 +31924,7 @@
    "id": "musique-int-015",
    "cat": "divertissement",
    "sub": "musique-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 artistes ayant chanté sur « We Are the World » (USA for Africa, 1985)",
    "answers": [
@@ -31786,6 +31977,7 @@
    "id": "bd-001",
    "cat": "divertissement",
    "sub": "bd",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages de Lucky Luke (autres que Lucky Luke)",
    "answers": [
@@ -31890,6 +32082,7 @@
    "id": "bd-003",
    "cat": "divertissement",
    "sub": "bd",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 super-héros (ou héroïnes) de l'univers DC Comics",
    "answers": [
@@ -32358,6 +32551,7 @@
    "id": "bd-012",
    "cat": "divertissement",
    "sub": "bd",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 auteurs (ou autrices) de mangas",
    "answers": [
@@ -32722,6 +32916,7 @@
    "id": "jv-007",
    "cat": "divertissement",
    "sub": "jv",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de la série de jeux Sonic the Hedgehog",
    "answers": [
@@ -33138,6 +33333,7 @@
    "id": "tele-003",
    "cat": "divertissement",
    "sub": "tele",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 présentateurs ou présentatrices titulaires du journal de 20 heures de TF1 ou d'Antenne 2 / France 2 (semaine ou week-end)",
    "answers": [
@@ -34542,6 +34738,7 @@
    "id": "antiquite-013",
    "cat": "histoire",
    "sub": "antiquite",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 protagonistes (dirigeants ou généraux) de la deuxième guerre punique (218-201 av. J.-C.)",
    "answers": [
@@ -35218,6 +35415,7 @@
    "id": "moyen-age-010",
    "cat": "histoire",
    "sub": "moyen-age",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnes (ou figures) ayant joué un rôle dans l'histoire de Jeanne d'Arc",
    "answers": [
@@ -35478,6 +35676,7 @@
    "id": "ancien-regime-001",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 écrivains, musiciens ou artistes ayant travaillé sous le règne de Louis XIV (1643-1715)",
    "answers": [
@@ -35634,6 +35833,7 @@
    "id": "ancien-regime-004",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnalités ayant joué un rôle dans la guerre d'indépendance des États-Unis (1775-1783)",
    "answers": [
@@ -35894,6 +36094,7 @@
    "id": "ancien-regime-009",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 maîtresses ou favorites de rois de France entre 1500 et 1789",
    "answers": [
@@ -35946,6 +36147,7 @@
    "id": "ancien-regime-010",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnages ayant joué un rôle en France pendant les guerres de Religion (1562-1598)",
    "answers": [
@@ -35998,6 +36200,7 @@
    "id": "ancien-regime-011",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnes ayant côtoyé Marie-Antoinette (famille, cour, proches, ennemis)",
    "answers": [
@@ -36050,6 +36253,7 @@
    "id": "ancien-regime-012",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 épouses, enfants, ministres ou conseillers d'Henri VIII d'Angleterre",
    "answers": [
@@ -36102,6 +36306,7 @@
    "id": "ancien-regime-013",
    "cat": "histoire",
    "sub": "ancien-regime",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnalités de la Renaissance italienne (XVe-XVIe siècles) autres que peintres, sculpteurs et architectes",
    "answers": [
@@ -36206,6 +36411,7 @@
    "id": "revolution-001",
    "cat": "histoire",
    "sub": "revolution",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 membres de la famille de Napoléon Ier (parents, frères et sœurs, épouses, enfants, beaux-enfants, neveux)",
    "answers": [
@@ -36414,6 +36620,7 @@
    "id": "revolution-005",
    "cat": "histoire",
    "sub": "revolution",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnalités guillotinées pendant la Révolution française",
    "answers": [
@@ -36882,6 +37089,7 @@
    "id": "revolution-014",
    "cat": "histoire",
    "sub": "revolution",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 députés de la Convention ayant voté la mort de Louis XVI",
    "answers": [
@@ -37090,6 +37298,7 @@
    "id": "xixe-004",
    "cat": "histoire",
    "sub": "xixe",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnages réels de l'Ouest américain du XIXe siècle (cow-boys, hors-la-loi, chefs amérindiens, militaires)",
    "answers": [
@@ -37142,6 +37351,7 @@
    "id": "xixe-005",
    "cat": "histoire",
    "sub": "xixe",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 femmes célèbres dont l'essentiel de la vie publique ou de l'œuvre se situe au XIXe siècle",
    "answers": [
@@ -37194,6 +37404,7 @@
    "id": "xixe-006",
    "cat": "histoire",
    "sub": "xixe",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnages de la guerre de Sécession (1861-1865)",
    "answers": [
@@ -37298,6 +37509,7 @@
    "id": "xixe-008",
    "cat": "histoire",
    "sub": "xixe",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 membres ou acteurs de la Commune de Paris (1871), du côté des communards",
    "answers": [
@@ -37350,6 +37562,7 @@
    "id": "xixe-009",
    "cat": "histoire",
    "sub": "xixe",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnes ayant joué un rôle dans l'affaire Dreyfus (1894-1906)",
    "answers": [
@@ -37662,6 +37875,7 @@
    "id": "guerres-003",
    "cat": "histoire",
    "sub": "guerres",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 résistants français de la Seconde Guerre mondiale",
    "answers": [
@@ -37766,6 +37980,7 @@
    "id": "guerres-005",
    "cat": "histoire",
    "sub": "guerres",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnalités ayant joué un rôle (militaire, politique ou autre) pendant la Première Guerre mondiale",
    "answers": [
@@ -37974,6 +38189,7 @@
    "id": "guerres-009",
    "cat": "histoire",
    "sub": "guerres",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 dignitaires du régime nazi autres qu'Hitler (membres du NSDAP)",
    "answers": [
@@ -38338,6 +38554,7 @@
    "id": "guerres-016",
    "cat": "histoire",
    "sub": "guerres",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnalités françaises de la collaboration (Vichy ou collaborationnistes)",
    "answers": [
@@ -38494,6 +38711,7 @@
    "id": "xxe-003",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 dictateurs du XXe siècle",
    "answers": [
@@ -38598,6 +38816,7 @@
    "id": "xxe-005",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 personnalités assassinées au XXe siècle (1901-2000)",
    "answers": [
@@ -38754,6 +38973,7 @@
    "id": "xxe-008",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 personnalités de la guerre d'Algérie (1954-1962)",
    "answers": [
@@ -38806,6 +39026,7 @@
    "id": "xxe-009",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 Premiers ministres britanniques depuis 1945 (jusqu'en 2024)",
    "answers": [
@@ -38858,6 +39079,7 @@
    "id": "xxe-010",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 dirigeants de mouvements d'indépendance ou premiers dirigeants de pays décolonisés au XXe siècle",
    "answers": [
@@ -38910,6 +39132,7 @@
    "id": "xxe-011",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 dirigeants de la Chine (République de Chine 1912-1949 ou République populaire)",
    "answers": [
@@ -39014,6 +39237,7 @@
    "id": "xxe-013",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 personnalités du mouvement américain des droits civiques (années 1950-1960)",
    "answers": [
@@ -39066,6 +39290,7 @@
    "id": "xxe-014",
    "cat": "histoire",
    "sub": "xxe",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 Premiers ministres d'Israël (jusqu'en 2024)",
    "answers": [
@@ -39170,6 +39395,7 @@
    "id": "pol-fr-002",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 présidents de la Ve République, y compris par intérim (jusqu'en 2024)",
    "answers": [
@@ -39326,6 +39552,7 @@
    "id": "pol-fr-006",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 femmes ayant été membres d'un gouvernement français (ministre ou secrétaire d'État)",
    "answers": [
@@ -39430,6 +39657,7 @@
    "id": "pol-fr-008",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 ministres de l'Intérieur sous la Ve République (jusqu'en 2024)",
    "answers": [
@@ -39482,6 +39710,7 @@
    "id": "pol-fr-009",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 ministres de l'Éducation nationale sous la Ve République (jusqu'en 2024)",
    "answers": [
@@ -39586,6 +39815,7 @@
    "id": "pol-fr-011",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 présidents de l'Assemblée nationale sous la Ve République (jusqu'en 2024)",
    "answers": [
@@ -39690,6 +39920,7 @@
    "id": "pol-fr-013",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 gardes des Sceaux (ministres de la Justice) sous la Ve République (jusqu'en 2024)",
    "answers": [
@@ -39742,6 +39973,7 @@
    "id": "pol-fr-014",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 premiers secrétaires du Parti socialiste (de 1971 à 2024)",
    "answers": [
@@ -39794,6 +40026,7 @@
    "id": "pol-fr-015",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 présidents du Conseil des ministres sous la IIIe République (1870-1940)",
    "answers": [
@@ -39846,6 +40079,7 @@
    "id": "pol-fr-016",
    "cat": "histoire",
    "sub": "pol-fr",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 présidents du Conseil sous la IVe République (1946-1958)",
    "answers": [
@@ -40002,6 +40236,7 @@
    "id": "pol-int-003",
    "cat": "histoire",
    "sub": "pol-int",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 chefs d'État ou de gouvernement d'Amérique latine (XXe-XXIe siècles, jusqu'en 2024)",
    "answers": [
@@ -40314,6 +40549,7 @@
    "id": "pol-int-010",
    "cat": "histoire",
    "sub": "pol-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 secrétaires généraux de l'ONU (jusqu'en 2024)",
    "answers": [
@@ -40366,6 +40602,7 @@
    "id": "pol-int-011",
    "cat": "histoire",
    "sub": "pol-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 présidents de la Commission européenne (jusqu'en 2024)",
    "answers": [
@@ -40418,6 +40655,7 @@
    "id": "pol-int-012",
    "cat": "histoire",
    "sub": "pol-int",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 Premiers ministres de l'Inde (jusqu'en 2024)",
    "answers": [
@@ -46918,6 +47156,7 @@
    "id": "economie-010",
    "cat": "geo",
    "sub": "economie",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 lauréats du prix Nobel d'économie (jusqu'en 2024)",
    "answers": [
@@ -47126,6 +47365,7 @@
    "id": "economie-014",
    "cat": "geo",
    "sub": "economie",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 économistes célèbres (toutes époques)",
    "answers": [
@@ -47386,6 +47626,7 @@
    "id": "cuisine-fr-004",
    "cat": "gastro",
    "sub": "cuisine-fr",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 chefs cuisiniers français (vivants ou disparus)",
    "answers": [
@@ -54354,6 +54595,7 @@
    "id": "astro-001",
    "cat": "science",
    "sub": "astro",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 astronautes ou cosmonautes",
    "answers": [
@@ -54822,6 +55064,7 @@
    "id": "astro-010",
    "cat": "science",
    "sub": "astro",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 astronautes ayant marché sur la Lune",
    "answers": [
@@ -55082,6 +55325,7 @@
    "id": "astro-015",
    "cat": "science",
    "sub": "astro",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 astronautes de nationalité française ayant volé dans l'espace (jusqu'en 2024)",
    "answers": [
@@ -57266,6 +57510,7 @@
    "id": "inventions-005",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "facile",
    "q": "Citez 9 scientifiques nés entre 1450 et 1700",
    "answers": [
@@ -57422,6 +57667,7 @@
    "id": "inventions-008",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 femmes scientifiques",
    "answers": [
@@ -57474,6 +57720,7 @@
    "id": "inventions-009",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 biologistes ou naturalistes",
    "answers": [
@@ -57526,6 +57773,7 @@
    "id": "inventions-010",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 médecins célèbres de l'histoire de la médecine",
    "answers": [
@@ -57630,6 +57878,7 @@
    "id": "inventions-012",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 mathématiciens nés en France",
    "answers": [
@@ -57682,6 +57931,7 @@
    "id": "inventions-013",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 astronomes",
    "answers": [
@@ -57734,6 +57984,7 @@
    "id": "inventions-014",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 Français lauréats d'un prix Nobel de physique, chimie ou médecine (jusqu'en 2024)",
    "answers": [
@@ -57786,6 +58037,7 @@
    "id": "inventions-015",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 pionniers de l'informatique ou d'Internet (scientifiques, ingénieurs, programmeurs)",
    "answers": [
@@ -57890,6 +58142,7 @@
    "id": "inventions-017",
    "cat": "science",
    "sub": "inventions",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 chimistes",
    "answers": [
@@ -61322,6 +61575,7 @@
    "id": "mode-007",
    "cat": "divers",
    "sub": "mode",
+   "person": true,
    "lvl": "moyenne",
    "q": "Citez 9 mannequins célèbres (femmes)",
    "answers": [
@@ -61374,6 +61628,7 @@
    "id": "mode-008",
    "cat": "divers",
    "sub": "mode",
+   "person": true,
    "lvl": "dure",
    "q": "Citez 9 grands couturiers ou créateurs de mode de nationalité française",
    "answers": [

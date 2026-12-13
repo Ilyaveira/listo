@@ -66,6 +66,36 @@ function updateProf(prof, p, q, raw, qpot) {
 // Coût d'une question pour un joueur : écart entre sa difficulté et la difficulté visée (0 si adaptation désactivée)
 const costFn = (prof, dmap, level) => (p, q) => (ADAPT[level] || 0) ? Math.abs((dmap[q.id] ?? 0.5) - effTarget(prof, p, q, level)) : 0;
 
+// Clé de tri « nom de famille » d'une réponse qui est un nom de personne (questions marquées person:true)
+const NK_TITLES = /^(saint|sainte|st|roi|reine|pape|empereur|impératrice|sir|lady|lord|général|maréchal|amiral|capitaine|commandant|colonel|docteur|dr|madame|mme|monsieur|mère|sœur|frère|abbé|cardinal|prince|princesse|duc|duchesse|comte|comtesse|vicomte|marquis|marquise|baron|baronne|tsar|tsarine|sultan|président|professeur|inspecteur|commissaire|oncle|tante|fée|père|seigneur|chevalier)$/i;
+const NK_COMPOUND = ['Mendès France', 'Kolo Muani', 'Fillon Maillet', 'García Márquez', 'Vargas Llosa', 'Pérez de Cuéllar', 'Vigée Le Brun', 'Saint Laurent', 'Duns Scot', 'Lund Svindal'];
+const NK_WHOLE = /\bet\b|\bthe\b|Cœur de Lion|Pic de la Mirandole|Prince Noir/;
+const NK_FAMILY_FIRST = /^(Mao|Deng|Zhou|Xi|Hu|Jiang|Sun|Tchang|Chiang|Kim|Ho|Hô|Hua|Yuan|Liu|Ngô|Ngo|Pol|Li|Park)$/;
+const NK_PART = /^(de|d'|d’|du|des|von|van|der|den|da|di|del|della|dos|das|ten|ter|zu|le|la|Le|La|Les|Du|Des|De|Van|Von|Da|Di|Del|Della|Mac|Mc|El|Al|Ben)$/;
+function nameKey(raw) {
+  let t = String(raw).replace(/\s*\(.*?\)\s*/g, ' ').replace(/«.*?»/g, ' ').split(/\s+\/\s+/)[0].replace(/\s+/g, ' ').trim();
+  if (NK_WHOLE.test(t)) return t;
+  let w = t.split(' ');
+  const art = /^(Le|La|Les|L'|L’)$/.test(w[0]);
+  if (art) w = w.slice(1);
+  while (w.length > 1 && NK_TITLES.test(w[0]) && (/^[A-ZÀ-Ý]/.test(w[1]) || /^(de|d'|d’|du)$/.test(w[1]))) w = w.slice(1);
+  while (w.length > 1 && /^(de|d'|d’|du)$/.test(w[0])) w = w.slice(1);                 // « Madame de Sévigné » → Sévigné
+  if (art || w.length < 2) return w.join(' ');
+  if (w.some(x => /^(?:[IVXLC]+|Ier|Ire)$/.test(x)) || w.slice(1).some(x => /^(le|la|l'|l’)$/.test(x) && !/^(de|d'|d’)$/.test(w[w.indexOf(x) - 1]))) return w.join(' ');
+  if (NK_FAMILY_FIRST.test(w[0])) return w.join(' ');
+  const j = w.join(' '), c = NK_COMPOUND.find(x => j.endsWith(' ' + x));
+  let i;
+  if (c) i = w.length - c.split(' ').length;
+  else {
+    i = w.length - 1;
+    if (/^(d'|d’)/.test(w[i]) && i > 1) i--;                                                // Giscard d'Estaing
+    while (i > 1 && NK_PART.test(w[i - 1])) i--;
+  }
+  let s = w.slice(i);
+  while (s.length > 1 && /^(de|d'|d’|von|der|den)$/.test(s[0])) s = s.slice(1);                   // particules « de » (français) et « von » (allemand) retirées ; « van », « Le », « Di »… gardées
+  return s.join(' ').replace(/^(d'|d’)(?=[A-ZÀ-Ý])/, '') + ' ' + w.slice(0, i).join(' ');
+}
+
 /* Tire P×n questions (moins vues en priorité) et les répartit entre P joueurs en minimisant le coût
    d'adaptation, sous contrainte : écart des points possibles entre le plus riche et le plus pauvre <= maxGap. */
 function pickRoundN(pool, seen, P, n, maxGap = 0.10, cost = null) {
@@ -88,14 +118,14 @@ function pickRoundN(pool, seen, P, n, maxGap = 0.10, cost = null) {
 }
 const pickRound = (pool, seen, n, maxGap = 0.10, cost = null) => pickRoundN(pool, seen, 2, n, maxGap, cost);
 
-if (typeof module !== 'undefined') module.exports = { pot, gapRatio, pickRound, pickRoundN, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
+if (typeof module !== 'undefined') module.exports = { nameKey, pot, gapRatio, pickRound, pickRoundN, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
 
 /* =====================================================================
    Application (navigateur)
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.9.9 (25)';
+  const APP_V = '0.10.0 (26)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -355,7 +385,7 @@ if (typeof document !== 'undefined') (function () {
     store.fixes[q.id] = { kinds, comment, bomb, at: new Date().toISOString(), original: q.forbidden.t };
     save();
   }
-  const itemsOf = q => [...q.answers.map(a => ({ t: a.t, p: a.p, bomb: false })).sort((a, b) => a.t.localeCompare(b.t, 'fr', { sensitivity: 'base' })), { t: bombOf(q), p: -5, bomb: true }];
+  const itemsOf = q => { const k = q.person ? nameKey : t => t; return [...q.answers.map(a => ({ t: a.t, p: a.p, bomb: false })).sort((a, b) => k(a.t).localeCompare(k(b.t), 'fr', { sensitivity: 'base' })), { t: bombOf(q), p: -5, bomb: true }]; };
 
   function intro() {
     const t = G.order[G.i], other = (t.p + 1) % G.N, d = G.dmap[t.q.id] ?? 0.5;

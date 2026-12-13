@@ -131,3 +131,8 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.9.9 — Son de fin du temps en ligne
 
 - Bug : l’hôte clôt le tour dès la fin du chrono et l’écran de bilan arrêtait le compte à rebours local du validateur avant qu’il atteigne 0 → son souvent absent. Désormais le bilan porte `timeUp` et le son (ding ou buzzer, réglage de chaque téléphone) est joué une seule fois, chez celui qui répond et chez le validateur, au compte à rebours local ou à l’arrivée du bilan, selon ce qui arrive en premier.
+
+## v0.10.0 — Réponses-personnes triées par nom de famille
+
+- 255 questions dont les réponses sont des personnes (réelles ou personnages) portent `person: true` ; leurs réponses sont triées par `nameKey()` (app.js) : nom de famille = dernier mot, avec ses particules (« Le Pen », « Van Aert », « Di María », « La Fontaine »), particules « de/d’ » et « von (der) » retirées (Gaulle, Karajan), noms composés connus (Mendès France, García Márquez…), titres retirés (Madame de Sévigné → Sévigné), noms à la chinoise et souverains/surnoms (Louis XIV, Philippe le Bel, Billy the Kid) gardés entiers.
+- Non marquées, donc triées par prénom selon l’usage : rois, reines, papes, saints, personnages médiévaux (ex. Anne de Bretagne sous A).
