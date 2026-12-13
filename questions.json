@@ -64016,6 +64016,7255 @@
    "verified": false,
    "source": "https://www.iana.org/domains/root/db.html",
    "note": "Valides non prévus : .ca, .us, .nl, .pt, .lu, .ru, .cn, .ma, .dz, .tn, .se, .mc, .io, .ly, .gb (attribué au Royaume-Uni, peu utilisé). L'extension .en n'existe pas (l'Angleterre relève du .uk). Ancienne bombe .eu écartée : l'IANA la classe parmi les extensions de type « pays » (ccTLD)."
+  },
+  {
+   "id": "football-tf01",
+   "cat": "sport",
+   "sub": "football",
+   "lvl": "facile",
+   "q": "Citez 9 clubs français ayant évolué en Ligue 1",
+   "answers": [
+    {
+     "t": "Paris Saint-Germain",
+     "p": 1
+    },
+    {
+     "t": "Olympique de Marseille",
+     "p": 1
+    },
+    {
+     "t": "Olympique Lyonnais",
+     "p": 1
+    },
+    {
+     "t": "AS Monaco",
+     "p": 1
+    },
+    {
+     "t": "LOSC Lille",
+     "p": 1
+    },
+    {
+     "t": "OGC Nice",
+     "p": 1
+    },
+    {
+     "t": "RC Lens",
+     "p": 2
+    },
+    {
+     "t": "Stade rennais",
+     "p": 2
+    },
+    {
+     "t": "FC Nantes",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Real Madrid"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Bordeaux, Strasbourg, Saint-Étienne, Montpellier, Toulouse, Reims, Brest, Metz, Lorient, Auxerre…"
+  },
+  {
+   "id": "football-tf02",
+   "cat": "sport",
+   "sub": "football",
+   "lvl": "facile",
+   "q": "Citez 9 footballeurs français célèbres",
+   "answers": [
+    {
+     "t": "Zinédine Zidane",
+     "p": 1
+    },
+    {
+     "t": "Kylian Mbappé",
+     "p": 1
+    },
+    {
+     "t": "Thierry Henry",
+     "p": 1
+    },
+    {
+     "t": "Michel Platini",
+     "p": 1
+    },
+    {
+     "t": "Karim Benzema",
+     "p": 1
+    },
+    {
+     "t": "Antoine Griezmann",
+     "p": 1
+    },
+    {
+     "t": "Franck Ribéry",
+     "p": 2
+    },
+    {
+     "t": "Eric Cantona",
+     "p": 2
+    },
+    {
+     "t": "Paul Pogba",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Lionel Messi"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Kanté, Deschamps, Thuram, Vieira, Giroud, Lloris, Cissé…"
+  },
+  {
+   "id": "football-tf03",
+   "cat": "sport",
+   "sub": "football",
+   "lvl": "facile",
+   "q": "Citez 9 stades de football célèbres dans le monde",
+   "answers": [
+    {
+     "t": "Stade de France",
+     "p": 1
+    },
+    {
+     "t": "Parc des Princes",
+     "p": 1
+    },
+    {
+     "t": "Stade Vélodrome",
+     "p": 1
+    },
+    {
+     "t": "Camp Nou",
+     "p": 1
+    },
+    {
+     "t": "Santiago Bernabéu",
+     "p": 1
+    },
+    {
+     "t": "Old Trafford",
+     "p": 1
+    },
+    {
+     "t": "Wembley",
+     "p": 2
+    },
+    {
+     "t": "San Siro",
+     "p": 2
+    },
+    {
+     "t": "Maracanã",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Roland-Garros"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Anfield, Allianz Arena, Groupama Stadium, Bollaert, Geoffroy-Guichard, Emirates, Stamford Bridge…"
+  },
+  {
+   "id": "football-tf04",
+   "cat": "sport",
+   "sub": "football",
+   "lvl": "facile",
+   "q": "Citez 9 clubs de football étrangers célèbres",
+   "answers": [
+    {
+     "t": "Real Madrid",
+     "p": 1
+    },
+    {
+     "t": "FC Barcelone",
+     "p": 1
+    },
+    {
+     "t": "Manchester United",
+     "p": 1
+    },
+    {
+     "t": "Liverpool",
+     "p": 1
+    },
+    {
+     "t": "Bayern Munich",
+     "p": 1
+    },
+    {
+     "t": "Juventus",
+     "p": 1
+    },
+    {
+     "t": "AC Milan",
+     "p": 2
+    },
+    {
+     "t": "Chelsea",
+     "p": 2
+    },
+    {
+     "t": "Arsenal",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Olympique Lyonnais"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Inter, Manchester City, Atlético, Dortmund, Ajax, Naples, Benfica, Porto…"
+  },
+  {
+   "id": "football-tf05",
+   "cat": "sport",
+   "sub": "football",
+   "lvl": "facile",
+   "q": "Citez 9 mots ou expressions du vocabulaire du football",
+   "answers": [
+    {
+     "t": "But",
+     "p": 1
+    },
+    {
+     "t": "Penalty",
+     "p": 1
+    },
+    {
+     "t": "Corner",
+     "p": 1
+    },
+    {
+     "t": "Hors-jeu",
+     "p": 1
+    },
+    {
+     "t": "Carton jaune",
+     "p": 1
+    },
+    {
+     "t": "Carton rouge",
+     "p": 1
+    },
+    {
+     "t": "Coup franc",
+     "p": 2
+    },
+    {
+     "t": "Mi-temps",
+     "p": 2
+    },
+    {
+     "t": "Tirs au but",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Smash"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : touche, dribble, tacle, prolongation, passe, centre, remplacement, arbitre, gardien…"
+  },
+  {
+   "id": "basket-tf01",
+   "cat": "sport",
+   "sub": "basket",
+   "lvl": "facile",
+   "q": "Citez 9 basketteurs célèbres",
+   "answers": [
+    {
+     "t": "Michael Jordan",
+     "p": 1
+    },
+    {
+     "t": "LeBron James",
+     "p": 1
+    },
+    {
+     "t": "Kobe Bryant",
+     "p": 1
+    },
+    {
+     "t": "Stephen Curry",
+     "p": 1
+    },
+    {
+     "t": "Shaquille O'Neal",
+     "p": 1
+    },
+    {
+     "t": "Tony Parker",
+     "p": 1
+    },
+    {
+     "t": "Magic Johnson",
+     "p": 2
+    },
+    {
+     "t": "Larry Bird",
+     "p": 2
+    },
+    {
+     "t": "Victor Wembanyama",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Tom Brady"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Durant, Iverson, Nowitzki, Gobert, Batum, Diaw, Jabbar, Chamberlain…"
+  },
+  {
+   "id": "tennis-tf01",
+   "cat": "sport",
+   "sub": "tennis",
+   "lvl": "facile",
+   "q": "Citez 9 joueurs ou joueuses de tennis célèbres",
+   "answers": [
+    {
+     "t": "Roger Federer",
+     "p": 1
+    },
+    {
+     "t": "Rafael Nadal",
+     "p": 1
+    },
+    {
+     "t": "Novak Djokovic",
+     "p": 1
+    },
+    {
+     "t": "Serena Williams",
+     "p": 1
+    },
+    {
+     "t": "Yannick Noah",
+     "p": 1
+    },
+    {
+     "t": "Andy Murray",
+     "p": 1
+    },
+    {
+     "t": "Björn Borg",
+     "p": 2
+    },
+    {
+     "t": "John McEnroe",
+     "p": 2
+    },
+    {
+     "t": "Pete Sampras",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Tiger Woods"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Venus Williams, Agassi, Alcaraz, Sinner, Monfils, Mauresmo, Tsonga, Graf, Sharapova…"
+  },
+  {
+   "id": "jo-tf01",
+   "cat": "sport",
+   "sub": "jo",
+   "lvl": "facile",
+   "q": "Citez 9 sports collectifs (par équipe)",
+   "answers": [
+    {
+     "t": "Football",
+     "p": 1
+    },
+    {
+     "t": "Basket-ball",
+     "p": 1
+    },
+    {
+     "t": "Rugby",
+     "p": 1
+    },
+    {
+     "t": "Handball",
+     "p": 1
+    },
+    {
+     "t": "Volley-ball",
+     "p": 1
+    },
+    {
+     "t": "Water-polo",
+     "p": 1
+    },
+    {
+     "t": "Hockey sur glace",
+     "p": 2
+    },
+    {
+     "t": "Baseball",
+     "p": 2
+    },
+    {
+     "t": "Football américain",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Boxe"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : hockey sur gazon, futsal, beach-volley, softball, cricket, ultimate, aviron en huit…"
+  },
+  {
+   "id": "jo-tf02",
+   "cat": "sport",
+   "sub": "jo",
+   "lvl": "facile",
+   "q": "Citez 9 villes ayant organisé les Jeux olympiques d'été (jusqu'en 2024)",
+   "answers": [
+    {
+     "t": "Paris",
+     "p": 1
+    },
+    {
+     "t": "Londres",
+     "p": 1
+    },
+    {
+     "t": "Athènes",
+     "p": 1
+    },
+    {
+     "t": "Tokyo",
+     "p": 1
+    },
+    {
+     "t": "Pékin",
+     "p": 1
+    },
+    {
+     "t": "Rio de Janeiro",
+     "p": 1
+    },
+    {
+     "t": "Los Angeles",
+     "p": 2
+    },
+    {
+     "t": "Sydney",
+     "p": 2
+    },
+    {
+     "t": "Barcelone",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Madrid"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Rome, Atlanta, Moscou, Séoul, Mexico, Munich, Montréal, Berlin, Amsterdam, Anvers, Stockholm, Helsinki, Melbourne, Saint-Louis"
+  },
+  {
+   "id": "hiver-tf01",
+   "cat": "sport",
+   "sub": "hiver",
+   "lvl": "facile",
+   "q": "Citez 9 sports d'hiver",
+   "answers": [
+    {
+     "t": "Ski alpin",
+     "p": 1
+    },
+    {
+     "t": "Ski de fond",
+     "p": 1
+    },
+    {
+     "t": "Snowboard",
+     "p": 1
+    },
+    {
+     "t": "Biathlon",
+     "p": 1
+    },
+    {
+     "t": "Saut à ski",
+     "p": 1
+    },
+    {
+     "t": "Patinage artistique",
+     "p": 1
+    },
+    {
+     "t": "Hockey sur glace",
+     "p": 2
+    },
+    {
+     "t": "Curling",
+     "p": 2
+    },
+    {
+     "t": "Bobsleigh",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Ski nautique"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : luge, skeleton, patinage de vitesse, combiné nordique, ski freestyle, short-track…"
+  },
+  {
+   "id": "combat-tf01",
+   "cat": "sport",
+   "sub": "combat",
+   "lvl": "facile",
+   "q": "Citez 9 sports de combat",
+   "answers": [
+    {
+     "t": "Judo",
+     "p": 1
+    },
+    {
+     "t": "Boxe",
+     "p": 1
+    },
+    {
+     "t": "Karaté",
+     "p": 1
+    },
+    {
+     "t": "Taekwondo",
+     "p": 1
+    },
+    {
+     "t": "Lutte",
+     "p": 1
+    },
+    {
+     "t": "Escrime",
+     "p": 1
+    },
+    {
+     "t": "Boxe thaïlandaise",
+     "p": 2
+    },
+    {
+     "t": "Kung-fu",
+     "p": 2
+    },
+    {
+     "t": "MMA",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Haltérophilie"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : savate, kick-boxing, jiu-jitsu, aïkido, sumo, krav-maga, capoeira…"
+  },
+  {
+   "id": "autres-tf02",
+   "cat": "sport",
+   "sub": "autres",
+   "lvl": "facile",
+   "q": "Citez 9 sportifs ou sportives français célèbres",
+   "answers": [
+    {
+     "t": "Zinédine Zidane",
+     "p": 1
+    },
+    {
+     "t": "Teddy Riner",
+     "p": 1
+    },
+    {
+     "t": "Tony Parker",
+     "p": 1
+    },
+    {
+     "t": "Yannick Noah",
+     "p": 1
+    },
+    {
+     "t": "Marie-José Pérec",
+     "p": 1
+    },
+    {
+     "t": "Laure Manaudou",
+     "p": 1
+    },
+    {
+     "t": "Alain Prost",
+     "p": 2
+    },
+    {
+     "t": "Kylian Mbappé",
+     "p": 2
+    },
+    {
+     "t": "Léon Marchand",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Usain Bolt"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Platini, Henry, Killy, Fourcade, Mauresmo, Lavillenie, Florent Manaudou, Bonaly, Hinault, Nikola Karabatic…"
+  },
+  {
+   "id": "autres-tf03",
+   "cat": "sport",
+   "sub": "autres",
+   "lvl": "facile",
+   "q": "Citez 9 sports qui se pratiquent en salle (gymnase)",
+   "answers": [
+    {
+     "t": "Basket-ball",
+     "p": 1
+    },
+    {
+     "t": "Handball",
+     "p": 1
+    },
+    {
+     "t": "Volley-ball",
+     "p": 1
+    },
+    {
+     "t": "Badminton",
+     "p": 1
+    },
+    {
+     "t": "Judo",
+     "p": 1
+    },
+    {
+     "t": "Gymnastique",
+     "p": 1
+    },
+    {
+     "t": "Escrime",
+     "p": 2
+    },
+    {
+     "t": "Tennis de table",
+     "p": 2
+    },
+    {
+     "t": "Boxe",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Voile"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : futsal, squash, escalade, karaté, lutte, haltérophilie, tir, danse, patinage…"
+  },
+  {
+   "id": "autres-tf04",
+   "cat": "sport",
+   "sub": "autres",
+   "lvl": "facile",
+   "q": "Citez 9 sports de glisse",
+   "answers": [
+    {
+     "t": "Surf",
+     "p": 1
+    },
+    {
+     "t": "Skateboard",
+     "p": 1
+    },
+    {
+     "t": "Snowboard",
+     "p": 1
+    },
+    {
+     "t": "Ski",
+     "p": 1
+    },
+    {
+     "t": "Planche à voile",
+     "p": 1
+    },
+    {
+     "t": "Kitesurf",
+     "p": 1
+    },
+    {
+     "t": "Roller",
+     "p": 2
+    },
+    {
+     "t": "Wakeboard",
+     "p": 2
+    },
+    {
+     "t": "Ski nautique",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Golf"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : luge, bodyboard, paddle, trottinette, skimboard, longboard, patinage. BMX : non prévu (vélo)."
+  },
+  {
+   "id": "cyclisme-tf02",
+   "cat": "sport",
+   "sub": "cyclisme",
+   "lvl": "facile",
+   "q": "Citez 9 mots ou expressions associés au Tour de France (cyclisme)",
+   "answers": [
+    {
+     "t": "Maillot jaune",
+     "p": 1
+    },
+    {
+     "t": "Peloton",
+     "p": 1
+    },
+    {
+     "t": "Étape",
+     "p": 1
+    },
+    {
+     "t": "Sprint",
+     "p": 1
+    },
+    {
+     "t": "Échappée",
+     "p": 1
+    },
+    {
+     "t": "Maillot à pois",
+     "p": 1
+    },
+    {
+     "t": "Contre-la-montre",
+     "p": 1
+    },
+    {
+     "t": "Voiture-balai",
+     "p": 2
+    },
+    {
+     "t": "Lanterne rouge",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Carton jaune"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : maillot vert, maillot blanc, caravane publicitaire, col, grimpeur, Champs-Élysées, prologue, bidon, musette, directeur sportif, Grand Départ."
+  },
+  {
+   "id": "jeunesse-tf03",
+   "cat": "arts",
+   "sub": "jeunesse",
+   "lvl": "facile",
+   "q": "Citez 9 personnages de contes de fées",
+   "answers": [
+    {
+     "t": "Cendrillon",
+     "p": 1
+    },
+    {
+     "t": "Blanche-Neige",
+     "p": 1
+    },
+    {
+     "t": "Le Petit Chaperon rouge",
+     "p": 1
+    },
+    {
+     "t": "La Belle au bois dormant",
+     "p": 1
+    },
+    {
+     "t": "Le Petit Poucet",
+     "p": 1
+    },
+    {
+     "t": "Le Chat botté",
+     "p": 1
+    },
+    {
+     "t": "Barbe bleue",
+     "p": 2
+    },
+    {
+     "t": "Hansel et Gretel",
+     "p": 2
+    },
+    {
+     "t": "Raiponce",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Tarzan"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : La Belle et la Bête, Peau d'Âne, Pinocchio, Le Vilain Petit Canard, La Petite Sirène, Rumpelstiskin"
+  },
+  {
+   "id": "mythologie-tf02",
+   "cat": "arts",
+   "sub": "mythologie",
+   "lvl": "facile",
+   "q": "Citez 9 créatures fantastiques ou légendaires",
+   "answers": [
+    {
+     "t": "Dragon",
+     "p": 1
+    },
+    {
+     "t": "Licorne",
+     "p": 1
+    },
+    {
+     "t": "Sirène",
+     "p": 1
+    },
+    {
+     "t": "Vampire",
+     "p": 1
+    },
+    {
+     "t": "Loup-garou",
+     "p": 1
+    },
+    {
+     "t": "Fée",
+     "p": 1
+    },
+    {
+     "t": "Phénix",
+     "p": 2
+    },
+    {
+     "t": "Centaure",
+     "p": 2
+    },
+    {
+     "t": "Yéti",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Dinosaure"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Minotaure, Elfe, Troll, Ogre, Sorcière, Gobelin, Cyclope, Hydre, Pégase, Fantôme, Géant"
+  },
+  {
+   "id": "beaux-arts-tf01",
+   "cat": "arts",
+   "sub": "beaux-arts",
+   "lvl": "facile",
+   "q": "Citez 9 peintres français célèbres",
+   "answers": [
+    {
+     "t": "Monet",
+     "p": 1
+    },
+    {
+     "t": "Renoir",
+     "p": 1
+    },
+    {
+     "t": "Manet",
+     "p": 1
+    },
+    {
+     "t": "Degas",
+     "p": 1
+    },
+    {
+     "t": "Cézanne",
+     "p": 1
+    },
+    {
+     "t": "Matisse",
+     "p": 1
+    },
+    {
+     "t": "Delacroix",
+     "p": 2
+    },
+    {
+     "t": "Gauguin",
+     "p": 2
+    },
+    {
+     "t": "Toulouse-Lautrec",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Van Gogh"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Seurat, Pissarro, Courbet, Ingres, David, Millet, Watteau, Fragonard, Corot, Sisley"
+  },
+  {
+   "id": "beaux-arts-tf02",
+   "cat": "arts",
+   "sub": "beaux-arts",
+   "lvl": "facile",
+   "q": "Citez 9 peintres célèbres non français",
+   "answers": [
+    {
+     "t": "Léonard de Vinci",
+     "p": 1
+    },
+    {
+     "t": "Picasso",
+     "p": 1
+    },
+    {
+     "t": "Van Gogh",
+     "p": 1
+    },
+    {
+     "t": "Dalí",
+     "p": 1
+    },
+    {
+     "t": "Rembrandt",
+     "p": 1
+    },
+    {
+     "t": "Michel-Ange",
+     "p": 1
+    },
+    {
+     "t": "Vermeer",
+     "p": 2
+    },
+    {
+     "t": "Warhol",
+     "p": 2
+    },
+    {
+     "t": "Klimt",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Monet"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Botticelli, Raphaël, Goya, Miró, Rubens, Munch, Mondrian, Kandinsky, Caravage, Frida Kahlo"
+  },
+  {
+   "id": "beaux-arts-tf03",
+   "cat": "arts",
+   "sub": "beaux-arts",
+   "lvl": "facile",
+   "q": "Citez 9 musées de Paris",
+   "answers": [
+    {
+     "t": "Louvre",
+     "p": 1
+    },
+    {
+     "t": "Orsay",
+     "p": 1
+    },
+    {
+     "t": "Centre Pompidou",
+     "p": 1
+    },
+    {
+     "t": "Rodin",
+     "p": 1
+    },
+    {
+     "t": "Orangerie",
+     "p": 1
+    },
+    {
+     "t": "Picasso",
+     "p": 1
+    },
+    {
+     "t": "Grévin",
+     "p": 2
+    },
+    {
+     "t": "Quai Branly",
+     "p": 2
+    },
+    {
+     "t": "Carnavalet",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Prado"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Cluny, Petit Palais, Marmottan, Jacquemart-André, Palais de Tokyo, Arts décoratifs, Invalides (musée de l'Armée)"
+  },
+  {
+   "id": "beaux-arts-tf04",
+   "cat": "arts",
+   "sub": "beaux-arts",
+   "lvl": "facile",
+   "q": "Citez 9 tableaux célèbres (titre de l'œuvre)",
+   "answers": [
+    {
+     "t": "La Joconde",
+     "p": 1
+    },
+    {
+     "t": "La Nuit étoilée",
+     "p": 1
+    },
+    {
+     "t": "Le Cri",
+     "p": 1
+    },
+    {
+     "t": "Guernica",
+     "p": 1
+    },
+    {
+     "t": "Les Tournesols",
+     "p": 1
+    },
+    {
+     "t": "La Liberté guidant le peuple",
+     "p": 1
+    },
+    {
+     "t": "Les Nymphéas",
+     "p": 2
+    },
+    {
+     "t": "La Naissance de Vénus",
+     "p": 2
+    },
+    {
+     "t": "La Jeune Fille à la perle",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "La Vénus de Milo"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Impression, soleil levant, Le Radeau de la Méduse, Les Demoiselles d'Avignon, Les Ménines, Olympia, Le Déjeuner sur l'herbe, La Ronde de nuit"
+  },
+  {
+   "id": "classique-tf01",
+   "cat": "arts",
+   "sub": "classique",
+   "lvl": "facile",
+   "q": "Citez 9 instruments de l'orchestre symphonique",
+   "answers": [
+    {
+     "t": "Violon",
+     "p": 1
+    },
+    {
+     "t": "Violoncelle",
+     "p": 1
+    },
+    {
+     "t": "Contrebasse",
+     "p": 1
+    },
+    {
+     "t": "Flûte",
+     "p": 1
+    },
+    {
+     "t": "Trompette",
+     "p": 1
+    },
+    {
+     "t": "Clarinette",
+     "p": 1
+    },
+    {
+     "t": "Hautbois",
+     "p": 2
+    },
+    {
+     "t": "Trombone",
+     "p": 2
+    },
+    {
+     "t": "Harpe",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Accordéon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Alto, Basson, Cor, Tuba, Timbales, Triangle, Xylophone, Piano, Cymbales"
+  },
+  {
+   "id": "classique-tf02",
+   "cat": "arts",
+   "sub": "classique",
+   "lvl": "facile",
+   "q": "Citez 9 compositeurs de musique classique célèbres",
+   "answers": [
+    {
+     "t": "Mozart",
+     "p": 1
+    },
+    {
+     "t": "Beethoven",
+     "p": 1
+    },
+    {
+     "t": "Bach",
+     "p": 1
+    },
+    {
+     "t": "Chopin",
+     "p": 1
+    },
+    {
+     "t": "Vivaldi",
+     "p": 1
+    },
+    {
+     "t": "Debussy",
+     "p": 1
+    },
+    {
+     "t": "Ravel",
+     "p": 2
+    },
+    {
+     "t": "Tchaïkovski",
+     "p": 2
+    },
+    {
+     "t": "Schubert",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Jean-Michel Jarre"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Brahms, Haendel, Liszt, Verdi, Wagner, Satie, Schumann, Haydn, Berlioz, Bizet"
+  },
+  {
+   "id": "classique-tf03",
+   "cat": "arts",
+   "sub": "classique",
+   "lvl": "facile",
+   "q": "Citez 9 œuvres de musique classique (titre)",
+   "answers": [
+    {
+     "t": "Les Quatre Saisons",
+     "p": 1
+    },
+    {
+     "t": "Boléro",
+     "p": 1
+    },
+    {
+     "t": "Clair de lune",
+     "p": 1
+    },
+    {
+     "t": "Lettre à Élise",
+     "p": 1
+    },
+    {
+     "t": "Le Lac des cygnes",
+     "p": 1
+    },
+    {
+     "t": "Ode à la joie",
+     "p": 1
+    },
+    {
+     "t": "Carmen",
+     "p": 2
+    },
+    {
+     "t": "La Flûte enchantée",
+     "p": 2
+    },
+    {
+     "t": "Casse-Noisette",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Bohemian Rhapsody"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Eine kleine Nachtmusik, Pierre et le Loup, Le Beau Danube bleu, Canon de Pachelbel, Gymnopédies, Carmina Burana, Requiem de Mozart, Symphonie n°5"
+  },
+  {
+   "id": "litt-fr-tf01",
+   "cat": "arts",
+   "sub": "litt-fr",
+   "lvl": "facile",
+   "q": "Citez 9 écrivains français célèbres",
+   "answers": [
+    {
+     "t": "Victor Hugo",
+     "p": 1
+    },
+    {
+     "t": "Molière",
+     "p": 1
+    },
+    {
+     "t": "Zola",
+     "p": 1
+    },
+    {
+     "t": "Voltaire",
+     "p": 1
+    },
+    {
+     "t": "La Fontaine",
+     "p": 1
+    },
+    {
+     "t": "Balzac",
+     "p": 1
+    },
+    {
+     "t": "Flaubert",
+     "p": 2
+    },
+    {
+     "t": "Maupassant",
+     "p": 2
+    },
+    {
+     "t": "Camus",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Simenon"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Proust, Dumas, Sartre, Verne, Racine, Stendhal, Rimbaud, Baudelaire, Pagnol"
+  },
+  {
+   "id": "litt-fr-tf02",
+   "cat": "arts",
+   "sub": "litt-fr",
+   "lvl": "facile",
+   "q": "Citez 9 personnages de fiction de la littérature française (romans ou pièces)",
+   "answers": [
+    {
+     "t": "Jean Valjean",
+     "p": 1
+    },
+    {
+     "t": "Quasimodo",
+     "p": 1
+    },
+    {
+     "t": "d'Artagnan",
+     "p": 1
+    },
+    {
+     "t": "Arsène Lupin",
+     "p": 1
+    },
+    {
+     "t": "Cyrano de Bergerac",
+     "p": 1
+    },
+    {
+     "t": "Le Petit Prince",
+     "p": 1
+    },
+    {
+     "t": "Cosette",
+     "p": 2
+    },
+    {
+     "t": "Gavroche",
+     "p": 2
+    },
+    {
+     "t": "Edmond Dantès",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Sherlock Holmes"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Esmeralda, Tartuffe, Harpagon, Candide, Maigret, Madame Bovary, Thénardier, Capitaine Nemo, Poil de Carotte"
+  },
+  {
+   "id": "litt-fr-tf03",
+   "cat": "arts",
+   "sub": "litt-fr",
+   "lvl": "facile",
+   "q": "Citez 9 romans français célèbres (titre)",
+   "answers": [
+    {
+     "t": "Les Misérables",
+     "p": 1
+    },
+    {
+     "t": "Germinal",
+     "p": 1
+    },
+    {
+     "t": "Madame Bovary",
+     "p": 1
+    },
+    {
+     "t": "Les Trois Mousquetaires",
+     "p": 1
+    },
+    {
+     "t": "Le Comte de Monte-Cristo",
+     "p": 1
+    },
+    {
+     "t": "Notre-Dame de Paris",
+     "p": 1
+    },
+    {
+     "t": "Le Rouge et le Noir",
+     "p": 2
+    },
+    {
+     "t": "Vingt mille lieues sous les mers",
+     "p": 2
+    },
+    {
+     "t": "L'Étranger",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Les Fleurs du mal"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Le Tour du monde en quatre-vingts jours, Bel-Ami, Le Père Goriot, Candide, Le Petit Prince, Le Grand Meaulnes, Les Liaisons dangereuses, Thérèse Raquin, L'Assommoir, La Peste, Nana. Les Fleurs du mal est un recueil de poèmes."
+  },
+  {
+   "id": "poesie-theatre-tf01",
+   "cat": "arts",
+   "sub": "poesie-theatre",
+   "lvl": "facile",
+   "q": "Citez 9 poètes français célèbres (toutes époques)",
+   "answers": [
+    {
+     "t": "Baudelaire",
+     "p": 1
+    },
+    {
+     "t": "Rimbaud",
+     "p": 1
+    },
+    {
+     "t": "Verlaine",
+     "p": 1
+    },
+    {
+     "t": "La Fontaine",
+     "p": 1
+    },
+    {
+     "t": "Apollinaire",
+     "p": 1
+    },
+    {
+     "t": "Prévert",
+     "p": 1
+    },
+    {
+     "t": "Ronsard",
+     "p": 2
+    },
+    {
+     "t": "Victor Hugo",
+     "p": 2
+    },
+    {
+     "t": "Lamartine",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Shakespeare"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Du Bellay, Musset, Éluard, Aragon, Mallarmé, Villon, Nerval, Vigny, Desnos"
+  },
+  {
+   "id": "poesie-theatre-tf02",
+   "cat": "arts",
+   "sub": "poesie-theatre",
+   "lvl": "facile",
+   "q": "Citez 9 pièces de théâtre célèbres",
+   "answers": [
+    {
+     "t": "Le Malade imaginaire",
+     "p": 1
+    },
+    {
+     "t": "Tartuffe",
+     "p": 1
+    },
+    {
+     "t": "Le Cid",
+     "p": 1
+    },
+    {
+     "t": "Le Bourgeois gentilhomme",
+     "p": 1
+    },
+    {
+     "t": "Hamlet",
+     "p": 1
+    },
+    {
+     "t": "Roméo et Juliette",
+     "p": 1
+    },
+    {
+     "t": "L'Avare",
+     "p": 2
+    },
+    {
+     "t": "Cyrano de Bergerac",
+     "p": 2
+    },
+    {
+     "t": "Antigone",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Le Lac des cygnes"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Phèdre, Andromaque, Macbeth, En attendant Godot, Le Mariage de Figaro, Les Fourberies de Scapin, Dom Juan, Othello, Ruy Blas"
+  },
+  {
+   "id": "litt-etr-tf01",
+   "cat": "arts",
+   "sub": "litt-etr",
+   "lvl": "facile",
+   "q": "Citez 9 personnages de fiction de livres étrangers (non français)",
+   "answers": [
+    {
+     "t": "Sherlock Holmes",
+     "p": 1
+    },
+    {
+     "t": "Harry Potter",
+     "p": 1
+    },
+    {
+     "t": "Robinson Crusoé",
+     "p": 1
+    },
+    {
+     "t": "Don Quichotte",
+     "p": 1
+    },
+    {
+     "t": "Peter Pan",
+     "p": 1
+    },
+    {
+     "t": "Alice",
+     "p": 1
+    },
+    {
+     "t": "Gulliver",
+     "p": 2
+    },
+    {
+     "t": "Dracula",
+     "p": 2
+    },
+    {
+     "t": "Pinocchio",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Arsène Lupin"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Gandalf, Frodon, Oliver Twist, Tom Sawyer, Huckleberry Finn, Hercule Poirot, James Bond, Heidi, Hamlet"
+  },
+  {
+   "id": "litt-etr-tf02",
+   "cat": "arts",
+   "sub": "litt-etr",
+   "lvl": "facile",
+   "q": "Citez 9 romans ou sagas célèbres d'auteurs non français (titre)",
+   "answers": [
+    {
+     "t": "Le Seigneur des anneaux",
+     "p": 1
+    },
+    {
+     "t": "Harry Potter",
+     "p": 1
+    },
+    {
+     "t": "Don Quichotte",
+     "p": 1
+    },
+    {
+     "t": "Robinson Crusoé",
+     "p": 1
+    },
+    {
+     "t": "Alice au pays des merveilles",
+     "p": 1
+    },
+    {
+     "t": "Le Hobbit",
+     "p": 1
+    },
+    {
+     "t": "Moby Dick",
+     "p": 2
+    },
+    {
+     "t": "1984",
+     "p": 2
+    },
+    {
+     "t": "Frankenstein",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Les Misérables"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Dracula, Oliver Twist, Pinocchio, Peter Pan, Guerre et Paix, Anna Karénine, Orgueil et Préjugés, Fahrenheit 451, Le Magicien d'Oz"
+  },
+  {
+   "id": "classique-tf04",
+   "cat": "arts",
+   "sub": "classique",
+   "lvl": "facile",
+   "q": "Citez 9 instruments de percussion",
+   "answers": [
+    {
+     "t": "Batterie",
+     "p": 1
+    },
+    {
+     "t": "Tambour",
+     "p": 1
+    },
+    {
+     "t": "Timbales",
+     "p": 1
+    },
+    {
+     "t": "Xylophone",
+     "p": 1
+    },
+    {
+     "t": "Triangle",
+     "p": 1
+    },
+    {
+     "t": "Cymbales",
+     "p": 1
+    },
+    {
+     "t": "Grosse caisse",
+     "p": 2
+    },
+    {
+     "t": "Caisse claire",
+     "p": 2
+    },
+    {
+     "t": "Maracas",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Trompette"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Tambourin, Castagnettes, Djembé, Bongos, Gong, Tam-tam, Glockenspiel, Congas, Cloche"
+  },
+  {
+   "id": "philo-tf01",
+   "cat": "arts",
+   "sub": "philo",
+   "lvl": "facile",
+   "q": "Citez 9 philosophes célèbres",
+   "answers": [
+    {
+     "t": "Socrate",
+     "p": 1
+    },
+    {
+     "t": "Platon",
+     "p": 1
+    },
+    {
+     "t": "Aristote",
+     "p": 1
+    },
+    {
+     "t": "Descartes",
+     "p": 1
+    },
+    {
+     "t": "Voltaire",
+     "p": 1
+    },
+    {
+     "t": "Rousseau",
+     "p": 1
+    },
+    {
+     "t": "Nietzsche",
+     "p": 2
+    },
+    {
+     "t": "Kant",
+     "p": 2
+    },
+    {
+     "t": "Sartre",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Nostradamus"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pascal, Montesquieu, Diderot, Marx, Hegel, Spinoza, Simone de Beauvoir, Épicure, Diogène, Confucius, Camus"
+  },
+  {
+   "id": "animation-tf01",
+   "cat": "divertissement",
+   "sub": "animation",
+   "lvl": "facile",
+   "q": "Citez 9 personnages de dessins animés Disney (héros, héroïnes ou compagnons)",
+   "answers": [
+    {
+     "t": "Mickey",
+     "p": 1
+    },
+    {
+     "t": "Minnie",
+     "p": 1
+    },
+    {
+     "t": "Donald",
+     "p": 1
+    },
+    {
+     "t": "Dingo",
+     "p": 1
+    },
+    {
+     "t": "Pluto",
+     "p": 1
+    },
+    {
+     "t": "Simba",
+     "p": 1
+    },
+    {
+     "t": "Aladdin",
+     "p": 2
+    },
+    {
+     "t": "Bambi",
+     "p": 2
+    },
+    {
+     "t": "Dumbo",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Bugs Bunny"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Blanche-Neige, Cendrillon, Peter Pan, Pinocchio, Baloo, Timon, Winnie l'ourson, Ariel, Elsa."
+  },
+  {
+   "id": "animation-tf02",
+   "cat": "divertissement",
+   "sub": "animation",
+   "lvl": "facile",
+   "q": "Citez 9 princesses des films d'animation Disney",
+   "answers": [
+    {
+     "t": "Blanche-Neige",
+     "p": 1
+    },
+    {
+     "t": "Cendrillon",
+     "p": 1
+    },
+    {
+     "t": "Ariel",
+     "p": 1
+    },
+    {
+     "t": "Belle",
+     "p": 1
+    },
+    {
+     "t": "Jasmine",
+     "p": 1
+    },
+    {
+     "t": "Raiponce",
+     "p": 1
+    },
+    {
+     "t": "Aurore",
+     "p": 2
+    },
+    {
+     "t": "Mulan",
+     "p": 2
+    },
+    {
+     "t": "Vaiana",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Fiona"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pocahontas, Tiana, Merida, Anna, Elsa."
+  },
+  {
+   "id": "animation-tf03",
+   "cat": "divertissement",
+   "sub": "animation",
+   "lvl": "facile",
+   "q": "Citez 9 personnages de la saga Toy Story",
+   "answers": [
+    {
+     "t": "Woody",
+     "p": 1
+    },
+    {
+     "t": "Buzz l'Éclair",
+     "p": 1
+    },
+    {
+     "t": "Jessie",
+     "p": 1
+    },
+    {
+     "t": "Rex",
+     "p": 1
+    },
+    {
+     "t": "Monsieur Patate",
+     "p": 1
+    },
+    {
+     "t": "Andy",
+     "p": 1
+    },
+    {
+     "t": "Zigzag",
+     "p": 2
+    },
+    {
+     "t": "Bayonne",
+     "p": 2
+    },
+    {
+     "t": "Zurg",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Nemo"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Bo la Bergère, Sid, Forky, Lotso, Bullseye."
+  },
+  {
+   "id": "animation-tf04",
+   "cat": "divertissement",
+   "sub": "animation",
+   "lvl": "facile",
+   "q": "Citez 9 personnages de la saga Shrek",
+   "answers": [
+    {
+     "t": "Shrek",
+     "p": 1
+    },
+    {
+     "t": "Fiona",
+     "p": 1
+    },
+    {
+     "t": "Âne",
+     "p": 1
+    },
+    {
+     "t": "Chat potté",
+     "p": 1
+    },
+    {
+     "t": "Lord Farquaad",
+     "p": 1
+    },
+    {
+     "t": "Dragon",
+     "p": 1
+    },
+    {
+     "t": "Pinocchio",
+     "p": 2
+    },
+    {
+     "t": "Fée Marraine",
+     "p": 2
+    },
+    {
+     "t": "Prince Charmant",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Woody"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Ti-Biscuit, Roi Harold, Reine Lillian, Robin des Bois, Les Trois Petits Cochons, Le Grand Méchant Loup."
+  },
+  {
+   "id": "jeux-tf01",
+   "cat": "divertissement",
+   "sub": "jeux",
+   "lvl": "facile",
+   "q": "Citez 9 jeux auxquels on joue dans une cour de récréation",
+   "answers": [
+    {
+     "t": "Cache-cache",
+     "p": 1
+    },
+    {
+     "t": "Chat",
+     "p": 1
+    },
+    {
+     "t": "Billes",
+     "p": 1
+    },
+    {
+     "t": "Corde à sauter",
+     "p": 1
+    },
+    {
+     "t": "Marelle",
+     "p": 1
+    },
+    {
+     "t": "Élastique",
+     "p": 1
+    },
+    {
+     "t": "Colin-maillard",
+     "p": 2
+    },
+    {
+     "t": "Pierre-feuille-ciseaux",
+     "p": 2
+    },
+    {
+     "t": "Un, deux, trois, soleil",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Monopoly"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : balle au prisonnier, saute-mouton, loup, football, osselets."
+  },
+  {
+   "id": "cine-fr-tf01",
+   "cat": "divertissement",
+   "sub": "cine-fr",
+   "lvl": "facile",
+   "q": "Citez 9 acteurs français (hommes) célèbres",
+   "answers": [
+    {
+     "t": "Gérard Depardieu",
+     "p": 1
+    },
+    {
+     "t": "Alain Delon",
+     "p": 1
+    },
+    {
+     "t": "Jean-Paul Belmondo",
+     "p": 1
+    },
+    {
+     "t": "Louis de Funès",
+     "p": 1
+    },
+    {
+     "t": "Bourvil",
+     "p": 1
+    },
+    {
+     "t": "Jean Dujardin",
+     "p": 1
+    },
+    {
+     "t": "Omar Sy",
+     "p": 2
+    },
+    {
+     "t": "Jean Gabin",
+     "p": 2
+    },
+    {
+     "t": "Christian Clavier",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Jean-Claude Van Damme"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Daniel Auteuil, Fabrice Luchini, Dany Boon, Kad Merad, Pierre Richard, Vincent Cassel."
+  },
+  {
+   "id": "cine-fr-tf02",
+   "cat": "divertissement",
+   "sub": "cine-fr",
+   "lvl": "facile",
+   "q": "Citez 9 actrices françaises célèbres",
+   "answers": [
+    {
+     "t": "Catherine Deneuve",
+     "p": 1
+    },
+    {
+     "t": "Brigitte Bardot",
+     "p": 1
+    },
+    {
+     "t": "Sophie Marceau",
+     "p": 1
+    },
+    {
+     "t": "Isabelle Adjani",
+     "p": 1
+    },
+    {
+     "t": "Marion Cotillard",
+     "p": 1
+    },
+    {
+     "t": "Audrey Tautou",
+     "p": 1
+    },
+    {
+     "t": "Isabelle Huppert",
+     "p": 2
+    },
+    {
+     "t": "Juliette Binoche",
+     "p": 2
+    },
+    {
+     "t": "Mireille Darc",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Monica Bellucci"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Emmanuelle Béart, Léa Seydoux, Fanny Ardant, Jeanne Moreau, Michèle Morgan."
+  },
+  {
+   "id": "cine-int-tf02",
+   "cat": "divertissement",
+   "sub": "cine-int",
+   "lvl": "facile",
+   "q": "Citez 9 acteurs américains célèbres",
+   "answers": [
+    {
+     "t": "Brad Pitt",
+     "p": 1
+    },
+    {
+     "t": "Tom Cruise",
+     "p": 1
+    },
+    {
+     "t": "Will Smith",
+     "p": 1
+    },
+    {
+     "t": "George Clooney",
+     "p": 1
+    },
+    {
+     "t": "Leonardo DiCaprio",
+     "p": 1
+    },
+    {
+     "t": "Tom Hanks",
+     "p": 1
+    },
+    {
+     "t": "Robert De Niro",
+     "p": 2
+    },
+    {
+     "t": "Al Pacino",
+     "p": 2
+    },
+    {
+     "t": "Clint Eastwood",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Hugh Grant"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Johnny Depp, Harrison Ford, Morgan Freeman, Sylvester Stallone, Denzel Washington."
+  },
+  {
+   "id": "cine-int-tf03",
+   "cat": "divertissement",
+   "sub": "cine-int",
+   "lvl": "facile",
+   "q": "Citez 9 personnages du Seigneur des anneaux",
+   "answers": [
+    {
+     "t": "Frodon",
+     "p": 1
+    },
+    {
+     "t": "Gandalf",
+     "p": 1
+    },
+    {
+     "t": "Aragorn",
+     "p": 1
+    },
+    {
+     "t": "Legolas",
+     "p": 1
+    },
+    {
+     "t": "Gimli",
+     "p": 1
+    },
+    {
+     "t": "Gollum",
+     "p": 1
+    },
+    {
+     "t": "Sauron",
+     "p": 2
+    },
+    {
+     "t": "Bilbon",
+     "p": 2
+    },
+    {
+     "t": "Saroumane",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Dumbledore"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Sam, Merry, Pippin, Boromir, Arwen, Galadriel, Elrond."
+  },
+  {
+   "id": "chanson-fr-tf01",
+   "cat": "divertissement",
+   "sub": "chanson-fr",
+   "lvl": "facile",
+   "q": "Citez 9 chanteurs français (hommes) célèbres",
+   "answers": [
+    {
+     "t": "Johnny Hallyday",
+     "p": 1
+    },
+    {
+     "t": "Charles Aznavour",
+     "p": 1
+    },
+    {
+     "t": "Claude François",
+     "p": 1
+    },
+    {
+     "t": "Michel Sardou",
+     "p": 1
+    },
+    {
+     "t": "Renaud",
+     "p": 1
+    },
+    {
+     "t": "Jean-Jacques Goldman",
+     "p": 1
+    },
+    {
+     "t": "Serge Gainsbourg",
+     "p": 2
+    },
+    {
+     "t": "Francis Cabrel",
+     "p": 2
+    },
+    {
+     "t": "Georges Brassens",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Jacques Brel"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Julien Clerc, Michel Polnareff, Florent Pagny, Yves Montand, Eddy Mitchell. Brel est belge."
+  },
+  {
+   "id": "chanson-fr-tf02",
+   "cat": "divertissement",
+   "sub": "chanson-fr",
+   "lvl": "facile",
+   "q": "Citez 9 chanteuses françaises célèbres",
+   "answers": [
+    {
+     "t": "Édith Piaf",
+     "p": 1
+    },
+    {
+     "t": "Mireille Mathieu",
+     "p": 1
+    },
+    {
+     "t": "Vanessa Paradis",
+     "p": 1
+    },
+    {
+     "t": "Patricia Kaas",
+     "p": 1
+    },
+    {
+     "t": "Françoise Hardy",
+     "p": 1
+    },
+    {
+     "t": "Zaz",
+     "p": 2
+    },
+    {
+     "t": "Jenifer",
+     "p": 2
+    },
+    {
+     "t": "Sheila",
+     "p": 1
+    },
+    {
+     "t": "Nolwenn Leroy",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Céline Dion"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Alizée, Juliette Gréco, Amel Bent, Louane, Barbara. Céline Dion est canadienne."
+  },
+  {
+   "id": "chanson-fr-tf03",
+   "cat": "divertissement",
+   "sub": "chanson-fr",
+   "lvl": "facile",
+   "q": "Citez 9 comptines ou chansons pour enfants françaises",
+   "answers": [
+    {
+     "t": "Frère Jacques",
+     "p": 1
+    },
+    {
+     "t": "Au clair de la lune",
+     "p": 1
+    },
+    {
+     "t": "Alouette",
+     "p": 1
+    },
+    {
+     "t": "Sur le pont d'Avignon",
+     "p": 1
+    },
+    {
+     "t": "Il était un petit navire",
+     "p": 1
+    },
+    {
+     "t": "Une souris verte",
+     "p": 1
+    },
+    {
+     "t": "Meunier tu dors",
+     "p": 2
+    },
+    {
+     "t": "Promenons-nous dans les bois",
+     "p": 2
+    },
+    {
+     "t": "Savez-vous planter les choux",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "La Marseillaise"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Ainsi font font font, Maman les p'tits bateaux, Dodo l'enfant do, Cadet Rousselle."
+  },
+  {
+   "id": "chanson-fr-tf04",
+   "cat": "divertissement",
+   "sub": "chanson-fr",
+   "lvl": "facile",
+   "q": "Citez 9 chansons de Noël",
+   "answers": [
+    {
+     "t": "Petit Papa Noël",
+     "p": 1
+    },
+    {
+     "t": "Mon beau sapin",
+     "p": 1
+    },
+    {
+     "t": "Vive le vent",
+     "p": 1
+    },
+    {
+     "t": "Jingle Bells",
+     "p": 1
+    },
+    {
+     "t": "Douce nuit",
+     "p": 1
+    },
+    {
+     "t": "Last Christmas",
+     "p": 1
+    },
+    {
+     "t": "All I Want for Christmas Is You",
+     "p": 2
+    },
+    {
+     "t": "Il est né le divin enfant",
+     "p": 2
+    },
+    {
+     "t": "White Christmas",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Libérée, délivrée"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Les anges dans nos campagnes, Santa Claus Is Coming to Town, Happy Xmas, Feliz Navidad."
+  },
+  {
+   "id": "musique-int-tf01",
+   "cat": "divertissement",
+   "sub": "musique-int",
+   "lvl": "facile",
+   "q": "Citez 9 chanteuses étrangères (non françaises) célèbres",
+   "answers": [
+    {
+     "t": "Madonna",
+     "p": 1
+    },
+    {
+     "t": "Beyoncé",
+     "p": 1
+    },
+    {
+     "t": "Rihanna",
+     "p": 1
+    },
+    {
+     "t": "Lady Gaga",
+     "p": 1
+    },
+    {
+     "t": "Shakira",
+     "p": 1
+    },
+    {
+     "t": "Adele",
+     "p": 1
+    },
+    {
+     "t": "Taylor Swift",
+     "p": 2
+    },
+    {
+     "t": "Britney Spears",
+     "p": 2
+    },
+    {
+     "t": "Whitney Houston",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Vanessa Paradis"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Céline Dion, Mariah Carey, Katy Perry, Dua Lipa, Tina Turner, Cher, Amy Winehouse."
+  },
+  {
+   "id": "bd-tf01",
+   "cat": "divertissement",
+   "sub": "bd",
+   "lvl": "facile",
+   "q": "Citez 9 personnages des Schtroumpfs",
+   "answers": [
+    {
+     "t": "Grand Schtroumpf",
+     "p": 1
+    },
+    {
+     "t": "Schtroumpfette",
+     "p": 1
+    },
+    {
+     "t": "Gargamel",
+     "p": 1
+    },
+    {
+     "t": "Azraël",
+     "p": 1
+    },
+    {
+     "t": "Schtroumpf costaud",
+     "p": 1
+    },
+    {
+     "t": "Schtroumpf grognon",
+     "p": 1
+    },
+    {
+     "t": "Schtroumpf farceur",
+     "p": 2
+    },
+    {
+     "t": "Schtroumpf à lunettes",
+     "p": 2
+    },
+    {
+     "t": "Schtroumpf paresseux",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Astérix"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Schtroumpf bricoleur, coquet, gourmand, maladroit, poète, musicien, Bébé Schtroumpf."
+  },
+  {
+   "id": "jv-tf01",
+   "cat": "divertissement",
+   "sub": "jv",
+   "lvl": "facile",
+   "q": "Citez 9 jeux vidéo ou séries de jeux vidéo très célèbres",
+   "answers": [
+    {
+     "t": "Tetris",
+     "p": 1
+    },
+    {
+     "t": "Pac-Man",
+     "p": 1
+    },
+    {
+     "t": "Super Mario",
+     "p": 1
+    },
+    {
+     "t": "Pokémon",
+     "p": 1
+    },
+    {
+     "t": "Minecraft",
+     "p": 1
+    },
+    {
+     "t": "FIFA",
+     "p": 1
+    },
+    {
+     "t": "Zelda",
+     "p": 2
+    },
+    {
+     "t": "GTA",
+     "p": 2
+    },
+    {
+     "t": "Sonic",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "PlayStation"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Fortnite, Call of Duty, Les Sims, Candy Crush, Angry Birds, Space Invaders, Pong."
+  },
+  {
+   "id": "tele-tf01",
+   "cat": "divertissement",
+   "sub": "tele",
+   "lvl": "facile",
+   "q": "Citez 9 humoristes français célèbres",
+   "answers": [
+    {
+     "t": "Coluche",
+     "p": 1
+    },
+    {
+     "t": "Élie Semoun",
+     "p": 1
+    },
+    {
+     "t": "Jamel Debbouze",
+     "p": 1
+    },
+    {
+     "t": "Florence Foresti",
+     "p": 1
+    },
+    {
+     "t": "Dany Boon",
+     "p": 1
+    },
+    {
+     "t": "Franck Dubosc",
+     "p": 1
+    },
+    {
+     "t": "Muriel Robin",
+     "p": 2
+    },
+    {
+     "t": "Raymond Devos",
+     "p": 2
+    },
+    {
+     "t": "Guy Bedos",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Philippe Geluck"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Laurent Gerra, Michel Leeb, Pierre Palmade, Pierre Desproges, Jean-Marie Bigard, Kev Adams, Blanche Gardin, Les Inconnus. Geluck est belge ; Gad Elmaleh n'a pas la nationalité française (marocain et canadien) : 0 point."
+  },
+  {
+   "id": "series-tf01",
+   "cat": "divertissement",
+   "sub": "series",
+   "lvl": "facile",
+   "q": "Citez 9 séries télévisées américaines très connues en France",
+   "answers": [
+    {
+     "t": "Friends",
+     "p": 1
+    },
+    {
+     "t": "Dr House",
+     "p": 1
+    },
+    {
+     "t": "Les Experts",
+     "p": 1
+    },
+    {
+     "t": "Urgences",
+     "p": 1
+    },
+    {
+     "t": "Prison Break",
+     "p": 1
+    },
+    {
+     "t": "Game of Thrones",
+     "p": 1
+    },
+    {
+     "t": "Dallas",
+     "p": 2
+    },
+    {
+     "t": "Lost",
+     "p": 2
+    },
+    {
+     "t": "Breaking Bad",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Downton Abbey"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Desperate Housewives, 24 Heures chrono, Stranger Things, Grey's Anatomy, The Walking Dead. Downton Abbey est britannique."
+  },
+  {
+   "id": "cine-fr-tf03",
+   "cat": "divertissement",
+   "sub": "cine-fr",
+   "lvl": "facile",
+   "q": "Citez 9 comédies françaises célèbres (films)",
+   "answers": [
+    {
+     "t": "Les Visiteurs",
+     "p": 1
+    },
+    {
+     "t": "Bienvenue chez les Ch'tis",
+     "p": 1
+    },
+    {
+     "t": "Intouchables",
+     "p": 1
+    },
+    {
+     "t": "Le Dîner de cons",
+     "p": 1
+    },
+    {
+     "t": "La Grande Vadrouille",
+     "p": 1
+    },
+    {
+     "t": "Les Bronzés",
+     "p": 1
+    },
+    {
+     "t": "Le Père Noël est une ordure",
+     "p": 2
+    },
+    {
+     "t": "Astérix et Obélix : Mission Cléopâtre",
+     "p": 2
+    },
+    {
+     "t": "OSS 117",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Ratatouille"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Les Tuche, Qu'est-ce qu'on a fait au Bon Dieu ?, La Cité de la peur, Le Corniaud, Les Bronzés font du ski, La Chèvre, Le Gendarme de Saint-Tropez, Rabbi Jacob, Camping, Le Grand Blond avec une chaussure noire. Ratatouille est un film d'animation américain (Pixar)."
+  },
+  {
+   "id": "jeux-tf03",
+   "cat": "divertissement",
+   "sub": "jeux",
+   "lvl": "facile",
+   "q": "Citez 9 jouets pour enfants",
+   "answers": [
+    {
+     "t": "Poupée",
+     "p": 1
+    },
+    {
+     "t": "Peluche",
+     "p": 1
+    },
+    {
+     "t": "Lego",
+     "p": 1
+    },
+    {
+     "t": "Puzzle",
+     "p": 1
+    },
+    {
+     "t": "Ballon",
+     "p": 1
+    },
+    {
+     "t": "Toupie",
+     "p": 1
+    },
+    {
+     "t": "Yo-yo",
+     "p": 2
+    },
+    {
+     "t": "Playmobil",
+     "p": 2
+    },
+    {
+     "t": "Cerf-volant",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Tétine"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Barbie, Voiture télécommandée, Petites voitures, Train électrique, Cubes, Billes, Corde à sauter, Trottinette, Hochet, Dînette, Pâte à modeler, Doudou."
+  },
+  {
+   "id": "pol-fr-tf01",
+   "cat": "histoire",
+   "sub": "pol-fr",
+   "lvl": "facile",
+   "q": "Citez 9 personnages historiques français",
+   "answers": [
+    {
+     "t": "Napoléon Bonaparte",
+     "p": 1
+    },
+    {
+     "t": "Jeanne d'Arc",
+     "p": 1
+    },
+    {
+     "t": "Louis XIV",
+     "p": 1
+    },
+    {
+     "t": "Charles de Gaulle",
+     "p": 1
+    },
+    {
+     "t": "Henri IV",
+     "p": 1
+    },
+    {
+     "t": "Louis XVI",
+     "p": 1
+    },
+    {
+     "t": "Saint Louis",
+     "p": 2
+    },
+    {
+     "t": "Robespierre",
+     "p": 2
+    },
+    {
+     "t": "Richelieu",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Winston Churchill"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Clemenceau, François Ier, Napoléon III, Danton, Colbert, Jean Jaurès."
+  },
+  {
+   "id": "antiquite-tf01",
+   "cat": "histoire",
+   "sub": "antiquite",
+   "lvl": "facile",
+   "q": "Citez 9 monuments ou sites de l'Antiquité (égyptienne, grecque ou romaine)",
+   "answers": [
+    {
+     "t": "Pyramides de Gizeh",
+     "p": 1
+    },
+    {
+     "t": "Colisée",
+     "p": 1
+    },
+    {
+     "t": "Parthénon",
+     "p": 1
+    },
+    {
+     "t": "Acropole d'Athènes",
+     "p": 1
+    },
+    {
+     "t": "Sphinx",
+     "p": 1
+    },
+    {
+     "t": "Pont du Gard",
+     "p": 1
+    },
+    {
+     "t": "Panthéon de Rome",
+     "p": 2
+    },
+    {
+     "t": "Arènes de Nîmes",
+     "p": 2
+    },
+    {
+     "t": "Phare d'Alexandrie",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Alhambra"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Forum romain, Pompéi, Karnak, Colosse de Rhodes, Théâtre d'Orange, Mur d'Hadrien."
+  },
+  {
+   "id": "pol-int-tf01",
+   "cat": "histoire",
+   "sub": "pol-int",
+   "lvl": "facile",
+   "q": "Citez 9 personnalités lauréates du prix Nobel de la paix (jusqu'en 2024)",
+   "answers": [
+    {
+     "t": "Mère Teresa",
+     "p": 1
+    },
+    {
+     "t": "Nelson Mandela",
+     "p": 1
+    },
+    {
+     "t": "Martin Luther King",
+     "p": 1
+    },
+    {
+     "t": "Barack Obama",
+     "p": 1
+    },
+    {
+     "t": "Malala Yousafzai",
+     "p": 1
+    },
+    {
+     "t": "Mikhaïl Gorbatchev",
+     "p": 1
+    },
+    {
+     "t": "Dalaï-lama",
+     "p": 2
+    },
+    {
+     "t": "Yasser Arafat",
+     "p": 2
+    },
+    {
+     "t": "Henry Dunant",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Gandhi"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Albert Schweitzer, Jimmy Carter, Al Gore, Lech Walesa, Aung San Suu Kyi, Anouar el-Sadate."
+  },
+  {
+   "id": "guerres-tf01",
+   "cat": "histoire",
+   "sub": "guerres",
+   "lvl": "facile",
+   "q": "Citez 9 grands conquérants ou chefs de guerre de l'histoire",
+   "answers": [
+    {
+     "t": "Alexandre le Grand",
+     "p": 1
+    },
+    {
+     "t": "Jules César",
+     "p": 1
+    },
+    {
+     "t": "Napoléon Bonaparte",
+     "p": 1
+    },
+    {
+     "t": "Attila",
+     "p": 1
+    },
+    {
+     "t": "Gengis Khan",
+     "p": 1
+    },
+    {
+     "t": "Hannibal",
+     "p": 1
+    },
+    {
+     "t": "Charlemagne",
+     "p": 2
+    },
+    {
+     "t": "Saladin",
+     "p": 2
+    },
+    {
+     "t": "Tamerlan",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Marco Polo"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Louis XIV, Richard Cœur de Lion, Hitler, Cyrus, Charles Martel."
+  },
+  {
+   "id": "antiquite-tf03",
+   "cat": "histoire",
+   "sub": "antiquite",
+   "lvl": "facile",
+   "q": "Citez 9 périodes ou époques de l'histoire (de France ou du monde)",
+   "answers": [
+    {
+     "t": "Préhistoire",
+     "p": 1
+    },
+    {
+     "t": "Antiquité",
+     "p": 1
+    },
+    {
+     "t": "Moyen Âge",
+     "p": 1
+    },
+    {
+     "t": "Renaissance",
+     "p": 1
+    },
+    {
+     "t": "Temps modernes",
+     "p": 1
+    },
+    {
+     "t": "Époque contemporaine",
+     "p": 1
+    },
+    {
+     "t": "Ancien Régime",
+     "p": 2
+    },
+    {
+     "t": "Belle Époque",
+     "p": 2
+    },
+    {
+     "t": "Trente Glorieuses",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Jurassique"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Néolithique, Paléolithique, Années folles, Guerre froide, Siècle des Lumières, Entre-deux-guerres."
+  },
+  {
+   "id": "moyen-age-tf01",
+   "cat": "histoire",
+   "sub": "moyen-age",
+   "lvl": "facile",
+   "q": "Citez 9 personnages célèbres du Moyen Âge (476-1492)",
+   "answers": [
+    {
+     "t": "Charlemagne",
+     "p": 1
+    },
+    {
+     "t": "Clovis",
+     "p": 1
+    },
+    {
+     "t": "Jeanne d'Arc",
+     "p": 1
+    },
+    {
+     "t": "Saint Louis",
+     "p": 1
+    },
+    {
+     "t": "Guillaume le Conquérant",
+     "p": 1
+    },
+    {
+     "t": "Richard Cœur de Lion",
+     "p": 1
+    },
+    {
+     "t": "Saladin",
+     "p": 2
+    },
+    {
+     "t": "Philippe Auguste",
+     "p": 2
+    },
+    {
+     "t": "Aliénor d'Aquitaine",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Vercingétorix"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Hugues Capet, Du Guesclin, Marco Polo, Gengis Khan, Charles Martel, Dagobert."
+  },
+  {
+   "id": "antiquite-tf05",
+   "cat": "histoire",
+   "sub": "antiquite",
+   "lvl": "facile",
+   "q": "Citez 9 mots désignant des personnes ou des fonctions dans la Rome antique",
+   "answers": [
+    {
+     "t": "Gladiateur",
+     "p": 1
+    },
+    {
+     "t": "Légionnaire",
+     "p": 1
+    },
+    {
+     "t": "Sénateur",
+     "p": 1
+    },
+    {
+     "t": "Empereur",
+     "p": 1
+    },
+    {
+     "t": "Esclave",
+     "p": 1
+    },
+    {
+     "t": "Centurion",
+     "p": 1
+    },
+    {
+     "t": "Consul",
+     "p": 2
+    },
+    {
+     "t": "Vestale",
+     "p": 2
+    },
+    {
+     "t": "Patricien",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Pharaon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : plébéien, tribun, dictateur, préteur, licteur, questeur, édile."
+  },
+  {
+   "id": "pol-int-tf02",
+   "cat": "histoire",
+   "sub": "pol-int",
+   "lvl": "facile",
+   "q": "Citez 9 empires de l'histoire",
+   "answers": [
+    {
+     "t": "Empire romain",
+     "p": 1
+    },
+    {
+     "t": "Empire ottoman",
+     "p": 1
+    },
+    {
+     "t": "Premier Empire (Napoléon)",
+     "p": 1
+    },
+    {
+     "t": "Empire britannique",
+     "p": 1
+    },
+    {
+     "t": "Empire austro-hongrois",
+     "p": 1
+    },
+    {
+     "t": "Empire mongol",
+     "p": 1
+    },
+    {
+     "t": "Empire byzantin",
+     "p": 2
+    },
+    {
+     "t": "Empire aztèque",
+     "p": 2
+    },
+    {
+     "t": "Empire inca",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Royaume de France"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Second Empire, Empire russe, Empire perse, Empire carolingien, Saint-Empire romain germanique, Empire chinois, Empire du Mali, Empire colonial français, Empire allemand (Reich)."
+  },
+  {
+   "id": "guerres-tf02",
+   "cat": "histoire",
+   "sub": "guerres",
+   "lvl": "facile",
+   "q": "Citez 9 mots ou expressions associés à la Seconde Guerre mondiale",
+   "answers": [
+    {
+     "t": "Blitzkrieg",
+     "p": 2
+    },
+    {
+     "t": "Gestapo",
+     "p": 1
+    },
+    {
+     "t": "Débarquement",
+     "p": 1
+    },
+    {
+     "t": "Résistance",
+     "p": 1
+    },
+    {
+     "t": "Occupation",
+     "p": 1
+    },
+    {
+     "t": "Étoile jaune",
+     "p": 1
+    },
+    {
+     "t": "Appel du 18 juin",
+     "p": 1
+    },
+    {
+     "t": "Vichy",
+     "p": 2
+    },
+    {
+     "t": "Maquis",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Poilu"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Collaboration, Luftwaffe, Wehrmacht, Holocauste, Libération, bombe atomique, STO."
+  },
+  {
+   "id": "xixe-tf02",
+   "cat": "histoire",
+   "sub": "xixe",
+   "lvl": "facile",
+   "q": "Citez 9 mots associés à la révolution industrielle (XIXe siècle)",
+   "answers": [
+    {
+     "t": "Machine à vapeur",
+     "p": 1
+    },
+    {
+     "t": "Charbon",
+     "p": 1
+    },
+    {
+     "t": "Usine",
+     "p": 1
+    },
+    {
+     "t": "Chemin de fer",
+     "p": 1
+    },
+    {
+     "t": "Ouvrier",
+     "p": 1
+    },
+    {
+     "t": "Mine",
+     "p": 1
+    },
+    {
+     "t": "Exode rural",
+     "p": 2
+    },
+    {
+     "t": "Grève",
+     "p": 2
+    },
+    {
+     "t": "Métier à tisser",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Croisade"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : locomotive, syndicat, acier, cheminée, travail des enfants, urbanisation."
+  },
+  {
+   "id": "pol-int-tf03",
+   "cat": "histoire",
+   "sub": "pol-int",
+   "lvl": "facile",
+   "q": "Citez 9 symboles ou monuments emblématiques des États-Unis",
+   "answers": [
+    {
+     "t": "Statue de la Liberté",
+     "p": 1
+    },
+    {
+     "t": "Maison-Blanche",
+     "p": 1
+    },
+    {
+     "t": "Drapeau étoilé",
+     "p": 1
+    },
+    {
+     "t": "Oncle Sam",
+     "p": 1
+    },
+    {
+     "t": "Aigle à tête blanche",
+     "p": 1
+    },
+    {
+     "t": "Mont Rushmore",
+     "p": 1
+    },
+    {
+     "t": "Capitole",
+     "p": 2
+    },
+    {
+     "t": "Cloche de la Liberté",
+     "p": 2
+    },
+    {
+     "t": "Déclaration d'indépendance",
+     "p": 5
+    }
+   ],
+   "forbidden": {
+    "t": "Big Ben"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pentagone, Fête du 4 juillet, Empire State Building, Golden Gate."
+  },
+  {
+   "id": "pol-fr-tf03",
+   "cat": "histoire",
+   "sub": "pol-fr",
+   "lvl": "facile",
+   "q": "Citez 9 personnalités politiques françaises du XXe ou XXIe siècle (jusqu'en 2024)",
+   "answers": [
+    {
+     "t": "Charles de Gaulle",
+     "p": 1
+    },
+    {
+     "t": "François Mitterrand",
+     "p": 1
+    },
+    {
+     "t": "Jacques Chirac",
+     "p": 1
+    },
+    {
+     "t": "Nicolas Sarkozy",
+     "p": 1
+    },
+    {
+     "t": "François Hollande",
+     "p": 1
+    },
+    {
+     "t": "Emmanuel Macron",
+     "p": 1
+    },
+    {
+     "t": "Marine Le Pen",
+     "p": 1
+    },
+    {
+     "t": "Simone Veil",
+     "p": 2
+    },
+    {
+     "t": "Lionel Jospin",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Angela Merkel"
+   },
+   "person": true,
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Jean-Luc Mélenchon, Georges Pompidou, Valéry Giscard d'Estaing, Jean-Marie Le Pen, Michel Rocard, Édouard Philippe, Ségolène Royal, Clemenceau (jusqu'en 1929)."
+  },
+  {
+   "id": "xixe-tf03",
+   "cat": "histoire",
+   "sub": "xixe",
+   "lvl": "facile",
+   "q": "Citez 9 peuples amérindiens (peuples autochtones d'Amérique)",
+   "answers": [
+    {
+     "t": "Sioux",
+     "p": 1
+    },
+    {
+     "t": "Apaches",
+     "p": 1
+    },
+    {
+     "t": "Cheyennes",
+     "p": 1
+    },
+    {
+     "t": "Comanches",
+     "p": 1
+    },
+    {
+     "t": "Incas",
+     "p": 1
+    },
+    {
+     "t": "Aztèques",
+     "p": 1
+    },
+    {
+     "t": "Iroquois",
+     "p": 2
+    },
+    {
+     "t": "Mayas",
+     "p": 2
+    },
+    {
+     "t": "Navajos",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Zoulous"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Cherokees, Hurons, Mohicans, Séminoles, Inuits."
+  },
+  {
+   "id": "pol-int-tf05",
+   "cat": "histoire",
+   "sub": "pol-int",
+   "lvl": "facile",
+   "q": "Citez 9 reines ou impératrices célèbres (toutes époques, tous pays)",
+   "answers": [
+    {
+     "t": "Cléopâtre",
+     "p": 1
+    },
+    {
+     "t": "Marie-Antoinette",
+     "p": 1
+    },
+    {
+     "t": "Élisabeth II",
+     "p": 1
+    },
+    {
+     "t": "Victoria",
+     "p": 1
+    },
+    {
+     "t": "Joséphine de Beauharnais",
+     "p": 1
+    },
+    {
+     "t": "Catherine de Médicis",
+     "p": 1
+    },
+    {
+     "t": "Sissi",
+     "p": 2
+    },
+    {
+     "t": "Aliénor d'Aquitaine",
+     "p": 2
+    },
+    {
+     "t": "Néfertiti",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Jeanne d'Arc"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Anne d'Autriche, Reine Margot, Catherine II de Russie, Marie Stuart, Anne de Bretagne, Isabelle la Catholique, Élisabeth Ire, Blanche de Castille, Marie-Louise, Eugénie."
+  },
+  {
+   "id": "xixe-tf04",
+   "cat": "histoire",
+   "sub": "xixe",
+   "lvl": "facile",
+   "q": "Citez 9 personnalités françaises célèbres du XIXe siècle (actives entre 1801 et 1900)",
+   "answers": [
+    {
+     "t": "Victor Hugo",
+     "p": 1
+    },
+    {
+     "t": "Napoléon Bonaparte",
+     "p": 1
+    },
+    {
+     "t": "Napoléon III",
+     "p": 1
+    },
+    {
+     "t": "Louis Pasteur",
+     "p": 1
+    },
+    {
+     "t": "Émile Zola",
+     "p": 1
+    },
+    {
+     "t": "Jules Verne",
+     "p": 1
+    },
+    {
+     "t": "Gustave Eiffel",
+     "p": 2
+    },
+    {
+     "t": "Claude Monet",
+     "p": 2
+    },
+    {
+     "t": "Honoré de Balzac",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Louis XIV"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Baudelaire, Flaubert, Louis Braille, George Sand, Rodin, Renoir, Louis-Philippe, Gambetta, Alexandre Dumas, Sarah Bernhardt, Jules Ferry, frères Lumière, Delacroix, Joséphine.",
+   "person": true
+  },
+  {
+   "id": "pol-int-tf06",
+   "cat": "histoire",
+   "sub": "pol-int",
+   "lvl": "facile",
+   "q": "Citez 9 organisations internationales (nom ou sigle)",
+   "answers": [
+    {
+     "t": "ONU",
+     "p": 1
+    },
+    {
+     "t": "OTAN",
+     "p": 1
+    },
+    {
+     "t": "Union européenne",
+     "p": 1
+    },
+    {
+     "t": "UNESCO",
+     "p": 1
+    },
+    {
+     "t": "OMS",
+     "p": 1
+    },
+    {
+     "t": "UNICEF",
+     "p": 1
+    },
+    {
+     "t": "FMI",
+     "p": 2
+    },
+    {
+     "t": "Croix-Rouge",
+     "p": 2
+    },
+    {
+     "t": "Interpol",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "NASA"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : OMC, Banque mondiale, OCDE, Conseil de l'Europe, BCE, OPEP, Amnesty International, Médecins sans frontières, Greenpeace, CIO, FIFA. La NASA est une agence américaine."
+  },
+  {
+   "id": "pays-tf04",
+   "cat": "geo",
+   "sub": "pays",
+   "lvl": "facile",
+   "q": "Citez 9 pays d'Europe (autres que la France)",
+   "answers": [
+    {
+     "t": "Allemagne",
+     "p": 1
+    },
+    {
+     "t": "Italie",
+     "p": 1
+    },
+    {
+     "t": "Espagne",
+     "p": 1
+    },
+    {
+     "t": "Belgique",
+     "p": 1
+    },
+    {
+     "t": "Suisse",
+     "p": 1
+    },
+    {
+     "t": "Royaume-Uni",
+     "p": 1
+    },
+    {
+     "t": "Portugal",
+     "p": 1
+    },
+    {
+     "t": "Grèce",
+     "p": 2
+    },
+    {
+     "t": "Pays-Bas",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Israël"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pologne, Suède, Norvège, Autriche, Irlande, Danemark, Luxembourg, Croatie, Roumanie… « Hollande » = Pays-Bas. Russie, Turquie (en partie en Europe) : à valider au jugé."
+  },
+  {
+   "id": "pays-tf02",
+   "cat": "geo",
+   "sub": "pays",
+   "lvl": "facile",
+   "q": "Citez 9 pays d'Afrique",
+   "answers": [
+    {
+     "t": "Maroc",
+     "p": 1
+    },
+    {
+     "t": "Algérie",
+     "p": 1
+    },
+    {
+     "t": "Tunisie",
+     "p": 1
+    },
+    {
+     "t": "Égypte",
+     "p": 1
+    },
+    {
+     "t": "Sénégal",
+     "p": 1
+    },
+    {
+     "t": "Côte d'Ivoire",
+     "p": 1
+    },
+    {
+     "t": "Afrique du Sud",
+     "p": 2
+    },
+    {
+     "t": "Nigeria",
+     "p": 2
+    },
+    {
+     "t": "Madagascar",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Arabie saoudite"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : les 54 pays africains."
+  },
+  {
+   "id": "pays-tf05",
+   "cat": "geo",
+   "sub": "pays",
+   "lvl": "facile",
+   "q": "Citez 9 pays du continent américain (Nord, Centre ou Sud)",
+   "answers": [
+    {
+     "t": "États-Unis",
+     "p": 1
+    },
+    {
+     "t": "Canada",
+     "p": 1
+    },
+    {
+     "t": "Mexique",
+     "p": 1
+    },
+    {
+     "t": "Brésil",
+     "p": 1
+    },
+    {
+     "t": "Argentine",
+     "p": 1
+    },
+    {
+     "t": "Chili",
+     "p": 1
+    },
+    {
+     "t": "Pérou",
+     "p": 2
+    },
+    {
+     "t": "Colombie",
+     "p": 2
+    },
+    {
+     "t": "Cuba",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Martinique"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Venezuela, Bolivie, Équateur, Uruguay, Paraguay, Haïti, Jamaïque, Costa Rica, Panama… Martinique, Guadeloupe, Guyane = France, pas des pays (attention : le Guyana est un pays)."
+  },
+  {
+   "id": "villes-tf01",
+   "cat": "geo",
+   "sub": "villes",
+   "lvl": "facile",
+   "q": "Citez 9 villes du Royaume-Uni",
+   "answers": [
+    {
+     "t": "Londres",
+     "p": 1
+    },
+    {
+     "t": "Manchester",
+     "p": 1
+    },
+    {
+     "t": "Liverpool",
+     "p": 1
+    },
+    {
+     "t": "Birmingham",
+     "p": 1
+    },
+    {
+     "t": "Oxford",
+     "p": 1
+    },
+    {
+     "t": "Cambridge",
+     "p": 1
+    },
+    {
+     "t": "Édimbourg",
+     "p": 1
+    },
+    {
+     "t": "Glasgow",
+     "p": 2
+    },
+    {
+     "t": "Cardiff",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Dublin"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Belfast, Leeds, Bristol, Newcastle, Sheffield, Brighton, York…"
+  },
+  {
+   "id": "france-tf05",
+   "cat": "geo",
+   "sub": "france",
+   "lvl": "facile",
+   "q": "Citez 9 villes françaises situées au bord de la mer",
+   "answers": [
+    {
+     "t": "Marseille",
+     "p": 1
+    },
+    {
+     "t": "Nice",
+     "p": 1
+    },
+    {
+     "t": "Cannes",
+     "p": 1
+    },
+    {
+     "t": "Toulon",
+     "p": 1
+    },
+    {
+     "t": "La Rochelle",
+     "p": 1
+    },
+    {
+     "t": "Biarritz",
+     "p": 1
+    },
+    {
+     "t": "Saint-Malo",
+     "p": 1
+    },
+    {
+     "t": "Le Havre",
+     "p": 2
+    },
+    {
+     "t": "Ajaccio",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Bordeaux"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Brest, Calais, Dunkerque, Boulogne-sur-Mer, Sète, Antibes, Deauville, Arcachon, Royan, Saint-Tropez, Bastia… Bordeaux est sur la Garonne ; Montpellier et Nantes ne sont pas au bord de la mer."
+  },
+  {
+   "id": "villes-tf03",
+   "cat": "geo",
+   "sub": "villes",
+   "lvl": "facile",
+   "q": "Citez 9 villes d'Afrique",
+   "answers": [
+    {
+     "t": "Le Caire",
+     "p": 1
+    },
+    {
+     "t": "Alger",
+     "p": 1
+    },
+    {
+     "t": "Casablanca",
+     "p": 1
+    },
+    {
+     "t": "Marrakech",
+     "p": 1
+    },
+    {
+     "t": "Tunis",
+     "p": 1
+    },
+    {
+     "t": "Dakar",
+     "p": 1
+    },
+    {
+     "t": "Abidjan",
+     "p": 2
+    },
+    {
+     "t": "Johannesburg",
+     "p": 2
+    },
+    {
+     "t": "Nairobi",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Istanbul"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Lagos, Rabat, Tanger, Le Cap, Kinshasa, Addis-Abeba, Alexandrie…"
+  },
+  {
+   "id": "france-tf01",
+   "cat": "geo",
+   "sub": "france",
+   "lvl": "facile",
+   "q": "Citez 9 grandes villes de France",
+   "answers": [
+    {
+     "t": "Paris",
+     "p": 1
+    },
+    {
+     "t": "Marseille",
+     "p": 1
+    },
+    {
+     "t": "Lyon",
+     "p": 1
+    },
+    {
+     "t": "Toulouse",
+     "p": 1
+    },
+    {
+     "t": "Nice",
+     "p": 1
+    },
+    {
+     "t": "Nantes",
+     "p": 1
+    },
+    {
+     "t": "Bordeaux",
+     "p": 2
+    },
+    {
+     "t": "Lille",
+     "p": 2
+    },
+    {
+     "t": "Strasbourg",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Genève"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Montpellier, Rennes, Reims, Le Havre, Toulon…"
+  },
+  {
+   "id": "france-tf03",
+   "cat": "geo",
+   "sub": "france",
+   "lvl": "facile",
+   "q": "Citez 9 départements français",
+   "answers": [
+    {
+     "t": "Paris",
+     "p": 1
+    },
+    {
+     "t": "Nord",
+     "p": 1
+    },
+    {
+     "t": "Rhône",
+     "p": 1
+    },
+    {
+     "t": "Gironde",
+     "p": 1
+    },
+    {
+     "t": "Var",
+     "p": 1
+    },
+    {
+     "t": "Finistère",
+     "p": 1
+    },
+    {
+     "t": "Haute-Savoie",
+     "p": 1
+    },
+    {
+     "t": "Bouches-du-Rhône",
+     "p": 2
+    },
+    {
+     "t": "Alpes-Maritimes",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Bretagne"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : n'importe lequel des 101 départements."
+  },
+  {
+   "id": "france-tf04",
+   "cat": "geo",
+   "sub": "france",
+   "lvl": "facile",
+   "q": "Citez 9 lieux touristiques célèbres de France situés hors de la ville de Paris",
+   "answers": [
+    {
+     "t": "Mont-Saint-Michel",
+     "p": 1
+    },
+    {
+     "t": "Château de Versailles",
+     "p": 1
+    },
+    {
+     "t": "Disneyland Paris",
+     "p": 1
+    },
+    {
+     "t": "Carcassonne",
+     "p": 1
+    },
+    {
+     "t": "Puy du Fou",
+     "p": 1
+    },
+    {
+     "t": "Futuroscope",
+     "p": 1
+    },
+    {
+     "t": "Pont du Gard",
+     "p": 2
+    },
+    {
+     "t": "Château de Chambord",
+     "p": 2
+    },
+    {
+     "t": "Étretat",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Tour Eiffel"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : dune du Pilat, Lourdes, gorges du Verdon, Mont Blanc, Lascaux, pont d'Avignon, châteaux de la Loire… Versailles et Disneyland (Chessy) sont hors de la ville de Paris."
+  },
+  {
+   "id": "monuments-tf02",
+   "cat": "geo",
+   "sub": "monuments",
+   "lvl": "facile",
+   "q": "Citez 9 monuments ou lieux célèbres d'Italie",
+   "answers": [
+    {
+     "t": "Colisée",
+     "p": 1
+    },
+    {
+     "t": "Tour de Pise",
+     "p": 1
+    },
+    {
+     "t": "Fontaine de Trevi",
+     "p": 1
+    },
+    {
+     "t": "Pompéi",
+     "p": 1
+    },
+    {
+     "t": "Place Saint-Marc",
+     "p": 1
+    },
+    {
+     "t": "Forum romain",
+     "p": 1
+    },
+    {
+     "t": "Duomo de Florence",
+     "p": 2
+    },
+    {
+     "t": "Pont des Soupirs",
+     "p": 2
+    },
+    {
+     "t": "Ponte Vecchio",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Sagrada Familia"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Panthéon de Rome, Scala de Milan, pont du Rialto, lac de Côme, Capri, Vésuve. Vatican / basilique Saint-Pierre : hors d'Italie (État du Vatican), non prévus."
+  },
+  {
+   "id": "monuments-tf03",
+   "cat": "geo",
+   "sub": "monuments",
+   "lvl": "facile",
+   "q": "Citez 9 monuments ou lieux célèbres des États-Unis",
+   "answers": [
+    {
+     "t": "Statue de la Liberté",
+     "p": 1
+    },
+    {
+     "t": "Empire State Building",
+     "p": 1
+    },
+    {
+     "t": "Maison-Blanche",
+     "p": 1
+    },
+    {
+     "t": "Golden Gate",
+     "p": 1
+    },
+    {
+     "t": "Mont Rushmore",
+     "p": 1
+    },
+    {
+     "t": "Grand Canyon",
+     "p": 1
+    },
+    {
+     "t": "Times Square",
+     "p": 1
+    },
+    {
+     "t": "Capitole",
+     "p": 2
+    },
+    {
+     "t": "Hollywood",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Big Ben"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Brooklyn Bridge, Las Vegas, Alcatraz, Yellowstone, Chutes du Niagara (côté US)…"
+  },
+  {
+   "id": "entreprises-tf01",
+   "cat": "geo",
+   "sub": "entreprises",
+   "lvl": "facile",
+   "q": "Citez 9 enseignes de magasins de vêtements en France",
+   "answers": [
+    {
+     "t": "Zara",
+     "p": 1
+    },
+    {
+     "t": "H&M",
+     "p": 1
+    },
+    {
+     "t": "Kiabi",
+     "p": 1
+    },
+    {
+     "t": "Celio",
+     "p": 1
+    },
+    {
+     "t": "Jules",
+     "p": 1
+    },
+    {
+     "t": "Uniqlo",
+     "p": 1
+    },
+    {
+     "t": "Mango",
+     "p": 1
+    },
+    {
+     "t": "Promod",
+     "p": 2
+    },
+    {
+     "t": "Etam",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Sephora"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pimkie, C&A, Primark, Bershka, Gémo, Camaïeu (disparue)…"
+  },
+  {
+   "id": "entreprises-tf02",
+   "cat": "geo",
+   "sub": "entreprises",
+   "lvl": "facile",
+   "q": "Citez 9 enseignes de magasins de meubles, de décoration ou de bricolage en France",
+   "answers": [
+    {
+     "t": "Leroy Merlin",
+     "p": 1
+    },
+    {
+     "t": "Castorama",
+     "p": 1
+    },
+    {
+     "t": "Ikea",
+     "p": 1
+    },
+    {
+     "t": "Conforama",
+     "p": 1
+    },
+    {
+     "t": "But",
+     "p": 1
+    },
+    {
+     "t": "Brico Dépôt",
+     "p": 1
+    },
+    {
+     "t": "Maisons du Monde",
+     "p": 1
+    },
+    {
+     "t": "Mr Bricolage",
+     "p": 2
+    },
+    {
+     "t": "Bricomarché",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Darty"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Alinéa, Gifi, Fly, Weldom, Jardiland…"
+  },
+  {
+   "id": "entreprises-tf03",
+   "cat": "geo",
+   "sub": "entreprises",
+   "lvl": "facile",
+   "q": "Citez 9 marques de téléphones portables",
+   "answers": [
+    {
+     "t": "Apple",
+     "p": 1
+    },
+    {
+     "t": "Samsung",
+     "p": 1
+    },
+    {
+     "t": "Huawei",
+     "p": 1
+    },
+    {
+     "t": "Xiaomi",
+     "p": 1
+    },
+    {
+     "t": "Nokia",
+     "p": 1
+    },
+    {
+     "t": "Sony",
+     "p": 1
+    },
+    {
+     "t": "Google",
+     "p": 1
+    },
+    {
+     "t": "Motorola",
+     "p": 2
+    },
+    {
+     "t": "Oppo",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Nintendo"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Alcatel, LG, OnePlus, Honor, Realme, Wiko, BlackBerry…"
+  },
+  {
+   "id": "entreprises-tf04",
+   "cat": "geo",
+   "sub": "entreprises",
+   "lvl": "facile",
+   "q": "Citez 9 entreprises ou marques d'origine française",
+   "answers": [
+    {
+     "t": "Renault",
+     "p": 1
+    },
+    {
+     "t": "Peugeot",
+     "p": 1
+    },
+    {
+     "t": "Citroën",
+     "p": 1
+    },
+    {
+     "t": "Danone",
+     "p": 1
+    },
+    {
+     "t": "L'Oréal",
+     "p": 1
+    },
+    {
+     "t": "Michelin",
+     "p": 1
+    },
+    {
+     "t": "Carrefour",
+     "p": 1
+    },
+    {
+     "t": "Air France",
+     "p": 2
+    },
+    {
+     "t": "Decathlon",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Nestlé"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Orange, SNCF, Lacoste, Chanel, Auchan, Total, Hermès…"
+  },
+  {
+   "id": "economie-tf01",
+   "cat": "geo",
+   "sub": "economie",
+   "lvl": "facile",
+   "q": "Citez 9 moyens de paiement",
+   "answers": [
+    {
+     "t": "Carte bancaire",
+     "p": 1
+    },
+    {
+     "t": "Espèces",
+     "p": 1
+    },
+    {
+     "t": "Chèque",
+     "p": 1
+    },
+    {
+     "t": "Virement",
+     "p": 1
+    },
+    {
+     "t": "Prélèvement",
+     "p": 1
+    },
+    {
+     "t": "PayPal",
+     "p": 1
+    },
+    {
+     "t": "Visa",
+     "p": 2
+    },
+    {
+     "t": "Mastercard",
+     "p": 2
+    },
+    {
+     "t": "Apple Pay",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Livret A"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Paylib, Lydia, Google Pay, American Express, Wero, chèque-vacances…"
+  },
+  {
+   "id": "fruits-legumes-tf01",
+   "cat": "gastro",
+   "sub": "fruits-legumes",
+   "lvl": "facile",
+   "q": "Citez 9 fruits d'été",
+   "answers": [
+    {
+     "t": "Fraise",
+     "p": 1
+    },
+    {
+     "t": "Cerise",
+     "p": 1
+    },
+    {
+     "t": "Abricot",
+     "p": 1
+    },
+    {
+     "t": "Pêche",
+     "p": 1
+    },
+    {
+     "t": "Melon",
+     "p": 1
+    },
+    {
+     "t": "Pastèque",
+     "p": 1
+    },
+    {
+     "t": "Framboise",
+     "p": 1
+    },
+    {
+     "t": "Nectarine",
+     "p": 2
+    },
+    {
+     "t": "Prune",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Clémentine"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : raisin, figue, groseille, mûre, brugnon."
+  },
+  {
+   "id": "fruits-legumes-tf02",
+   "cat": "gastro",
+   "sub": "fruits-legumes",
+   "lvl": "facile",
+   "q": "Citez 9 légumes qu'on peut manger crus",
+   "answers": [
+    {
+     "t": "Tomate",
+     "p": 1
+    },
+    {
+     "t": "Concombre",
+     "p": 1
+    },
+    {
+     "t": "Carotte",
+     "p": 1
+    },
+    {
+     "t": "Radis",
+     "p": 1
+    },
+    {
+     "t": "Poivron",
+     "p": 1
+    },
+    {
+     "t": "Champignon de Paris",
+     "p": 1
+    },
+    {
+     "t": "Chou rouge",
+     "p": 1
+    },
+    {
+     "t": "Endive",
+     "p": 2
+    },
+    {
+     "t": "Céleri",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Pomme de terre"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : fenouil, chou-fleur, betterave, oignon, laitue, courgette."
+  },
+  {
+   "id": "fruits-legumes-tf03",
+   "cat": "gastro",
+   "sub": "fruits-legumes",
+   "lvl": "facile",
+   "q": "Citez 9 fruits exotiques (tropicaux)",
+   "answers": [
+    {
+     "t": "Banane",
+     "p": 1
+    },
+    {
+     "t": "Ananas",
+     "p": 1
+    },
+    {
+     "t": "Mangue",
+     "p": 1
+    },
+    {
+     "t": "Noix de coco",
+     "p": 1
+    },
+    {
+     "t": "Papaye",
+     "p": 1
+    },
+    {
+     "t": "Litchi",
+     "p": 1
+    },
+    {
+     "t": "Fruit de la passion",
+     "p": 1
+    },
+    {
+     "t": "Goyave",
+     "p": 2
+    },
+    {
+     "t": "Fruit du dragon",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Fraise"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : carambole, kiwi (débattu), grenade, ramboutan."
+  },
+  {
+   "id": "fruits-legumes-tf04",
+   "cat": "gastro",
+   "sub": "fruits-legumes",
+   "lvl": "facile",
+   "q": "Citez 9 légumes de couleur verte",
+   "answers": [
+    {
+     "t": "Haricot vert",
+     "p": 1
+    },
+    {
+     "t": "Courgette",
+     "p": 1
+    },
+    {
+     "t": "Épinard",
+     "p": 1
+    },
+    {
+     "t": "Brocoli",
+     "p": 1
+    },
+    {
+     "t": "Petits pois",
+     "p": 1
+    },
+    {
+     "t": "Concombre",
+     "p": 1
+    },
+    {
+     "t": "Salade",
+     "p": 1
+    },
+    {
+     "t": "Poireau",
+     "p": 2
+    },
+    {
+     "t": "Artichaut",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Chou rouge"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : asperge, chou, laitue, courge verte, poivron vert."
+  },
+  {
+   "id": "patisserie-tf01",
+   "cat": "gastro",
+   "sub": "patisserie",
+   "lvl": "facile",
+   "q": "Citez 9 produits qu'on trouve en boulangerie",
+   "answers": [
+    {
+     "t": "Baguette",
+     "p": 1
+    },
+    {
+     "t": "Croissant",
+     "p": 1
+    },
+    {
+     "t": "Pain au chocolat",
+     "p": 1
+    },
+    {
+     "t": "Brioche",
+     "p": 1
+    },
+    {
+     "t": "Éclair",
+     "p": 1
+    },
+    {
+     "t": "Chausson aux pommes",
+     "p": 1
+    },
+    {
+     "t": "Pain de campagne",
+     "p": 1
+    },
+    {
+     "t": "Pain aux raisins",
+     "p": 2
+    },
+    {
+     "t": "Pain complet",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Camembert"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : ficelle, tarte, macaron, sandwich, flan, mille-feuille, chouquette."
+  },
+  {
+   "id": "patisserie-tf02",
+   "cat": "gastro",
+   "sub": "patisserie",
+   "lvl": "facile",
+   "q": "Citez 9 bonbons ou marques de bonbons",
+   "answers": [
+    {
+     "t": "Carambar",
+     "p": 1
+    },
+    {
+     "t": "Haribo",
+     "p": 1
+    },
+    {
+     "t": "Dragibus",
+     "p": 1
+    },
+    {
+     "t": "Fraise Tagada",
+     "p": 1
+    },
+    {
+     "t": "Malabar",
+     "p": 1
+    },
+    {
+     "t": "Chupa Chups",
+     "p": 1
+    },
+    {
+     "t": "Guimauve",
+     "p": 1
+    },
+    {
+     "t": "Réglisse",
+     "p": 2
+    },
+    {
+     "t": "Car-en-Sac",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Nutella"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Arlequin, sucette, caramel, nounours, bonbon acidulé, Krema."
+  },
+  {
+   "id": "patisserie-tf03",
+   "cat": "gastro",
+   "sub": "patisserie",
+   "lvl": "facile",
+   "q": "Citez 9 céréales du petit-déjeuner (marques ou types)",
+   "answers": [
+    {
+     "t": "Chocapic",
+     "p": 1
+    },
+    {
+     "t": "Corn Flakes",
+     "p": 1
+    },
+    {
+     "t": "Miel Pops",
+     "p": 1
+    },
+    {
+     "t": "Nesquik",
+     "p": 1
+    },
+    {
+     "t": "Frosties",
+     "p": 1
+    },
+    {
+     "t": "Special K",
+     "p": 1
+    },
+    {
+     "t": "Trésor",
+     "p": 1
+    },
+    {
+     "t": "Lion",
+     "p": 2
+    },
+    {
+     "t": "Fitness",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Petit Beurre"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : muesli, granola, Golden Grahams, Rice Krispies, flocons d'avoine."
+  },
+  {
+   "id": "patisserie-tf04",
+   "cat": "gastro",
+   "sub": "patisserie",
+   "lvl": "facile",
+   "q": "Citez 9 tartes sucrées",
+   "answers": [
+    {
+     "t": "Tarte aux pommes",
+     "p": 1
+    },
+    {
+     "t": "Tarte au citron",
+     "p": 1
+    },
+    {
+     "t": "Tarte aux fraises",
+     "p": 1
+    },
+    {
+     "t": "Tarte tatin",
+     "p": 1
+    },
+    {
+     "t": "Tarte aux poires",
+     "p": 1
+    },
+    {
+     "t": "Tarte au chocolat",
+     "p": 1
+    },
+    {
+     "t": "Tarte aux myrtilles",
+     "p": 1
+    },
+    {
+     "t": "Tarte à la rhubarbe",
+     "p": 2
+    },
+    {
+     "t": "Tarte aux framboises",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Quiche"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : tarte aux abricots, aux cerises, au sucre, à la crème, normande, bourdaloue."
+  },
+  {
+   "id": "patisserie-tf05",
+   "cat": "gastro",
+   "sub": "patisserie",
+   "lvl": "facile",
+   "q": "Citez 9 desserts qu'on trouve souvent au restaurant",
+   "answers": [
+    {
+     "t": "Crème brûlée",
+     "p": 1
+    },
+    {
+     "t": "Mousse au chocolat",
+     "p": 1
+    },
+    {
+     "t": "Tiramisu",
+     "p": 1
+    },
+    {
+     "t": "Profiteroles",
+     "p": 1
+    },
+    {
+     "t": "Tarte tatin",
+     "p": 1
+    },
+    {
+     "t": "Café gourmand",
+     "p": 1
+    },
+    {
+     "t": "Île flottante",
+     "p": 1
+    },
+    {
+     "t": "Fondant au chocolat",
+     "p": 2
+    },
+    {
+     "t": "Salade de fruits",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Soufflé au fromage"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : panna cotta, moelleux au chocolat, glace, fromage blanc, riz au lait."
+  },
+  {
+   "id": "boissons-tf01",
+   "cat": "gastro",
+   "sub": "boissons",
+   "lvl": "facile",
+   "q": "Citez 9 boissons chaudes",
+   "answers": [
+    {
+     "t": "Café",
+     "p": 1
+    },
+    {
+     "t": "Thé",
+     "p": 1
+    },
+    {
+     "t": "Chocolat chaud",
+     "p": 1
+    },
+    {
+     "t": "Tisane",
+     "p": 1
+    },
+    {
+     "t": "Lait chaud",
+     "p": 1
+    },
+    {
+     "t": "Vin chaud",
+     "p": 1
+    },
+    {
+     "t": "Cappuccino",
+     "p": 1
+    },
+    {
+     "t": "Chocolat viennois",
+     "p": 2
+    },
+    {
+     "t": "Grog",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Thé glacé"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : infusion, expresso, latte, café au lait, bouillon, maté."
+  },
+  {
+   "id": "boissons-tf02",
+   "cat": "gastro",
+   "sub": "boissons",
+   "lvl": "facile",
+   "q": "Citez 9 parfums de sirop",
+   "answers": [
+    {
+     "t": "Menthe",
+     "p": 1
+    },
+    {
+     "t": "Grenadine",
+     "p": 1
+    },
+    {
+     "t": "Fraise",
+     "p": 1
+    },
+    {
+     "t": "Citron",
+     "p": 1
+    },
+    {
+     "t": "Pêche",
+     "p": 1
+    },
+    {
+     "t": "Cassis",
+     "p": 1
+    },
+    {
+     "t": "Orgeat",
+     "p": 1
+    },
+    {
+     "t": "Violette",
+     "p": 2
+    },
+    {
+     "t": "Framboise",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Pastis"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : cerise, orange, banane, rose, citron vert, sirop d'érable."
+  },
+  {
+   "id": "boissons-tf03",
+   "cat": "gastro",
+   "sub": "boissons",
+   "lvl": "facile",
+   "q": "Citez 9 boissons alcoolisées",
+   "answers": [
+    {
+     "t": "Vin",
+     "p": 1
+    },
+    {
+     "t": "Bière",
+     "p": 1
+    },
+    {
+     "t": "Whisky",
+     "p": 1
+    },
+    {
+     "t": "Vodka",
+     "p": 1
+    },
+    {
+     "t": "Rhum",
+     "p": 1
+    },
+    {
+     "t": "Champagne",
+     "p": 1
+    },
+    {
+     "t": "Cidre",
+     "p": 1
+    },
+    {
+     "t": "Pastis",
+     "p": 2
+    },
+    {
+     "t": "Gin",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Champomy"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : tequila, cognac, calvados, armagnac, porto, sangria, martini."
+  },
+  {
+   "id": "boissons-tf04",
+   "cat": "gastro",
+   "sub": "boissons",
+   "lvl": "facile",
+   "q": "Citez 9 marques de bière vendues en France",
+   "answers": [
+    {
+     "t": "Heineken",
+     "p": 1
+    },
+    {
+     "t": "Kronenbourg",
+     "p": 1
+    },
+    {
+     "t": "1664",
+     "p": 1
+    },
+    {
+     "t": "Leffe",
+     "p": 1
+    },
+    {
+     "t": "Stella Artois",
+     "p": 1
+    },
+    {
+     "t": "Corona",
+     "p": 1
+    },
+    {
+     "t": "Budweiser",
+     "p": 1
+    },
+    {
+     "t": "Guinness",
+     "p": 2
+    },
+    {
+     "t": "Carlsberg",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Picon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Desperados, Grimbergen, Pelforth, Jupiler, Affligem, Fischer, Hoegaarden, Chimay. Picon = amer (apéritif), pas une bière."
+  },
+  {
+   "id": "monde-tf01",
+   "cat": "gastro",
+   "sub": "monde",
+   "lvl": "facile",
+   "q": "Citez 9 ingrédients qu'on met sur une pizza",
+   "answers": [
+    {
+     "t": "Tomate",
+     "p": 1
+    },
+    {
+     "t": "Mozzarella",
+     "p": 1
+    },
+    {
+     "t": "Jambon",
+     "p": 1
+    },
+    {
+     "t": "Champignon",
+     "p": 1
+    },
+    {
+     "t": "Olive",
+     "p": 1
+    },
+    {
+     "t": "Oignon",
+     "p": 1
+    },
+    {
+     "t": "Poivron",
+     "p": 1
+    },
+    {
+     "t": "Chorizo",
+     "p": 2
+    },
+    {
+     "t": "Anchois",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Cornichon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : fromage, lardons, œuf, chèvre, thon, basilic, origan, ananas, saumon, merguez."
+  },
+  {
+   "id": "monde-tf02",
+   "cat": "gastro",
+   "sub": "monde",
+   "lvl": "facile",
+   "q": "Citez 9 plats de pâtes",
+   "answers": [
+    {
+     "t": "Spaghetti bolognaise",
+     "p": 1
+    },
+    {
+     "t": "Carbonara",
+     "p": 1
+    },
+    {
+     "t": "Lasagnes",
+     "p": 1
+    },
+    {
+     "t": "Raviolis",
+     "p": 1
+    },
+    {
+     "t": "Gratin de macaronis",
+     "p": 1
+    },
+    {
+     "t": "Pâtes au pesto",
+     "p": 1
+    },
+    {
+     "t": "Salade de pâtes",
+     "p": 1
+    },
+    {
+     "t": "Cannelloni",
+     "p": 2
+    },
+    {
+     "t": "Tagliatelles au saumon",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Risotto"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : pâtes à la tomate, macaroni au fromage, penne arrabbiata, spaghetti aux fruits de mer."
+  },
+  {
+   "id": "monde-tf03",
+   "cat": "gastro",
+   "sub": "monde",
+   "lvl": "facile",
+   "q": "Citez 9 aliments qu'on trouve dans un plateau de sushis ou de makis",
+   "answers": [
+    {
+     "t": "Riz",
+     "p": 1
+    },
+    {
+     "t": "Saumon",
+     "p": 1
+    },
+    {
+     "t": "Thon",
+     "p": 1
+    },
+    {
+     "t": "Algue nori",
+     "p": 1
+    },
+    {
+     "t": "Avocat",
+     "p": 1
+    },
+    {
+     "t": "Concombre",
+     "p": 1
+    },
+    {
+     "t": "Crevette",
+     "p": 1
+    },
+    {
+     "t": "Wasabi",
+     "p": 2
+    },
+    {
+     "t": "Gingembre",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Jambon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : surimi, sauce soja, omelette, daurade, fromage frais."
+  },
+  {
+   "id": "epices-tf02",
+   "cat": "gastro",
+   "sub": "epices",
+   "lvl": "facile",
+   "q": "Citez 9 sauces qu'on met sur des frites ou un kebab",
+   "answers": [
+    {
+     "t": "Ketchup",
+     "p": 1
+    },
+    {
+     "t": "Mayonnaise",
+     "p": 1
+    },
+    {
+     "t": "Moutarde",
+     "p": 1
+    },
+    {
+     "t": "Barbecue",
+     "p": 1
+    },
+    {
+     "t": "Algérienne",
+     "p": 1
+    },
+    {
+     "t": "Sauce blanche",
+     "p": 1
+    },
+    {
+     "t": "Samouraï",
+     "p": 2
+    },
+    {
+     "t": "Andalouse",
+     "p": 2
+    },
+    {
+     "t": "Harissa",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Béchamel"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : curry, biggy, tabasco, sauce piquante, béarnaise, poivre."
+  },
+  {
+   "id": "viandes-tf01",
+   "cat": "gastro",
+   "sub": "viandes",
+   "lvl": "facile",
+   "q": "Citez 9 viandes (animaux d'élevage ou de boucherie)",
+   "answers": [
+    {
+     "t": "Bœuf",
+     "p": 1
+    },
+    {
+     "t": "Porc",
+     "p": 1
+    },
+    {
+     "t": "Veau",
+     "p": 1
+    },
+    {
+     "t": "Agneau",
+     "p": 1
+    },
+    {
+     "t": "Poulet",
+     "p": 1
+    },
+    {
+     "t": "Canard",
+     "p": 1
+    },
+    {
+     "t": "Dinde",
+     "p": 1
+    },
+    {
+     "t": "Lapin",
+     "p": 2
+    },
+    {
+     "t": "Cheval",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Thon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : mouton, chèvre, pintade, oie, caille, sanglier."
+  },
+  {
+   "id": "viandes-tf02",
+   "cat": "gastro",
+   "sub": "viandes",
+   "lvl": "facile",
+   "q": "Citez 9 plats à base de viande hachée",
+   "answers": [
+    {
+     "t": "Hamburger",
+     "p": 1
+    },
+    {
+     "t": "Steak haché",
+     "p": 1
+    },
+    {
+     "t": "Spaghetti bolognaise",
+     "p": 1
+    },
+    {
+     "t": "Lasagnes",
+     "p": 1
+    },
+    {
+     "t": "Boulettes",
+     "p": 1
+    },
+    {
+     "t": "Hachis parmentier",
+     "p": 1
+    },
+    {
+     "t": "Chili con carne",
+     "p": 1
+    },
+    {
+     "t": "Tomates farcies",
+     "p": 2
+    },
+    {
+     "t": "Moussaka",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Gigot d'agneau"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : kefta, boulettes suédoises, cheeseburger, cannelloni, pâté, paupiette."
+  },
+  {
+   "id": "corps-tf01",
+   "cat": "science",
+   "sub": "corps",
+   "lvl": "facile",
+   "q": "Citez 9 parties du corps humain que l'on voit de l'extérieur",
+   "answers": [
+    {
+     "t": "Tête",
+     "p": 1
+    },
+    {
+     "t": "Bras",
+     "p": 1
+    },
+    {
+     "t": "Jambe",
+     "p": 1
+    },
+    {
+     "t": "Main",
+     "p": 1
+    },
+    {
+     "t": "Pied",
+     "p": 1
+    },
+    {
+     "t": "Ventre",
+     "p": 1
+    },
+    {
+     "t": "Dos",
+     "p": 2
+    },
+    {
+     "t": "Genou",
+     "p": 2
+    },
+    {
+     "t": "Coude",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Poumon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Épaule, Cou, Doigt."
+  },
+  {
+   "id": "corps-tf02",
+   "cat": "science",
+   "sub": "corps",
+   "lvl": "facile",
+   "q": "Citez 9 parties du corps humain dont on possède deux exemplaires (ou un de chaque côté)",
+   "answers": [
+    {
+     "t": "Œil",
+     "p": 1
+    },
+    {
+     "t": "Oreille",
+     "p": 1
+    },
+    {
+     "t": "Main",
+     "p": 1
+    },
+    {
+     "t": "Pied",
+     "p": 1
+    },
+    {
+     "t": "Épaule",
+     "p": 1
+    },
+    {
+     "t": "Poumon",
+     "p": 1
+    },
+    {
+     "t": "Rein",
+     "p": 2
+    },
+    {
+     "t": "Sourcil",
+     "p": 2
+    },
+    {
+     "t": "Narine",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Cœur"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Bras, Jambe, Genou, Coude, Hanche, Cheville, Poignet, Fesse, Joue, Ovaire, Testicule, Amygdale. Le cœur est unique."
+  },
+  {
+   "id": "corps-tf03",
+   "cat": "science",
+   "sub": "corps",
+   "lvl": "facile",
+   "q": "Citez 9 maladies courantes",
+   "answers": [
+    {
+     "t": "Grippe",
+     "p": 1
+    },
+    {
+     "t": "Rhume",
+     "p": 1
+    },
+    {
+     "t": "Varicelle",
+     "p": 1
+    },
+    {
+     "t": "Rougeole",
+     "p": 1
+    },
+    {
+     "t": "Angine",
+     "p": 1
+    },
+    {
+     "t": "Gastro-entérite",
+     "p": 1
+    },
+    {
+     "t": "Bronchite",
+     "p": 2
+    },
+    {
+     "t": "Otite",
+     "p": 2
+    },
+    {
+     "t": "Diabète",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Fièvre"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Covid-19, Cancer, Asthme, Oreillons, Rubéole, Scarlatine, Conjonctivite, Sinusite, Hypertension. La fièvre est un symptôme, pas une maladie."
+  },
+  {
+   "id": "animaux-tf01",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 animaux que l'on trouve dans une ferme",
+   "answers": [
+    {
+     "t": "Vache",
+     "p": 1
+    },
+    {
+     "t": "Cochon",
+     "p": 1
+    },
+    {
+     "t": "Poule",
+     "p": 1
+    },
+    {
+     "t": "Mouton",
+     "p": 1
+    },
+    {
+     "t": "Cheval",
+     "p": 1
+    },
+    {
+     "t": "Chèvre",
+     "p": 1
+    },
+    {
+     "t": "Canard",
+     "p": 2
+    },
+    {
+     "t": "Âne",
+     "p": 2
+    },
+    {
+     "t": "Oie",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Renard"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Lapin, Dinde, Chien."
+  },
+  {
+   "id": "animaux-tf08",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 mammifères",
+   "answers": [
+    {
+     "t": "Chien",
+     "p": 1
+    },
+    {
+     "t": "Chat",
+     "p": 1
+    },
+    {
+     "t": "Vache",
+     "p": 1
+    },
+    {
+     "t": "Cheval",
+     "p": 1
+    },
+    {
+     "t": "Lion",
+     "p": 1
+    },
+    {
+     "t": "Éléphant",
+     "p": 1
+    },
+    {
+     "t": "Baleine",
+     "p": 2
+    },
+    {
+     "t": "Dauphin",
+     "p": 2
+    },
+    {
+     "t": "Chauve-souris",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Requin"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Homme, Singe, Ours, Souris, Lapin, Cochon, Mouton, Girafe, Phoque, Kangourou, Ornithorynque."
+  },
+  {
+   "id": "animaux-tf03",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 oiseaux",
+   "answers": [
+    {
+     "t": "Moineau",
+     "p": 1
+    },
+    {
+     "t": "Pigeon",
+     "p": 1
+    },
+    {
+     "t": "Merle",
+     "p": 1
+    },
+    {
+     "t": "Mésange",
+     "p": 1
+    },
+    {
+     "t": "Hirondelle",
+     "p": 1
+    },
+    {
+     "t": "Corbeau",
+     "p": 1
+    },
+    {
+     "t": "Pie",
+     "p": 2
+    },
+    {
+     "t": "Canard",
+     "p": 2
+    },
+    {
+     "t": "Aigle",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Chauve-souris"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Hibou, Mouette, Perroquet, Poule, Cygne."
+  },
+  {
+   "id": "animaux-tf04",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 animaux qui pondent des œufs",
+   "answers": [
+    {
+     "t": "Poule",
+     "p": 1
+    },
+    {
+     "t": "Canard",
+     "p": 1
+    },
+    {
+     "t": "Oie",
+     "p": 1
+    },
+    {
+     "t": "Autruche",
+     "p": 1
+    },
+    {
+     "t": "Tortue",
+     "p": 1
+    },
+    {
+     "t": "Crocodile",
+     "p": 1
+    },
+    {
+     "t": "Serpent",
+     "p": 2
+    },
+    {
+     "t": "Lézard",
+     "p": 2
+    },
+    {
+     "t": "Grenouille",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Lapin"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pigeon, Saumon, Fourmi."
+  },
+  {
+   "id": "animaux-tf05",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 animaux sauvages que l'on peut rencontrer en forêt en France",
+   "answers": [
+    {
+     "t": "Renard",
+     "p": 1
+    },
+    {
+     "t": "Cerf",
+     "p": 1
+    },
+    {
+     "t": "Sanglier",
+     "p": 1
+    },
+    {
+     "t": "Écureuil",
+     "p": 1
+    },
+    {
+     "t": "Chevreuil",
+     "p": 1
+    },
+    {
+     "t": "Hibou",
+     "p": 1
+    },
+    {
+     "t": "Blaireau",
+     "p": 2
+    },
+    {
+     "t": "Hérisson",
+     "p": 2
+    },
+    {
+     "t": "Lièvre",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Renne"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Loup, Biche, Pivert."
+  },
+  {
+   "id": "animaux-tf06",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 animaux que l'on peut voir dans un zoo",
+   "answers": [
+    {
+     "t": "Lion",
+     "p": 1
+    },
+    {
+     "t": "Éléphant",
+     "p": 1
+    },
+    {
+     "t": "Girafe",
+     "p": 1
+    },
+    {
+     "t": "Singe",
+     "p": 1
+    },
+    {
+     "t": "Zèbre",
+     "p": 1
+    },
+    {
+     "t": "Tigre",
+     "p": 1
+    },
+    {
+     "t": "Ours",
+     "p": 2
+    },
+    {
+     "t": "Panda",
+     "p": 2
+    },
+    {
+     "t": "Hippopotame",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Mammouth"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Rhinocéros, Crocodile, Kangourou, Manchot (ou « pingouin » au sens courant), Gorille, Flamant rose, Loup, Panthère."
+  },
+  {
+   "id": "animaux-tf07",
+   "cat": "science",
+   "sub": "animaux",
+   "lvl": "facile",
+   "q": "Citez 9 animaux qui vivent dans la mer ou l'océan",
+   "answers": [
+    {
+     "t": "Requin",
+     "p": 1
+    },
+    {
+     "t": "Baleine",
+     "p": 1
+    },
+    {
+     "t": "Dauphin",
+     "p": 1
+    },
+    {
+     "t": "Poulpe",
+     "p": 1
+    },
+    {
+     "t": "Méduse",
+     "p": 1
+    },
+    {
+     "t": "Crabe",
+     "p": 1
+    },
+    {
+     "t": "Étoile de mer",
+     "p": 2
+    },
+    {
+     "t": "Hippocampe",
+     "p": 2
+    },
+    {
+     "t": "Raie",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Hippopotame"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Phoque, Homard, Orque, Thon, Crevette."
+  },
+  {
+   "id": "plantes-tf01",
+   "cat": "science",
+   "sub": "plantes",
+   "lvl": "facile",
+   "q": "Citez 9 fleurs que l'on peut offrir ou planter dans un jardin",
+   "answers": [
+    {
+     "t": "Rose",
+     "p": 1
+    },
+    {
+     "t": "Tulipe",
+     "p": 1
+    },
+    {
+     "t": "Marguerite",
+     "p": 1
+    },
+    {
+     "t": "Tournesol",
+     "p": 1
+    },
+    {
+     "t": "Lys",
+     "p": 1
+    },
+    {
+     "t": "Muguet",
+     "p": 1
+    },
+    {
+     "t": "Jonquille",
+     "p": 2
+    },
+    {
+     "t": "Coquelicot",
+     "p": 2
+    },
+    {
+     "t": "Pivoine",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Fougère"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Violette, Lavande, Orchidée."
+  },
+  {
+   "id": "physchim-tf02",
+   "cat": "science",
+   "sub": "physchim",
+   "lvl": "facile",
+   "q": "Citez 9 sources de lumière",
+   "answers": [
+    {
+     "t": "Soleil",
+     "p": 1
+    },
+    {
+     "t": "Ampoule",
+     "p": 1
+    },
+    {
+     "t": "Bougie",
+     "p": 1
+    },
+    {
+     "t": "Lampe",
+     "p": 1
+    },
+    {
+     "t": "Lampe de poche",
+     "p": 1
+    },
+    {
+     "t": "Feu",
+     "p": 1
+    },
+    {
+     "t": "Éclair",
+     "p": 2
+    },
+    {
+     "t": "Étoile",
+     "p": 2
+    },
+    {
+     "t": "Néon",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Lune"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Torche, Écran, Luciole."
+  },
+  {
+   "id": "physchim-tf03",
+   "cat": "science",
+   "sub": "physchim",
+   "lvl": "facile",
+   "q": "Citez 9 objets qui fonctionnent avec des piles",
+   "answers": [
+    {
+     "t": "Télécommande",
+     "p": 1
+    },
+    {
+     "t": "Montre",
+     "p": 1
+    },
+    {
+     "t": "Réveil",
+     "p": 1
+    },
+    {
+     "t": "Lampe de poche",
+     "p": 1
+    },
+    {
+     "t": "Jouet",
+     "p": 1
+    },
+    {
+     "t": "Horloge",
+     "p": 1
+    },
+    {
+     "t": "Calculatrice",
+     "p": 2
+    },
+    {
+     "t": "Détecteur de fumée",
+     "p": 2
+    },
+    {
+     "t": "Souris sans fil",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Grille-pain"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Thermomètre, Manette."
+  },
+  {
+   "id": "physchim-tf04",
+   "cat": "science",
+   "sub": "physchim",
+   "lvl": "facile",
+   "q": "Citez 9 objets ou instruments que l'on trouve dans un laboratoire de sciences",
+   "answers": [
+    {
+     "t": "Éprouvette",
+     "p": 1
+    },
+    {
+     "t": "Microscope",
+     "p": 1
+    },
+    {
+     "t": "Bec Bunsen",
+     "p": 1
+    },
+    {
+     "t": "Bécher",
+     "p": 1
+    },
+    {
+     "t": "Pipette",
+     "p": 1
+    },
+    {
+     "t": "Blouse",
+     "p": 1
+    },
+    {
+     "t": "Balance",
+     "p": 2
+    },
+    {
+     "t": "Tube à essai",
+     "p": 2
+    },
+    {
+     "t": "Lunettes de protection",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Stéthoscope"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Thermomètre, Entonnoir, Erlenmeyer, Loupe."
+  },
+  {
+   "id": "maths-tf01",
+   "cat": "science",
+   "sub": "maths",
+   "lvl": "facile",
+   "q": "Citez 9 instruments de mesure du quotidien",
+   "answers": [
+    {
+     "t": "Règle",
+     "p": 1
+    },
+    {
+     "t": "Thermomètre",
+     "p": 1
+    },
+    {
+     "t": "Balance",
+     "p": 1
+    },
+    {
+     "t": "Mètre ruban",
+     "p": 1
+    },
+    {
+     "t": "Chronomètre",
+     "p": 1
+    },
+    {
+     "t": "Horloge",
+     "p": 1
+    },
+    {
+     "t": "Montre",
+     "p": 2
+    },
+    {
+     "t": "Pèse-personne",
+     "p": 2
+    },
+    {
+     "t": "Rapporteur",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Loupe"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Compteur, Baromètre, Jauge."
+  },
+  {
+   "id": "maths-tf02",
+   "cat": "science",
+   "sub": "maths",
+   "lvl": "facile",
+   "q": "Citez 9 objets de forme ronde (cercle ou sphère)",
+   "answers": [
+    {
+     "t": "Ballon",
+     "p": 1
+    },
+    {
+     "t": "Pièce de monnaie",
+     "p": 1
+    },
+    {
+     "t": "Roue",
+     "p": 1
+    },
+    {
+     "t": "Assiette",
+     "p": 1
+    },
+    {
+     "t": "Globe terrestre",
+     "p": 1
+    },
+    {
+     "t": "Balle",
+     "p": 1
+    },
+    {
+     "t": "Orange",
+     "p": 2
+    },
+    {
+     "t": "Bille",
+     "p": 2
+    },
+    {
+     "t": "CD",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Dé"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Pizza, Bague, Bouton, Pneu, Hublot, Horloge (la plupart), Lune, Soleil (au sens courant)."
+  },
+  {
+   "id": "inventions-tf01",
+   "cat": "science",
+   "sub": "inventions",
+   "lvl": "facile",
+   "q": "Citez 9 appareils électriques de la maison (électroménager)",
+   "answers": [
+    {
+     "t": "Réfrigérateur",
+     "p": 1
+    },
+    {
+     "t": "Lave-linge",
+     "p": 1
+    },
+    {
+     "t": "Four",
+     "p": 1
+    },
+    {
+     "t": "Micro-ondes",
+     "p": 1
+    },
+    {
+     "t": "Aspirateur",
+     "p": 1
+    },
+    {
+     "t": "Lave-vaisselle",
+     "p": 1
+    },
+    {
+     "t": "Grille-pain",
+     "p": 2
+    },
+    {
+     "t": "Sèche-cheveux",
+     "p": 2
+    },
+    {
+     "t": "Bouilloire",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Planche à repasser"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Mixeur, Fer à repasser, Cafetière, Congélateur."
+  },
+  {
+   "id": "inventions-tf02",
+   "cat": "science",
+   "sub": "inventions",
+   "lvl": "facile",
+   "q": "Citez 9 appareils qui servent à communiquer à distance",
+   "answers": [
+    {
+     "t": "Téléphone",
+     "p": 1
+    },
+    {
+     "t": "Smartphone",
+     "p": 1
+    },
+    {
+     "t": "Télévision",
+     "p": 1
+    },
+    {
+     "t": "Radio",
+     "p": 1
+    },
+    {
+     "t": "Ordinateur",
+     "p": 1
+    },
+    {
+     "t": "Tablette",
+     "p": 1
+    },
+    {
+     "t": "Talkie-walkie",
+     "p": 2
+    },
+    {
+     "t": "Télégraphe",
+     "p": 2
+    },
+    {
+     "t": "Minitel",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Télescope"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Fax, Téléphone fixe, Interphone."
+  },
+  {
+   "id": "terre-tf01",
+   "cat": "science",
+   "sub": "terre",
+   "lvl": "facile",
+   "q": "Citez 9 éléments d'un paysage naturel",
+   "answers": [
+    {
+     "t": "Montagne",
+     "p": 1
+    },
+    {
+     "t": "Rivière",
+     "p": 1
+    },
+    {
+     "t": "Forêt",
+     "p": 1
+    },
+    {
+     "t": "Lac",
+     "p": 1
+    },
+    {
+     "t": "Mer",
+     "p": 1
+    },
+    {
+     "t": "Plage",
+     "p": 1
+    },
+    {
+     "t": "Colline",
+     "p": 2
+    },
+    {
+     "t": "Vallée",
+     "p": 2
+    },
+    {
+     "t": "Désert",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Canal"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Volcan, Falaise, Île, Grotte, Prairie, Glacier, Cascade."
+  },
+  {
+   "id": "mode-tf01",
+   "cat": "divers",
+   "sub": "mode",
+   "lvl": "facile",
+   "q": "Citez 9 vêtements qui se portent sur le haut du corps",
+   "answers": [
+    {
+     "t": "T-shirt",
+     "p": 1
+    },
+    {
+     "t": "Chemise",
+     "p": 1
+    },
+    {
+     "t": "Pull",
+     "p": 1
+    },
+    {
+     "t": "Veste",
+     "p": 1
+    },
+    {
+     "t": "Manteau",
+     "p": 1
+    },
+    {
+     "t": "Gilet",
+     "p": 1
+    },
+    {
+     "t": "Sweat",
+     "p": 2
+    },
+    {
+     "t": "Débardeur",
+     "p": 2
+    },
+    {
+     "t": "Blouson",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Pantalon"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : polo, chemisier, blouse, doudoune, anorak, cardigan, sweat à capuche."
+  },
+  {
+   "id": "mode-tf02",
+   "cat": "divers",
+   "sub": "mode",
+   "lvl": "facile",
+   "q": "Citez 9 bijoux",
+   "answers": [
+    {
+     "t": "Bague",
+     "p": 1
+    },
+    {
+     "t": "Collier",
+     "p": 1
+    },
+    {
+     "t": "Bracelet",
+     "p": 1
+    },
+    {
+     "t": "Boucles d'oreilles",
+     "p": 1
+    },
+    {
+     "t": "Broche",
+     "p": 1
+    },
+    {
+     "t": "Alliance",
+     "p": 1
+    },
+    {
+     "t": "Pendentif",
+     "p": 2
+    },
+    {
+     "t": "Gourmette",
+     "p": 2
+    },
+    {
+     "t": "Chevalière",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Lunettes"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : chaîne, diadème, médaille, perle, piercing, bague de fiançailles."
+  },
+  {
+   "id": "mode-tf03",
+   "cat": "divers",
+   "sub": "mode",
+   "lvl": "facile",
+   "q": "Citez 9 couvre-chefs (ce qu'on porte sur la tête)",
+   "answers": [
+    {
+     "t": "Chapeau",
+     "p": 1
+    },
+    {
+     "t": "Casquette",
+     "p": 1
+    },
+    {
+     "t": "Bonnet",
+     "p": 1
+    },
+    {
+     "t": "Béret",
+     "p": 1
+    },
+    {
+     "t": "Bob",
+     "p": 1
+    },
+    {
+     "t": "Képi",
+     "p": 1
+    },
+    {
+     "t": "Toque",
+     "p": 2
+    },
+    {
+     "t": "Haut-de-forme",
+     "p": 2
+    },
+    {
+     "t": "Cagoule",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Écharpe"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : casque, turban, kippa, panama, melon, sombrero, chapka, foulard, cape de bain."
+  },
+  {
+   "id": "quotidien-tf01",
+   "cat": "divers",
+   "sub": "quotidien",
+   "lvl": "facile",
+   "q": "Citez 9 meubles",
+   "answers": [
+    {
+     "t": "Table",
+     "p": 1
+    },
+    {
+     "t": "Chaise",
+     "p": 1
+    },
+    {
+     "t": "Lit",
+     "p": 1
+    },
+    {
+     "t": "Armoire",
+     "p": 1
+    },
+    {
+     "t": "Canapé",
+     "p": 1
+    },
+    {
+     "t": "Fauteuil",
+     "p": 1
+    },
+    {
+     "t": "Commode",
+     "p": 2
+    },
+    {
+     "t": "Bureau",
+     "p": 2
+    },
+    {
+     "t": "Étagère",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Tapis"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : buffet, bibliothèque, tabouret, banc, table de nuit, penderie, meuble TV."
+  },
+  {
+   "id": "quotidien-tf03",
+   "cat": "divers",
+   "sub": "quotidien",
+   "lvl": "facile",
+   "q": "Citez 9 objets ou produits qu'on trouve dans une salle de bain",
+   "answers": [
+    {
+     "t": "Savon",
+     "p": 1
+    },
+    {
+     "t": "Brosse à dents",
+     "p": 1
+    },
+    {
+     "t": "Dentifrice",
+     "p": 1
+    },
+    {
+     "t": "Shampoing",
+     "p": 1
+    },
+    {
+     "t": "Serviette",
+     "p": 1
+    },
+    {
+     "t": "Miroir",
+     "p": 1
+    },
+    {
+     "t": "Gel douche",
+     "p": 2
+    },
+    {
+     "t": "Peigne",
+     "p": 2
+    },
+    {
+     "t": "Rasoir",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Table de nuit"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : lavabo, baignoire, douche, éponge, coton-tige, déodorant, sèche-cheveux, papier toilette."
+  },
+  {
+   "id": "quotidien-tf04",
+   "cat": "divers",
+   "sub": "quotidien",
+   "lvl": "facile",
+   "q": "Citez 9 éléments de vaisselle ou de couverts de table",
+   "answers": [
+    {
+     "t": "Assiette",
+     "p": 1
+    },
+    {
+     "t": "Verre",
+     "p": 1
+    },
+    {
+     "t": "Fourchette",
+     "p": 1
+    },
+    {
+     "t": "Couteau",
+     "p": 1
+    },
+    {
+     "t": "Cuillère",
+     "p": 1
+    },
+    {
+     "t": "Tasse",
+     "p": 1
+    },
+    {
+     "t": "Bol",
+     "p": 2
+    },
+    {
+     "t": "Carafe",
+     "p": 2
+    },
+    {
+     "t": "Saladier",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Nappe"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : plat, mug, soupière, coquetier, ramequin, louche, cuillère à café, théière."
+  },
+  {
+   "id": "metiers-tf01",
+   "cat": "divers",
+   "sub": "metiers",
+   "lvl": "facile",
+   "q": "Citez 9 commerçants ou artisans qu'on trouve dans une rue commerçante",
+   "answers": [
+    {
+     "t": "Boulanger",
+     "p": 1
+    },
+    {
+     "t": "Boucher",
+     "p": 1
+    },
+    {
+     "t": "Fleuriste",
+     "p": 1
+    },
+    {
+     "t": "Pharmacien",
+     "p": 1
+    },
+    {
+     "t": "Coiffeur",
+     "p": 1
+    },
+    {
+     "t": "Poissonnier",
+     "p": 1
+    },
+    {
+     "t": "Libraire",
+     "p": 2
+    },
+    {
+     "t": "Charcutier",
+     "p": 2
+    },
+    {
+     "t": "Pâtissier",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Facteur"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : épicier, primeur, opticien, bijoutier, cordonnier, tailleur, fromager, buraliste."
+  },
+  {
+   "id": "metiers-tf03",
+   "cat": "divers",
+   "sub": "metiers",
+   "lvl": "facile",
+   "q": "Citez 9 métiers ou fonctions d'adultes qui travaillent dans une école, un collège ou un lycée",
+   "answers": [
+    {
+     "t": "Professeur",
+     "p": 1
+    },
+    {
+     "t": "Instituteur",
+     "p": 1
+    },
+    {
+     "t": "Directeur",
+     "p": 1
+    },
+    {
+     "t": "Proviseur",
+     "p": 1
+    },
+    {
+     "t": "Surveillant",
+     "p": 1
+    },
+    {
+     "t": "Infirmier",
+     "p": 1
+    },
+    {
+     "t": "Cuisinier",
+     "p": 2
+    },
+    {
+     "t": "Documentaliste",
+     "p": 2
+    },
+    {
+     "t": "Agent d'entretien",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Élève"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : maître, maîtresse, principal, CPE, ATSEM, psychologue scolaire, gardien, secrétaire."
+  },
+  {
+   "id": "transports-tf01",
+   "cat": "divers",
+   "sub": "transports",
+   "lvl": "facile",
+   "q": "Citez 9 moyens de transport",
+   "answers": [
+    {
+     "t": "Voiture",
+     "p": 1
+    },
+    {
+     "t": "Train",
+     "p": 1
+    },
+    {
+     "t": "Avion",
+     "p": 1
+    },
+    {
+     "t": "Bus",
+     "p": 1
+    },
+    {
+     "t": "Vélo",
+     "p": 1
+    },
+    {
+     "t": "Métro",
+     "p": 1
+    },
+    {
+     "t": "Bateau",
+     "p": 2
+    },
+    {
+     "t": "Tramway",
+     "p": 2
+    },
+    {
+     "t": "Moto",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Gare"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : taxi, camion, scooter, hélicoptère, trottinette, car, TGV, ferry, téléphérique."
+  },
+  {
+   "id": "transports-tf02",
+   "cat": "divers",
+   "sub": "transports",
+   "lvl": "facile",
+   "q": "Citez 9 véhicules routiers à moteur",
+   "answers": [
+    {
+     "t": "Voiture",
+     "p": 1
+    },
+    {
+     "t": "Moto",
+     "p": 1
+    },
+    {
+     "t": "Camion",
+     "p": 1
+    },
+    {
+     "t": "Scooter",
+     "p": 1
+    },
+    {
+     "t": "Bus",
+     "p": 1
+    },
+    {
+     "t": "Camionnette",
+     "p": 1
+    },
+    {
+     "t": "Tracteur",
+     "p": 2
+    },
+    {
+     "t": "Mobylette",
+     "p": 2
+    },
+    {
+     "t": "Autocar",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Métro"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : taxi, quad, fourgon, ambulance, camping-car, engin de chantier, 4x4."
+  },
+  {
+   "id": "traditions-tf01",
+   "cat": "divers",
+   "sub": "traditions",
+   "lvl": "facile",
+   "q": "Citez 9 aliments, plats ou boissons traditionnels d'un repas de Noël en France",
+   "answers": [
+    {
+     "t": "Dinde",
+     "p": 1
+    },
+    {
+     "t": "Foie gras",
+     "p": 1
+    },
+    {
+     "t": "Huîtres",
+     "p": 1
+    },
+    {
+     "t": "Bûche",
+     "p": 1
+    },
+    {
+     "t": "Saumon fumé",
+     "p": 1
+    },
+    {
+     "t": "Chapon",
+     "p": 1
+    },
+    {
+     "t": "Marrons",
+     "p": 2
+    },
+    {
+     "t": "Champagne",
+     "p": 2
+    },
+    {
+     "t": "Papillotes",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Galette des rois"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : escargots, pain d'épices, mandarines, truffes, oie, chocolats, pommes de terre sautées."
+  },
+  {
+   "id": "traditions-tf02",
+   "cat": "divers",
+   "sub": "traditions",
+   "lvl": "facile",
+   "q": "Citez 9 choses qu'on trouve à une fête d'anniversaire",
+   "answers": [
+    {
+     "t": "Gâteau",
+     "p": 1
+    },
+    {
+     "t": "Bougies",
+     "p": 1
+    },
+    {
+     "t": "Cadeaux",
+     "p": 1
+    },
+    {
+     "t": "Ballons",
+     "p": 1
+    },
+    {
+     "t": "Invités",
+     "p": 1
+    },
+    {
+     "t": "Chanson",
+     "p": 1
+    },
+    {
+     "t": "Bonbons",
+     "p": 2
+    },
+    {
+     "t": "Confettis",
+     "p": 2
+    },
+    {
+     "t": "Guirlandes",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Sapin"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : carte, jeux, musique, boissons, chapeaux de fête, photos, piñata, gobelets."
+  },
+  {
+   "id": "langue-tf01",
+   "cat": "divers",
+   "sub": "langue",
+   "lvl": "facile",
+   "q": "Citez 9 couleurs",
+   "answers": [
+    {
+     "t": "Rouge",
+     "p": 1
+    },
+    {
+     "t": "Bleu",
+     "p": 1
+    },
+    {
+     "t": "Vert",
+     "p": 1
+    },
+    {
+     "t": "Jaune",
+     "p": 1
+    },
+    {
+     "t": "Noir",
+     "p": 1
+    },
+    {
+     "t": "Blanc",
+     "p": 1
+    },
+    {
+     "t": "Orange",
+     "p": 2
+    },
+    {
+     "t": "Rose",
+     "p": 2
+    },
+    {
+     "t": "Violet",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Arc-en-ciel"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : gris, marron, beige, turquoise, doré, argenté, bordeaux, bleu marine, kaki, mauve."
+  },
+  {
+   "id": "langue-tf02",
+   "cat": "divers",
+   "sub": "langue",
+   "lvl": "facile",
+   "q": "Citez 9 liens de parenté (membres d'une famille)",
+   "answers": [
+    {
+     "t": "Père",
+     "p": 1
+    },
+    {
+     "t": "Mère",
+     "p": 1
+    },
+    {
+     "t": "Frère",
+     "p": 1
+    },
+    {
+     "t": "Sœur",
+     "p": 1
+    },
+    {
+     "t": "Oncle",
+     "p": 1
+    },
+    {
+     "t": "Tante",
+     "p": 1
+    },
+    {
+     "t": "Cousin",
+     "p": 2
+    },
+    {
+     "t": "Grand-père",
+     "p": 2
+    },
+    {
+     "t": "Neveu",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Ami"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : grand-mère, fils, fille, nièce, cousine, beau-père, belle-mère, petit-fils, parrain, mari, épouse."
+  },
+  {
+   "id": "prenoms-tf01",
+   "cat": "divers",
+   "sub": "prenoms",
+   "lvl": "facile",
+   "q": "Citez 9 prénoms féminins commençant par la lettre « M »",
+   "answers": [
+    {
+     "t": "Marie",
+     "p": 1
+    },
+    {
+     "t": "Manon",
+     "p": 1
+    },
+    {
+     "t": "Marion",
+     "p": 1
+    },
+    {
+     "t": "Martine",
+     "p": 1
+    },
+    {
+     "t": "Mathilde",
+     "p": 1
+    },
+    {
+     "t": "Monique",
+     "p": 1
+    },
+    {
+     "t": "Margot",
+     "p": 2
+    },
+    {
+     "t": "Mélanie",
+     "p": 2
+    },
+    {
+     "t": "Muriel",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Michel"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Maud, Marine, Maëlle, Myriam, Mireille, Magali, Michèle, Marina, Maéva, Mégane."
+  },
+  {
+   "id": "prenoms-tf02",
+   "cat": "divers",
+   "sub": "prenoms",
+   "lvl": "facile",
+   "q": "Citez 9 prénoms masculins commençant par la lettre « P »",
+   "answers": [
+    {
+     "t": "Paul",
+     "p": 1
+    },
+    {
+     "t": "Pierre",
+     "p": 1
+    },
+    {
+     "t": "Philippe",
+     "p": 1
+    },
+    {
+     "t": "Patrick",
+     "p": 1
+    },
+    {
+     "t": "Pascal",
+     "p": 1
+    },
+    {
+     "t": "Patrice",
+     "p": 1
+    },
+    {
+     "t": "Pablo",
+     "p": 2
+    },
+    {
+     "t": "Pierrick",
+     "p": 2
+    },
+    {
+     "t": "Paulin",
+     "p": 2
+    }
+   ],
+   "forbidden": {
+    "t": "Pauline"
+   },
+   "evergreen": true,
+   "verified": false,
+   "source": null,
+   "note": "Valides non prévus : Prosper, Philibert, Pacôme, Pedro, Paco, Pol, Perceval."
   }
  ]
 }

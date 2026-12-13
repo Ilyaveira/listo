@@ -136,3 +136,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - 255 questions dont les réponses sont des personnes (réelles ou personnages) portent `person: true` ; leurs réponses sont triées par `nameKey()` (app.js) : nom de famille = dernier mot, avec ses particules (« Le Pen », « Van Aert », « Di María », « La Fontaine »), particules « de/d’ » et « von (der) » retirées (Gaulle, Karajan), noms composés connus (Mendès France, García Márquez…), titres retirés (Madame de Sévigné → Sévigné), noms à la chinoise et souverains/surnoms (Louis XIV, Philippe le Bel, Billy the Kid) gardés entiers.
 - Non marquées, donc triées par prénom selon l’usage : rois, reines, papes, saints, personnages médiévaux (ex. Anne de Bretagne sous A).
+
+## v0.11.0 — 139 questions très faciles
+
+- Ajout de 139 questions « très faciles » (ids `<sub>-tfNN`, culture du quotidien, public français) : générées par catégorie selon gen3/BRIEF3.md, relues indépendamment (gen3/REVIEW3.md, comptes rendus gen3/*.review.md), puis relues une à une avant fusion (gen3/merge3.js). Barème : ≥ 6 réponses à 1 pt, ≤ 1 à 5 pts. Base : 1359 questions (facile 622, moyenne 275, dure 462). Les questions jamais vues étant tirées en priorité, elles arrivent dès les prochaines parties.
