@@ -145,3 +145,17 @@ button.sm{width:auto;padding:6px 10px;font-size:13px;margin:0}
 button.ghost.sm{width:auto;padding:4px 8px;font-size:13px;margin:4px 0}
 .card button.ghost{color:var(--pri)}
 #es button{white-space:nowrap}
+/* écran de jeu : tout tient dans la hauteur visible (liste + bombe + Terminer), tailles adaptées à l'écran */
+#app.play{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+.play .dots{margin:0 0 6px}.play .otag{margin:0 0 4px}
+.play .card{padding:10px 12px;margin-bottom:6px}
+.play .playhead{margin-bottom:4px;gap:10px}
+.play .ring{width:clamp(50px,8dvh,84px);height:clamp(50px,8dvh,84px)}
+.play .ring b{font-size:clamp(19px,3dvh,28px)}
+.play .q.sm{font-size:clamp(14px,2.2dvh,17px);margin:2px 0 0;line-height:1.25}
+.play .cat{font-size:12px}
+.play .small{margin:2px 0 6px}
+.play .ans{padding:clamp(5px,calc(2.6dvh - 7px),14px) 12px;font-size:clamp(14px,2.1dvh,16px);line-height:1.2}
+.play .playfoot{margin-top:8px}
+.play .playfoot .live b{font-size:clamp(17px,2.6dvh,22px)}
+.play .playfoot button{padding-top:clamp(8px,1.4dvh,14px);padding-bottom:clamp(8px,1.4dvh,14px)}

@@ -140,3 +140,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.11.0 — 139 questions très faciles
 
 - Ajout de 139 questions « très faciles » (ids `<sub>-tfNN`, culture du quotidien, public français) : générées par catégorie selon gen3/BRIEF3.md, relues indépendamment (gen3/REVIEW3.md, comptes rendus gen3/*.review.md), puis relues une à une avant fusion (gen3/merge3.js). Barème : ≥ 6 réponses à 1 pt, ≤ 1 à 5 pts. Base : 1359 questions (facile 622, moyenne 275, dure 462). Les questions jamais vues étant tirées en priorité, elles arrivent dès les prochaines parties.
+
+## v0.11.1 — Écran de jeu sans défilement
+
+- Écran de jeu (`#app.play`, hors ligne et en ligne) compacté et proportionné à la hauteur visible (`dvh`, `clamp`) : liste des 9 réponses + bombe + « Terminer » visibles sans défiler. Mesuré : validateur en ligne, bouton Terminer en bas à 536 px sur un écran de 560 px, 562/640, 691/750.
