@@ -184,3 +184,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
   - le sous-titre du logo est masqué une fois un mode choisi ;
   - les lignes de joueurs sont compactées dès 4 joueurs ;
   - sur les écrans de 600 px de haut ou moins, le logo est réduit et les lignes de joueurs sont toujours compactes.
+
+## v0.14.2 (34) — Titre au-dessus des catégories
+
+- Le titre « Catégories » qui était dans la carte est remplacé par un titre au-dessus de la carte, du même style que celui des modes : « CHOISIS LES CATÉGORIES ».
+- À droite de ce titre, le compteur « n / total q. ». En mode animateur, il tient compte du niveau choisi.
+- « Toutes » reste présélectionné.

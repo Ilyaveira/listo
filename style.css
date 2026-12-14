@@ -215,3 +215,6 @@ button.cta small{font-size:13px;font-weight:600;opacity:.85}
 .home .hero.picked .sub{display:none}
 @media (max-height:600px){.home .prow{margin:0 0 4px}.home .prow select{min-height:31px;padding:3px 10px}.home .ib{width:31px;height:31px}.home .ib0{width:31px}.home .logo,.home .logo svg{width:30px;height:30px}.home .hero h1{font-size:19px}.home .hero{margin-bottom:3px}}
 #app.home{padding-bottom:max(2px,env(safe-area-inset-bottom))}
+.mtitle.row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.mtitle .qcount{font-size:11.5px;font-weight:600;letter-spacing:0;text-transform:none;color:#ffffffb3;white-space:nowrap}
+.mtitle.row>span:first-child{white-space:nowrap}
