@@ -125,7 +125,7 @@ if (typeof module !== 'undefined') module.exports = { nameKey, pot, gapRatio, pi
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.14.2 (34)';
+  const APP_V = '0.14.3 (35)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -250,6 +250,17 @@ if (typeof document !== 'undefined') (function () {
   const MODES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne'], ['anim', '🎤', 'Animateur']];
   const animPool = () => poolFor(store.prefs.subs).filter(q => store.prefs.animLvl !== 'easy' || q.lvl === 'facile');
   const CAT_SHORT = { sport: 'Sport', arts: 'Arts', divertissement: 'Culture pop', histoire: 'Histoire', geo: 'Géo', gastro: 'Gastro', science: 'Sciences', divers: 'Société' };
+  let homeGap = 0;                               // espace ajouté entre les sections de l'accueil, selon la place libre
+  function fitHome() {
+    if (!$app.classList.contains('home')) return;
+    if (!openCat && !cfgOpen) {
+      $app.style.setProperty('--hg', '0px');
+      const n = $$('.sp').length || 1, nav = $('.tabs.icons'), slack = window.innerHeight - 6 - (nav ? nav.getBoundingClientRect().bottom + window.scrollY : window.innerHeight);
+      homeGap = Math.max(0, Math.min(16, Math.floor(slack / n)));
+    }
+    $app.style.setProperty('--hg', homeGap + 'px');
+  }
+  window.addEventListener('resize', fitHome);
   function home(stay = false) {
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = store.slot.length * pf.n;
@@ -258,12 +269,15 @@ if (typeof document !== 'undefined') (function () {
     const sum = mode === 'anim' ? `questions à l'infini · ${pf.seconds} s · ${pf.animLvl === 'easy' ? 'plutôt faciles' : 'toutes difficultés'}` : `${pf.n} q./joueur · ${pf.seconds} s · adapt. ${ADAPT_LABEL[pf.hcap].toLowerCase()}`;
     view(`
       <header class="hero ${mode ? 'picked' : ''}"><div class="logo"><svg width="42" height="42" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+<i class="sp"></i>
       <p class="mtitle">${mode ? 'Mode de jeu' : '👇 Choisis un mode de jeu'}</p>
       <div class="modes" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}"><i>${i}</i>${l}</button>`).join('')}</div>
+<i class="sp"></i>
       ${mode === 'one' ? `<section class="card ${store.slot.length > 3 ? 'many' : ''}">
         <div class="head"><h2>Joueurs <span class="small">· ordre de jeu</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
         ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
       </section>` : ''}
+<i class="sp"></i>
       <p class="mtitle row"><span>Choisis les catégories</span><span class="qcount">${mode === 'anim' ? apl : pool.length} / ${total} q.</span></p>
       <section class="card catcard">
         <div class="cgrid" id="cats">
@@ -273,6 +287,7 @@ if (typeof document !== 'undefined') (function () {
         </div>
         <div class="subs" ${openCat ? '' : 'hidden'}>${openCat ? `<p class="small">${catIcon(openCat)} ${esc(catName(openCat))} : choisis des sous-catégories</p><div class="chips" id="subs">${Object.entries(TX()[openCat].subs).map(([s, v]) => { const key = openCat + '/' + s, n = DATA.questions.filter(q => subKey(q) === key && !store.removed.includes(q.id)).length; return `<button class="chip ${pf.subs.includes(key) ? 'on' : ''}" data-s="${key}">${esc(v[0])} <small>${n}</small></button>`; }).join('')}</div>` : ''}</div>
       </section>
+<i class="sp"></i>
       <section class="card cfgcard"><details class="cfg" id="cfg" ${cfgOpen ? 'open' : ''}><summary><span>⚙️ Réglages</span><span class="small">${sum}</span></summary>
         ${mode === 'anim' ? `<div class="setting"><span>Questions</span><div class="seg" id="alv">${[['all', 'Toutes'], ['easy', 'Plutôt faciles']].map(([k, l]) => `<button data-l="${k}" class="${(pf.animLvl || 'all') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : `<div class="setting"><span>Questions par joueur</span>${stepper('n', pf.n, '')}</div>`}
         <div class="setting"><span>Chrono</span>${stepper('s', pf.seconds, 's')}</div>
@@ -283,9 +298,12 @@ if (typeof document !== 'undefined') (function () {
       </details></section>
       ${short ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
       ${mode === 'anim' && !apl ? `<div class="warnbox">Aucune question disponible avec ces catégories et ce niveau.</div>` : ''}
+<i class="sp"></i>
       <button class="cta" id="go" ${ok ? '' : 'disabled'}>${mode ? '▶ Lancer la partie' : '▶ Lancer la partie <small>· choisis un mode</small>'}</button>
+<i class="sp"></i>
       <nav class="tabs icons"><button id="st"><i>📊</i>Stats</button><button id="dt"><i>🗂️</i>Données</button><button id="snd"><i>${pf.sound ? '🔊' : '🔇'}</i>${pf.sound ? 'Son' : 'Muet'}</button></nav>`, 'home', stay);
-    $('#cfg').ontoggle = () => { cfgOpen = $('#cfg').open; };
+    fitHome();
+    $('#cfg').ontoggle = () => { cfgOpen = $('#cfg').open; if (!cfgOpen) fitHome(); };
     const readNames = () => { };
     $$('.prow select').forEach(sel => sel.onchange = e => {
       const k = +sel.dataset.k; let id = e.target.value;

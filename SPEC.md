@@ -190,3 +190,15 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Le titre « Catégories » qui était dans la carte est remplacé par un titre au-dessus de la carte, du même style que celui des modes : « CHOISIS LES CATÉGORIES ».
 - À droite de ce titre, le compteur « n / total q. ». En mode animateur, il tient compte du niveau choisi.
 - « Toutes » reste présélectionné.
+
+## v0.14.3 (35) — Accueil aéré selon la place disponible
+
+- Six espaces invisibles (`.sp`, hauteur `--hg`) séparent les sections de l'accueil :
+  - logo et titre des modes ;
+  - modes et joueurs ;
+  - joueurs et catégories ;
+  - catégories et réglages ;
+  - réglages et bouton ;
+  - bouton et barre du bas.
+- `fitHome()` mesure la place libre sous la barre du bas, avec une marge de 6 px. Il la répartit entre ces espaces, à 16 px au plus chacun et 0 s'il n'y a pas de place. La page n'est donc jamais rallongée par cet espacement.
+- Le calcul est refait à chaque affichage de l'accueil et à chaque redimensionnement. Quand une catégorie ou les réglages sont ouverts, l'espacement est gelé : la page peut alors dépasser.
