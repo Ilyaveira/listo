@@ -202,3 +202,13 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
   - bouton et barre du bas.
 - `fitHome()` mesure la place libre sous la barre du bas, avec une marge de 6 px. Il la répartit entre ces espaces, à 16 px au plus chacun et 0 s'il n'y a pas de place. La page n'est donc jamais rallongée par cet espacement.
 - Le calcul est refait à chaque affichage de l'accueil et à chaque redimensionnement. Quand une catégorie ou les réglages sont ouverts, l'espacement est gelé : la page peut alors dépasser.
+
+## v0.14.4 (36) — Réglages ouverts par défaut, modes un peu plus bas
+
+- **Réglages ouverts par défaut** tant que l'utilisateur n'y a pas touché, à condition que tout l'accueil tienne à l'écran. Sinon, ils sont repliés automatiquement. Le test est refait à chaque affichage de l'accueil, car le nombre de joueurs et le mode changent la hauteur. Dès que l'utilisateur ouvre ou replie lui-même les réglages, son choix est respecté jusqu'au rechargement.
+- **Encart compact.**
+  - Ligne 1 : deux compteurs côte à côte, « 5 q./joueur » et « 60 s ». En animateur, la ligne devient Toutes / Plutôt faciles et le chrono.
+  - Ligne 2 : « Adaptatif ? » avec Non / Léger / Normal / Fort.
+  - Ligne 3 : « Son de fin » avec Ding / Buzzer.
+  - Une fois ouvert, le résumé fait place à « ▲ replier ».
+- **Choix du mode descendu** : l'espace au-dessus vaut 4 px plus deux fois l'espacement adaptatif. Il compte double dans la répartition de `fitHome()`.
