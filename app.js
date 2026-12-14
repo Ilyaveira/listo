@@ -125,7 +125,7 @@ if (typeof module !== 'undefined') module.exports = { nameKey, pot, gapRatio, pi
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.14.0 (32)';
+  const APP_V = '0.14.1 (33)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -257,9 +257,10 @@ if (typeof document !== 'undefined') (function () {
     const ok = mode === 'one' ? !short : mode === 'online' ? pool.length > 0 : mode === 'anim' ? apl > 0 : false;
     const sum = mode === 'anim' ? `questions à l'infini · ${pf.seconds} s · ${pf.animLvl === 'easy' ? 'plutôt faciles' : 'toutes difficultés'}` : `${pf.n} q./joueur · ${pf.seconds} s · adapt. ${ADAPT_LABEL[pf.hcap].toLowerCase()}`;
     view(`
-      <header class="hero"><div class="logo"><svg width="42" height="42" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+      <header class="hero ${mode ? 'picked' : ''}"><div class="logo"><svg width="42" height="42" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
+      <p class="mtitle">${mode ? 'Mode de jeu' : '👇 Choisis un mode de jeu'}</p>
       <div class="modes" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}"><i>${i}</i>${l}</button>`).join('')}</div>
-      ${mode === 'one' ? `<section class="card ${store.slot.length > 4 ? 'many' : ''}">
+      ${mode === 'one' ? `<section class="card ${store.slot.length > 3 ? 'many' : ''}">
         <div class="head"><h2>Joueurs <span class="small">· ordre de jeu</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
         ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
       </section>` : ''}

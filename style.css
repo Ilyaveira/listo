@@ -209,3 +209,9 @@ button.cta small{font-size:13px;font-weight:600;opacity:.85}
 .home .card.many .prow{margin:0 0 4px}.home .card.many .prow select{min-height:31px;padding:3px 10px}.home .card.many .ib{width:31px;height:31px}.home .card.many .ib0{width:31px}
 @media (max-height:600px){.modes{margin-bottom:6px}.modes button{padding:6px 3px}}
 #app.home{padding-bottom:max(4px,env(safe-area-inset-bottom))}
+.mtitle{margin:0 0 5px;font-size:13px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:#ffffffd9}
+@media (max-height:600px){.mtitle{margin-bottom:3px;font-size:12px}}
+.home .hero{margin-bottom:5px}.mtitle{line-height:1.1;margin-bottom:4px}.modes button{padding:6px 3px}
+.home .hero.picked .sub{display:none}
+@media (max-height:600px){.home .prow{margin:0 0 4px}.home .prow select{min-height:31px;padding:3px 10px}.home .ib{width:31px;height:31px}.home .ib0{width:31px}.home .logo,.home .logo svg{width:30px;height:30px}.home .hero h1{font-size:19px}.home .hero{margin-bottom:3px}}
+#app.home{padding-bottom:max(2px,env(safe-area-inset-bottom))}

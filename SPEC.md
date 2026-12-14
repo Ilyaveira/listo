@@ -175,3 +175,12 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
   - Si le stock est épuisé, la partie se termine avec un message.
   - « Nouvelle partie animateur » relance directement.
 - Quand il y a 5 joueurs ou plus, les lignes de joueurs sont compactées.
+
+## v0.14.1 (33) — Titre au-dessus des modes
+
+- Au-dessus des trois cases, un titre : « 👇 Choisis un mode de jeu » tant qu'aucun mode n'est choisi, puis « Mode de jeu ».
+- Pour que l'accueil continue de tenir sans défiler :
+  - les cases de mode sont un peu plus basses ;
+  - le sous-titre du logo est masqué une fois un mode choisi ;
+  - les lignes de joueurs sont compactées dès 4 joueurs ;
+  - sur les écrans de 600 px de haut ou moins, le logo est réduit et les lignes de joueurs sont toujours compactes.
