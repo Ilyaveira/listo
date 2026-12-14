@@ -125,7 +125,7 @@ if (typeof module !== 'undefined') module.exports = { nameKey, pot, gapRatio, pi
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.13.0 (31)';
+  const APP_V = '0.14.0 (32)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -246,19 +246,25 @@ if (typeof document !== 'undefined') (function () {
   const stepper = (id, val, unit) => `<div class="stepper" data-id="${id}"><button class="st" data-d="-1">−</button><span><b id="${id}">${val}</b> ${unit}</span><button class="st" data-d="1">+</button></div>`;
 
   /* ---------- Accueil ---------- */
-  let cfgOpen = false;
+  let cfgOpen = false, mode = null;            // mode : 'one' | 'online' | 'anim' — imposé avant de lancer, non mémorisé
+  const MODES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne'], ['anim', '🎤', 'Animateur']];
+  const animPool = () => poolFor(store.prefs.subs).filter(q => store.prefs.animLvl !== 'easy' || q.lvl === 'facile');
   const CAT_SHORT = { sport: 'Sport', arts: 'Arts', divertissement: 'Culture pop', histoire: 'Histoire', geo: 'Géo', gastro: 'Gastro', science: 'Sciences', divers: 'Société' };
   function home(stay = false) {
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = store.slot.length * pf.n;
+    const apl = mode === 'anim' ? animPool().length : 0, short = mode === 'one' && pool.length < need;
+    const ok = mode === 'one' ? !short : mode === 'online' ? pool.length > 0 : mode === 'anim' ? apl > 0 : false;
+    const sum = mode === 'anim' ? `questions à l'infini · ${pf.seconds} s · ${pf.animLvl === 'easy' ? 'plutôt faciles' : 'toutes difficultés'}` : `${pf.n} q./joueur · ${pf.seconds} s · adapt. ${ADAPT_LABEL[pf.hcap].toLowerCase()}`;
     view(`
       <header class="hero"><div class="logo"><svg width="42" height="42" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
-      <section class="card">
+      <div class="modes" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}"><i>${i}</i>${l}</button>`).join('')}</div>
+      ${mode === 'one' ? `<section class="card ${store.slot.length > 4 ? 'many' : ''}">
         <div class="head"><h2>Joueurs <span class="small">· ordre de jeu</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
         ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
-      </section>
+      </section>` : ''}
       <section class="card">
-        <div class="head"><h2>Catégories</h2><span class="small">${pool.length} / ${total} questions</span></div>
+        <div class="head"><h2>Catégories</h2><span class="small">${mode === 'anim' ? apl : pool.length} / ${total} questions</span></div>
         <div class="cgrid" id="cats">
           <span class="cc"><button class="ccm ${pf.subs.length === 0 ? 'on' : ''}" data-c=""><i>✨</i>Toutes</button></span>
           ${Object.keys(TX()).map(c => { const all = allSubs(c), k = all.filter(x => pf.subs.includes(x)).length;
@@ -266,17 +272,18 @@ if (typeof document !== 'undefined') (function () {
         </div>
         <div class="subs" ${openCat ? '' : 'hidden'}>${openCat ? `<p class="small">${catIcon(openCat)} ${esc(catName(openCat))} : choisis des sous-catégories</p><div class="chips" id="subs">${Object.entries(TX()[openCat].subs).map(([s, v]) => { const key = openCat + '/' + s, n = DATA.questions.filter(q => subKey(q) === key && !store.removed.includes(q.id)).length; return `<button class="chip ${pf.subs.includes(key) ? 'on' : ''}" data-s="${key}">${esc(v[0])} <small>${n}</small></button>`; }).join('')}</div>` : ''}</div>
       </section>
-      <section class="card cfgcard"><details class="cfg" id="cfg" ${cfgOpen ? 'open' : ''}><summary><span>⚙️ Réglages</span><span class="small">${pf.n} q./joueur · ${pf.seconds} s · adapt. ${ADAPT_LABEL[pf.hcap].toLowerCase()}</span></summary>
-        <div class="setting"><span>Questions par joueur</span>${stepper('n', pf.n, '')}</div>
+      <section class="card cfgcard"><details class="cfg" id="cfg" ${cfgOpen ? 'open' : ''}><summary><span>⚙️ Réglages</span><span class="small">${sum}</span></summary>
+        ${mode === 'anim' ? `<div class="setting"><span>Questions</span><div class="seg" id="alv">${[['all', 'Toutes'], ['easy', 'Plutôt faciles']].map(([k, l]) => `<button data-l="${k}" class="${(pf.animLvl || 'all') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : `<div class="setting"><span>Questions par joueur</span>${stepper('n', pf.n, '')}</div>`}
         <div class="setting"><span>Chrono</span>${stepper('s', pf.seconds, 's')}</div>
-        <div class="setting col"><span>Difficulté adaptative <button class="info" id="hi">?</button></span>
-          <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${ADAPT_LABEL[k]}</button>`).join('')}</div></div>
+        ${mode === 'anim' ? '' : `<div class="setting col"><span>Difficulté adaptative <button class="info" id="hi">?</button></span>
+          <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${ADAPT_LABEL[k]}</button>`).join('')}</div></div>`}
         ${pf.sound ? `<div class="setting"><span>Son de fin du temps</span><div class="seg" id="es">${[['ding', '🔔 Ding'], ['buzz', '📢 Buzzer']].map(([k, l]) => `<button data-e="${k}" class="${(pf.endSnd || 'ding') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : ''}
-        <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${handicapStatus()}</p>
+        <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${mode === 'one' ? handicapStatus() : ''}</p>
       </details></section>
-      ${pool.length < need ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
-      <button class="cta" id="go" ${pool.length < need ? 'disabled' : ''}>▶ Lancer la manche</button>
-      <nav class="tabs icons"><button id="onl"><i>🌐</i>En ligne</button><button id="anim"><i>🎤</i>Animateur</button><button id="st"><i>📊</i>Stats</button><button id="dt"><i>🗂️</i>Données</button><button id="snd"><i>${pf.sound ? '🔊' : '🔇'}</i>${pf.sound ? 'Son' : 'Muet'}</button></nav>`, 'home', stay);
+      ${short ? `<div class="warnbox">Pas assez de questions pour ${pf.n} par joueur à ${store.slot.length} (${need} nécessaires, ${pool.length} dispo). Élargis les catégories ou réduis le nombre.</div>` : ''}
+      ${mode === 'anim' && !apl ? `<div class="warnbox">Aucune question disponible avec ces catégories et ce niveau.</div>` : ''}
+      <button class="cta" id="go" ${ok ? '' : 'disabled'}>${mode ? '▶ Lancer la partie' : '▶ Lancer la partie <small>· choisis un mode</small>'}</button>
+      <nav class="tabs icons"><button id="st"><i>📊</i>Stats</button><button id="dt"><i>🗂️</i>Données</button><button id="snd"><i>${pf.sound ? '🔊' : '🔇'}</i>${pf.sound ? 'Son' : 'Muet'}</button></nav>`, 'home', stay);
     $('#cfg').ontoggle = () => { cfgOpen = $('#cfg').open; };
     const readNames = () => { };
     $$('.prow select').forEach(sel => sel.onchange = e => {
@@ -302,15 +309,15 @@ if (typeof document !== 'undefined') (function () {
       save(); home(true);
     };
     if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(true); };
-    $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(true); };
-    $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
+    $('#modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = mode === b.dataset.m ? null : b.dataset.m; home(true); };
+    if ($('#alv')) $('#alv').onclick = e => { const b = e.target.closest('button'); if (!b) return; pf.animLvl = b.dataset.l; save(); home(true); };
+    if ($('#hc')) $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(true); };
+    if ($('#hi')) $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
     if ($('#es')) $('#es').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.endSnd = b.dataset.e; save(); SFX.zero(); home(true); };
     $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(true); };
-    $('#go').onclick = () => { readNames(); audio(); startRound(); };
+    $('#go').onclick = () => { if (!ok) return; readNames(); audio(); if (mode === 'one') startRound(); else if (mode === 'online') window.LISTO.online(); else animStart(); };
     $('#st').onclick = () => { readNames(); stats(); };
     $('#dt').onclick = () => { readNames(); data(); };
-    $('#onl').onclick = () => window.LISTO.online();
-    $('#anim').onclick = () => { readNames(); animSetup(); };
   }
   function handicapStatus() {
     return `Aujourd'hui : ${store.slot.map((_, k) => `${P(k)} ${Math.round(confidenceOf(store.prof, k) * 100)} %`).join(', ')}.`;
@@ -534,39 +541,30 @@ if (typeof document !== 'undefined') (function () {
      « déjà vue » et, si le groupe note la question, sa difficulté (note du groupe, clé '_anim'). */
   let A = null;
   const ANIM_BY = 'Le groupe (mode animateur)';
-  function animSetup() {
-    clearInterval(timer); const pf = store.prefs, n = pf.animN || 10, apool = () => poolFor(pf.subs).filter(q => pf.animLvl !== 'easy' || q.lvl === 'facile'), pool = apool();
-    view(`<h1>🎤 Mode animateur</h1>
-      <p class="sub">Une personne lit les questions à voix haute ; tout le monde répond en même temps ; l'animateur coche les réponses trouvées.</p>
-      <section class="card">
-        <div class="setting"><span>Nombre de questions</span><div class="stepper"><button class="st" id="am">−</button><span><b id="an">${n}</b></span><button class="st" id="ap">+</button></div></div>
-        <div class="setting"><span>Questions</span><div class="seg" id="alv">${[['all', 'Toutes'], ['easy', 'Plutôt faciles']].map(([k, l]) => `<button data-l="${k}" class="${(pf.animLvl || 'all') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>
-        <p class="small">Catégories et chrono : ceux de l'accueil (${pool.length} questions disponibles, chrono ${pf.seconds} s).</p>
-        <p class="small">Pas de points ni de classement. Aucun profil n'est modifié (ni stats, ni niveau) ; les questions jouées sont marquées « déjà vues ». Vous pouvez noter la difficulté de chaque question : cela sert à mieux classer la question, pas à juger un joueur.</p>
-      </section>
-      <button class="cta" id="ago" ${pool.length ? '' : 'disabled'}>▶ Commencer</button>
-      <button class="ghost" id="hm">Retour</button>`, 'anim');
-    const set = d => { pf.animN = Math.max(1, Math.min(50, (pf.animN || 10) + d)); save(); $('#an').textContent = pf.animN; };
-    $('#alv').onclick = e => { const b = e.target.closest('button'); if (!b) return; pf.animLvl = b.dataset.l; save(); animSetup(); };
-    $('#am').onclick = () => set(-1); $('#ap').onclick = () => set(+1);
-    $('#hm').onclick = () => home();
-    $('#ago').onclick = () => { audio(); const pl = shuffle(apool()).sort((a, b) => (store.seen[a.id] || 0) - (store.seen[b.id] || 0)); A = { qs: pl.slice(0, Math.min(pf.animN || 10, pl.length)), i: 0, results: [] }; animIntro(); };
+  function animStart() {                          // questions à l'infini : tirées une à une (les moins vues d'abord), jusqu'à « Terminer »
+    clearInterval(timer); A = { done: new Set(), q: null, n: 0, results: [] }; animNext();
   }
-  const animDots = () => `<div class="dots">${A.qs.map((_, i) => `<i class="p0 ${i < A.i ? 'done' : i === A.i ? 'now' : ''}"></i>`).join('')}</div>`;
+  function animNext() {
+    const pl = animPool().filter(q => !A.done.has(q.id));
+    if (!pl.length) { A.empty = true; return animEnd(); }
+    const min = Math.min(...pl.map(q => store.seen[q.id] || 0)), cand = pl.filter(q => (store.seen[q.id] || 0) === min);
+    A.q = cand[Math.floor(Math.random() * cand.length)]; A.done.add(A.q.id); A.n++; animIntro();
+  }
+  const animDots = () => `<p class="small center anum">🎤 Question ${A.n}${A.results.length ? ` · ${A.results.reduce((s, r) => s + r.found, 0)} réponses trouvées jusqu'ici` : ''}</p>`;
   function animIntro() {
-    const q = A.qs[A.i];
+    const q = A.q;
     view(`${animDots()}<section class="card turncard p0">
-        <p class="small">🎤 Question ${A.i + 1} / ${A.qs.length} · lisez-la à voix haute</p>
+        <p class="small">Lisez-la à voix haute</p>
         <div class="cat">${catLabel(q)}</div><p class="q">${esc(q.q)}</p>
         <button class="cta big" id="aplay">▶ Lancer le chrono · ${store.prefs.seconds} s</button>
         <button class="ghost sm" id="askip">Passer cette question</button>
-      </section><button class="ghost" id="aq">Arrêter la partie</button>`, 'intro');
+      </section><button class="ghost" id="aq">🏁 Terminer la partie</button>`, 'intro');
     $('#aplay').onclick = animPlay;
-    $('#askip').onclick = () => { A.qs.splice(A.i, 1); if (A.i >= A.qs.length) animEnd(); else animIntro(); };
-    $('#aq').onclick = () => { if (confirm('Arrêter la partie ?')) animEnd(); };
+    $('#askip').onclick = () => { A.n--; animNext(); };
+    $('#aq').onclick = () => { if (confirm('Terminer la partie ?')) animEnd(); };
   }
   function animPlay() {
-    const q = A.qs[A.i], secs = store.prefs.seconds, items = itemsOf(q), hit = new Set(), end = Date.now() + secs * 1000; let done = false;
+    const q = A.q, secs = store.prefs.seconds, items = itemsOf(q), hit = new Set(), end = Date.now() + secs * 1000; let done = false;
     const R = 52, C = 2 * Math.PI * R, cnt = () => [...hit].filter(j => !items[j].bomb).length;
     view(`${animDots()}<section class="card playcard">
         <div class="playhead"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><b id="tm">${secs}</b></div>
@@ -600,7 +598,7 @@ if (typeof document !== 'undefined') (function () {
     animReview(q, items, hit, false);
   }
   function animReview(q, items, hit, open) {
-    const last = A.i === A.qs.length - 1, fx = store.fixes[q.id] || {}, removed = store.removed.includes(q.id);
+    const fx = store.fixes[q.id] || {}, removed = store.removed.includes(q.id);
     const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb), cur = (store.ratings[q.id] || {})._anim;
     view(`${animDots()}<section class="card">
         <div class="verdict ${found >= 6 ? 'good' : found <= 2 ? 'bad' : ''}"><big>${found}/9</big><span>réponses trouvées par le groupe${boom ? ' · 💣 bombe dite' : ''}</span></div>
@@ -614,12 +612,13 @@ if (typeof document !== 'undefined') (function () {
           <button class="danger" id="rm" ${removed ? 'disabled' : ''}>${removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>
         </details>
       </section>
-      <button class="cta" id="nx">${last ? '🏁 Fin de la partie' : 'Question suivante →'}</button>`, 'review');
+      <button class="cta" id="nx">Question suivante →</button><button class="ghost" id="aq">🏁 Terminer la partie</button>`, 'review');
     const again = () => animReview(q, items, hit, true);
     $('#arate').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = store.ratings[q.id] = store.ratings[q.id] || {}; r._anim === b.dataset.v ? delete r._anim : r._anim = b.dataset.v; save(); fb(q.id, ANIM_BY, { rate: r._anim || '' }); animReview(q, items, hit, !!($('details.more') || {}).open); };
     bindReportForm(r => { saveReport(q, r, null, ANIM_BY); items[items.length - 1].t = bombOf(q); again(); });
     $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(q.id); save(); again(); } };
-    $('#nx').onclick = () => { if (last) animEnd(); else { A.i++; animIntro(); } };
+    $('#nx').onclick = () => animNext();
+    $('#aq').onclick = () => animEnd();
   }
   function animFb() {
     const ids = new Set(A.results.map(r => r.q.id)), es = Object.values(store.journal).filter(e => ids.has(e.qid));
@@ -629,13 +628,14 @@ if (typeof document !== 'undefined') (function () {
     clearInterval(timer); keepAwake(false);
     const R = A.results, tot = R.reduce((s, r) => s + r.found, 0), rl = { easy: 'Facile', ok: 'Normale', hard: 'Dure' };
     view(`<div class="trophy">🎤</div><h1 class="center">Partie terminée</h1>
+      ${A.empty ? `<p class="small center">Plus aucune question disponible dans ces catégories.</p>` : ''}
       <section class="card"><p class="center">${R.length} question${R.length > 1 ? 's' : ''} · ${tot} réponse${tot > 1 ? 's' : ''} trouvée${tot > 1 ? 's' : ''} au total</p>
         ${R.length ? `<table>${R.map(r => `<tr><td>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.found}/9${r.boom ? ' 💣' : ''}</td><td class="small">${rl[(store.ratings[r.q.id] || {})._anim] || ''}</td></tr>`).join('')}</table>` : ''}
       </section>
       ${R.length ? feedbackCard(animFb().n, 'rcopy') : ''}
       <button class="cta" id="again">🔁 Nouvelle partie animateur</button><button class="ghost" id="hm">Accueil</button>`, 'end');
     if ($('#rcopy')) $('#rcopy').onclick = () => copyText(animFb().text);
-    $('#again').onclick = animSetup; $('#hm').onclick = () => home();
+    $('#again').onclick = () => { audio(); animStart(); }; $('#hm').onclick = () => home();
   }
   function confetti() {
     const cv = document.createElement('canvas'), ctx = cv.getContext('2d'); cv.className = 'confetti'; document.body.appendChild(cv);

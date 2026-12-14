@@ -198,3 +198,14 @@ details.cfg summary .small{font-size:12px}
 }
 #app.home{padding-top:max(10px,env(safe-area-inset-top))}
 .ccm{padding-right:19px}.cco{width:18px}@media (max-width:370px){.ccm{font-size:12px;gap:3px}.ccm i{font-size:15px}}
+/* v0.14 : choix du mode imposé */
+.modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0 0 8px}
+.modes button{display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 3px;font-size:13px;line-height:1.1;white-space:nowrap;background:#ffffff1a;color:#fff;border:2px solid #ffffff40;border-radius:12px}
+.modes button i{font-style:normal;font-size:16px}
+.modes button.on{background:#fff;color:var(--pri);border-color:#fff;box-shadow:0 3px 0 #4c1d95}
+button.cta small{font-size:13px;font-weight:600;opacity:.85}
+.anum{color:#ffffffcc;margin:0 0 6px}
+@media (max-width:370px){.modes button{font-size:12px;gap:3px}.modes button i{font-size:14px}}
+.home .card.many .prow{margin:0 0 4px}.home .card.many .prow select{min-height:31px;padding:3px 10px}.home .card.many .ib{width:31px;height:31px}.home .card.many .ib0{width:31px}
+@media (max-height:600px){.modes{margin-bottom:6px}.modes button{padding:6px 3px}}
+#app.home{padding-bottom:max(4px,env(safe-area-inset-bottom))}

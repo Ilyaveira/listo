@@ -158,3 +158,20 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - Accueil réorganisé pour tenir sur un écran : en-tête compact ; « ＋ Ajouter » dans l’en-tête Joueurs ; catégories en grille 3×3 aux libellés courts (`CAT_SHORT` : Culture pop = Divertissement, Géo = Géographie / Économie, Société = Sociales et divers ; nom complet en infobulle) avec ▾ intégré ; réglages repliés dans « ⚙️ Réglages » (résumé : questions/joueur · chrono · adaptatif ; état ouvert conservé) ; barre d’icônes En ligne · Animateur · Stats · Données · Son. Variante plus serrée si hauteur ≤ 700 px.
 - Mesuré sans défilement : 360×640 jusqu’à 4 joueurs, 390×750 jusqu’à 6, 375×560 jusqu’à 3. Défilement léger au-delà (ex. 6 joueurs en 360×640 : +31 px) et quand on ouvre sous-catégories ou réglages.
+
+## v0.14.0 (32) — Choix du mode imposé, animateur sans fin
+
+- **Accueil** : trois cases en haut, aucune présélectionnée : 📱 1 téléphone · 🌐 En ligne · 🎤 Animateur. Toucher une case active le mode ; la retoucher le désélectionne. Le mode reste en mémoire pendant la session (retour d'une partie, Stats, Données), mais pas après rechargement.
+- **« ▶ Lancer la partie »** (ex-« Lancer la manche ») : grisé tant qu'aucun mode n'est choisi (libellé complété par « · choisis un mode »). Il est aussi grisé si les questions manquent : en 1 téléphone, s'il en faut plus que le stock (nb joueurs × questions par joueur) ; en ligne ou en animateur, s'il n'y en a aucune.
+- **Ce que la page affiche selon le mode** :
+  - *1 téléphone* : Joueurs, Catégories, Réglages (questions par joueur, chrono, difficulté adaptative, son de fin) ;
+  - *En ligne* : Catégories et les mêmes réglages. Les joueurs choisissent leur profil dans le salon. « Lancer la partie » ouvre l'écran Créer / Rejoindre ;
+  - *Animateur* : Catégories, Réglages (difficulté Toutes / Plutôt faciles, chrono, son). Pas de nombre de questions.
+- La barre du bas ne garde que Stats, Données et Son.
+- **Animateur à l'infini** : l'écran de préparation est supprimé. Les questions sont tirées une à une parmi les catégories et la difficulté choisies, les moins jouées d'abord (« déjà vues » sur ce téléphone), au hasard à égalité, sans répétition dans la partie.
+  - L'en-tête affiche « Question n » et le total des réponses trouvées.
+  - « Passer » tire une autre question sans compter.
+  - Sur l'écran de lecture et sur le bilan de chaque question : « 🏁 Terminer la partie ».
+  - Si le stock est épuisé, la partie se termine avec un message.
+  - « Nouvelle partie animateur » relance directement.
+- Quand il y a 5 joueurs ou plus, les lignes de joueurs sont compactées.
