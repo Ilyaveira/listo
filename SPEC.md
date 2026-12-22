@@ -212,3 +212,11 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
   - Ligne 3 : « Son de fin » avec Ding / Buzzer.
   - Une fois ouvert, le résumé fait place à « ▲ replier ».
 - **Choix du mode descendu** : l'espace au-dessus vaut 4 px plus deux fois l'espacement adaptatif. Il compte double dans la répartition de `fitHome()`.
+
+## v0.14.5 (37) — Retours du 22/12/2026
+
+- Reclassées en **dure** (notées « Dure » par les deux joueurs, 1 à 4 réponses sur 9 trouvées) : rugby-007 (Coupe d'Europe de rugby), philo-005 (philosophes britanniques), chanson-fr-007 (chansons de Gainsbourg), mecanique-009 (vainqueurs du Mans), langue-011 (pléonasmes).
+- beaux-arts-001 (peintres espagnols) : facile → moyenne (deux « Dure », 2/9, mais 5 réponses à 1 pt : un cran seulement).
+- gastro-g004 (formes de pâtes) : moyenne → facile (deux « Facile », 7/9).
+- pol-fr-007 : signalement sur place Vendôme et palais du Luxembourg. Les deux réponses sont justes (ministère de la Justice ; Sénat) : précisé dans la note de la question, sans changement des réponses.
+- langue-011 : avis partagés (Aurel « nul », Apo aime) ; question gardée, à retirer seulement sur demande.

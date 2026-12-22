@@ -9150,7 +9150,7 @@
    "source": null,
    "note": "Carbonara est une recette. Valides non prévus : ravioli, cannelloni, macaroni, conchiglie, pappardelle, tortellini, fettuccine, vermicelle.",
    "sub": "monde",
-   "lvl": "moyenne"
+   "lvl": "facile"
   },
   {
    "id": "gastro-g005",
@@ -17005,7 +17005,7 @@
    "id": "rugby-007",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 clubs ayant remporté la Coupe d'Europe de rugby (H Cup / Champions Cup, jusqu'en 2024)",
    "answers": [
     {
@@ -17951,7 +17951,7 @@
    "id": "mecanique-009",
    "cat": "sport",
    "sub": "mecanique",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 marques (constructeurs) ayant remporté les 24 Heures du Mans au classement général (jusqu'en 2024)",
    "answers": [
     {
@@ -23882,7 +23882,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 peintres espagnols",
    "answers": [
     {
@@ -26866,7 +26866,7 @@
    "cat": "arts",
    "sub": "philo",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 philosophes britanniques (Angleterre, Écosse, pays de Galles)",
    "answers": [
     {
@@ -30725,7 +30725,7 @@
    "id": "chanson-fr-007",
    "cat": "divertissement",
    "sub": "chanson-fr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 chansons écrites par Serge Gainsbourg (pour lui-même ou pour d'autres)",
    "answers": [
     {
@@ -39651,7 +39651,7 @@
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "Valides aussi : Hôtel de Ville, Palais-Royal (Conseil d'État, Conseil constitutionnel), rue de Grenelle, Hôtel de Brienne, Hôtel de Lassay, palais de la Cité… Le fort de Brégançon, résidence présidentielle, est dans le Var."
+   "note": "Palais du Luxembourg = Sénat ; place Vendôme = ministère de la Justice (la Chancellerie, hôtel de Bourvallais, 13 place Vendôme) ; rue de Valois = ministère de la Culture. Valides aussi : Hôtel de Ville, Palais-Royal (Conseil d'État, Conseil constitutionnel), rue de Grenelle, Hôtel de Brienne, Hôtel de Lassay, palais de la Cité… Le fort de Brégançon, résidence présidentielle, est dans le Var."
   },
   {
    "id": "pol-fr-008",
@@ -59547,7 +59547,7 @@
    "id": "langue-011",
    "cat": "divers",
    "sub": "langue",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pléonasmes courants (expressions qui répètent inutilement une idée)",
    "answers": [
     {
