@@ -96,36 +96,51 @@ function nameKey(raw) {
   return s.join(' ').replace(/^(d'|d’)(?=[A-ZÀ-Ý])/, '') + ' ' + w.slice(0, i).join(' ');
 }
 
-/* Tire P×n questions (moins vues en priorité) et les répartit entre P joueurs en minimisant le coût
-   d'adaptation, sous contrainte : écart des points possibles entre le plus riche et le plus pauvre <= maxGap. */
+/* Grandes catégories d'une manche : n catégories toutes différentes si possible (sinon réparties au plus juste),
+   parmi celles qui ont assez de questions pour que chaque joueur en ait une par case. Ordre aléatoire. */
+function pickCats(pool, P, n) {
+  const cnt = {}; pool.forEach(q => cnt[q.cat] = (cnt[q.cat] || 0) + 1);
+  const cats = shuffle(Object.keys(cnt)), slots = [], use = {};
+  while (slots.length < n) {
+    const ok = cats.filter(c => cnt[c] >= P * ((use[c] || 0) + 1));
+    if (!ok.length) { slots.push('*'); continue; }          // plus assez de questions par catégorie : case « toutes catégories »
+    const m = Math.min(...ok.map(c => use[c] || 0)), c = ok.find(c => (use[c] || 0) === m);
+    slots.push(c); use[c] = (use[c] || 0) + 1;
+  }
+  return slots;
+}
+/* Tire P×n questions (moins vues en priorité) : chaque joueur reçoit une question de chacune des n grandes
+   catégories de la manche (les mêmes pour tous). Répartition qui minimise le coût d'adaptation, sous contrainte :
+   écart des points possibles entre le plus riche et le plus pauvre <= maxGap. hands[p][s] = question de la case s. */
 function pickRoundN(pool, seen, P, n, maxGap = 0.10, cost = null) {
   if (pool.length < P * n) return null;
-  const ranked = shuffle(pool).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0));
-  const cand = ranked.slice(0, Math.min(ranked.length, Math.max(P * n * 3, cost ? P * n * 6 : 0)));
+  const slots = pickCats(pool, P, n);
+  const ranked = shuffle(pool).sort((a, b) => (seen[a.id] || 0) - (seen[b.id] || 0)), byCat = {};
+  [...new Set(slots)].forEach(c => { const k = slots.filter(x => x === c).length, all = c === '*' ? ranked : ranked.filter(q => q.cat === c); byCat[c] = c === '*' ? all : all.slice(0, Math.min(all.length, Math.max(P * k * 3, cost ? P * k * 6 : 0))); });
   const c = cost || (() => 0), iters = P > 2 ? 1200 : 2000;
   let best = null;
   for (let t = 0; t < iters; t++) {
-    let rest = shuffle(cand); const hands = [], order = shuffle([...Array(P).keys()]);
-    for (const p of order) {
-      const h = rest.map(q => ({ q, k: c(p, q) + Math.random() * 0.12 })).sort((a, b) => a.k - b.k).slice(0, n).map(x => x.q);
-      const used = new Set(h); hands[p] = h; rest = rest.filter(q => !used.has(q));
+    const used = new Set(), hands = [...Array(P)].map(() => Array(n)), order = shuffle([...Array(P).keys()]);
+    for (const s of shuffle([...Array(n).keys()]).sort((a, b) => (slots[a] === '*') - (slots[b] === '*'))) for (const p of order) {   // cases « * » en dernier
+      const q = byCat[slots[s]].filter(q => !used.has(q)).map(q => ({ q, k: c(p, q) + Math.random() * 0.12 })).sort((a, b) => a.k - b.k)[0].q;
+      used.add(q); hands[p][s] = q;
     }
     const pots = hands.map(h => h.reduce((x, q) => x + pot(q), 0)), gap = gapRatio(Math.max(...pots), Math.min(...pots));
     const score = (gap > maxGap ? 100 + gap : 0) + hands.reduce((x, h, p) => x + h.reduce((y, q) => y + c(p, q), 0), 0);
-    if (!best || score < best.score) best = { hands, A: hands[0], B: hands[1], gap, score };
+    if (!best || score < best.score) best = { hands, A: hands[0], B: hands[1], gap, score, slots };
   }
   return best;
 }
 const pickRound = (pool, seen, n, maxGap = 0.10, cost = null) => pickRoundN(pool, seen, 2, n, maxGap, cost);
 
-if (typeof module !== 'undefined') module.exports = { nameKey, pot, gapRatio, pickRound, pickRoundN, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
+if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, gapRatio, pickRound, pickRoundN, rateOf, confidenceOf, targetDiff, effTarget, updateProf, priorRate, subKey, qRate, difficultyMap, costFn, ADAPT };
 
 /* =====================================================================
    Application (navigateur)
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.14.5 (37)';
+  const APP_V = '0.15.0 (38)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -350,7 +365,7 @@ if (typeof document !== 'undefined') (function () {
     const N = store.slot.length, r = pickRoundN(poolFor(pf.subs), store.seen, N, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
     if (!r) return home();
     const order = [];
-    for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][i] });
+    for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][(i + k) % pf.n] });   // décalage : au même tour, les joueurs n'ont pas la même catégorie
     G = { N, order, i: 0, totals: Array(N).fill(0), pots: r.hands.map(h => h.reduce((s, q) => s + pot(q), 0)), results: [], dmap };
     intro();
   }
@@ -360,16 +375,27 @@ if (typeof document !== 'undefined') (function () {
   // Types de signalement : chacun vise une partie distincte de la question
   const KINDS = [['question', 'Question ambiguë ou mal formulée'], ['wrong', 'Une réponse attendue est fausse'], ['missing', 'Une bonne réponse importante manque'], ['points', 'Points (1/2/5) mal répartis'], ['bomb', 'Bombe fausse, contestable ou pas tentante'], ['other', 'Autre']];
   const kindName = k => (KINDS.find(x => x[0] === k) || [k, k])[1];
-  const reportForm = (fx, withBomb) => `<div class="fix"><p class="small"><b>⚑ Signaler un problème</b> (je corrigerai la base à partir de vos signalements)</p>
+  const reportForm = (fx, withBomb) => `<div class="fix"><p class="lab">⚑ Signaler un problème <small>Seulement si la question ou une réponse pose problème. Pas besoin pour la note de difficulté.</small></p>
       <div class="chips" id="rk">${KINDS.map(([k, l]) => `<button class="chip ${(fx.kinds || []).includes(k) ? 'on' : ''}" data-kind="${k}">${l}</button>`).join('')}</div>
       <label class="f">Précisions (quelle réponse, pourquoi, source si vous en avez une)</label>
       <textarea id="fxc" rows="3" maxlength="600">${esc(fx.comment || '')}</textarea>
       ${withBomb ? `<label class="f">Bombe de remplacement (facultatif, appliquée tout de suite sur ce téléphone)</label><input type="text" id="fxb" maxlength="60" value="${esc(fx.bomb || '')}" placeholder="ex. une erreur tentante">` : ''}
-      <button class="sec" id="fxs">${fx.at ? '✔ Signalement enregistré · mettre à jour' : 'Enregistrer le signalement'}</button></div>`;
+      <button class="sec" id="fxs" disabled>${fx.at ? '✔ Signalement enregistré' : 'Envoyer le signalement'}</button></div>`;
+  // Le bouton ne s'active que lorsqu'il y a quelque chose à signaler (type coché, précision ou bombe) ; tout se met à jour sur place
   const bindReportForm = onSave => {
-    $('#rk').onclick = e => { const b = e.target.closest('button'); if (b) b.classList.toggle('on'); };
-    $('#fxs').onclick = () => onSave({ kinds: $$('#rk .chip.on').map(b => b.dataset.kind), comment: $('#fxc').value.trim(), bomb: $('#fxb') ? $('#fxb').value.trim() : undefined });
+    const btn = $('#fxs'), has = () => $$('#rk .chip.on').length || $('#fxc').value.trim() || ($('#fxb') && $('#fxb').value.trim());
+    const upd = () => { btn.classList.remove('done'); btn.disabled = !has(); if (!btn.disabled) btn.textContent = btn.dataset.done ? 'Mettre à jour le signalement' : 'Envoyer le signalement'; };
+    if (/enregistré/.test(btn.textContent)) { btn.dataset.done = '1'; btn.classList.add('done'); }
+    $('#rk').onclick = e => { const b = e.target.closest('button'); if (b) { b.classList.toggle('on'); upd(); } };
+    $('#fxc').oninput = upd; if ($('#fxb')) $('#fxb').oninput = upd;
+    btn.onclick = () => { onSave({ kinds: $$('#rk .chip.on').map(b => b.dataset.kind), comment: $('#fxc').value.trim(), bomb: $('#fxb') ? $('#fxb').value.trim() : undefined }); btn.dataset.done = '1'; btn.disabled = true; btn.classList.add('done'); btn.textContent = '✔ Signalement enregistré'; };
   };
+  // Note de difficulté : boutons mis à jour sur place (pas de redessin de l'écran : ni flash, ni retour en haut)
+  const markRate = (box, v) => { box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v)); const m = $('#rsaved'); if (m) { m.textContent = v ? '✔ Note enregistrée, rien d’autre à faire' : 'Note retirée'; m.classList.add('show'); } };
+  const rateHead = txt => `<p class="lab">⭐ ${txt} <small>Facultatif. Enregistrée dès que tu touches un choix.</small></p>`;
+  const bombRefresh = q => { const sp = $('.list .ans.bomb span'); if (sp) sp.textContent = '💣 ' + bombOf(q); };
+  const removedBtn = () => { const b = $('#rm'); if (b) { b.disabled = true; b.textContent = 'Question retirée'; } };
+  const noteHtml = note => note ? `<p class="small qnote" onclick="this.classList.toggle('open')">ℹ️ ${esc(note)}</p>` : '';
   // Enregistre (ou fusionne) un signalement sur la question
   // Journal des retours pour Claude : une entrée par (question, personne), marquée « envoyée » ou non
   store.journal = store.journal || {};
@@ -514,19 +540,18 @@ if (typeof document !== 'undefined') (function () {
         </div>
         <p class="small center">${esc(t.q.q)}</p>
         <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
-        ${t.q.note ? `<p class="small">ℹ️ ${esc(t.q.note)}</p>` : ''}
-        <details class="more" ${open ? 'open' : ''}><summary>Noter · signaler · retirer</summary>
-          <p class="small">Difficulté ressentie (facultatif, chacun peut noter)</p>${G.totals.map((_, k) => rateRow(k)).join('')}
-          ${reportForm(fx, true)}
+        ${noteHtml(t.q.note)}
+        <details class="more" ${open ? 'open' : ''}><summary>⭐ Noter · ⚑ signaler · retirer</summary>
+          <div class="blk">${rateHead('Difficulté ressentie (chacun peut noter)')}${G.totals.map((_, k) => rateRow(k)).join('')}<p class="small rsaved" id="rsaved"></p></div>
+          <div class="blk">${reportForm(fx, true)}</div>
           <button class="danger" id="rm" ${removed ? 'disabled' : ''}>${removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>
         </details>
       </section>
       <button class="cta" id="nx">${last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>`, 'review');
     if (raw > 0 && !open && raw >= pot(t.q) * 0.6) SFX.win();
-    const again = () => review(t, items, hit, raw, bonus, true);
-    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = store.slot[box.dataset.k], r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); fb(t.q.id, store.people[k].name, { rate: r[k] || '' }); again(); });
-    bindReportForm(r => { saveReport(t.q, r, null, store.players.join(' / ')); items[items.length - 1].t = bombOf(t.q); again(); });
-    $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(t.q.id); save(); again(); } };
+    $$('.rate').forEach(box => box.onclick = e => { const b = e.target.closest('button'); if (!b) return; const k = store.slot[box.dataset.k], r = store.ratings[t.q.id] = store.ratings[t.q.id] || {}; r[k] === b.dataset.v ? delete r[k] : r[k] = b.dataset.v; save(); fb(t.q.id, store.people[k].name, { rate: r[k] || '' }); markRate(box, r[k]); });
+    bindReportForm(r => { saveReport(t.q, r, null, store.players.join(' / ')); items[items.length - 1].t = bombOf(t.q); bombRefresh(t.q); });
+    $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(t.q.id); save(); removedBtn(); } };
     $('#nx').onclick = () => { if (last) roundEnd(); else { G.i++; intro(); } };
   }
 
@@ -568,8 +593,12 @@ if (typeof document !== 'undefined') (function () {
   function animNext() {
     const pl = animPool().filter(q => !A.done.has(q.id));
     if (!pl.length) { A.empty = true; return animEnd(); }
-    const min = Math.min(...pl.map(q => store.seen[q.id] || 0)), cand = pl.filter(q => (store.seen[q.id] || 0) === min);
-    A.q = cand[Math.floor(Math.random() * cand.length)]; A.done.add(A.q.id); A.n++; animIntro();
+    // tour des grandes catégories : aucune ne revient avant que toutes les autres disponibles soient passées
+    A.cycle = A.cycle || []; let pc = pl.filter(q => !A.cycle.includes(q.cat));
+    if (!pc.length) { A.cycle = []; pc = pl; }
+    const cats = [...new Set(pc.map(q => q.cat))], cat = cats[Math.floor(Math.random() * cats.length)], pk = pc.filter(q => q.cat === cat);
+    const min = Math.min(...pk.map(q => store.seen[q.id] || 0)), cand = pk.filter(q => (store.seen[q.id] || 0) === min);
+    A.q = cand[Math.floor(Math.random() * cand.length)]; A.cycle.push(A.q.cat); A.done.add(A.q.id); A.n++; animIntro();
   }
   const animDots = () => `<p class="small center anum">🎤 Question ${A.n}${A.results.length ? ` · ${A.results.reduce((s, r) => s + r.found, 0)} réponses trouvées jusqu'ici` : ''}</p>`;
   function animIntro() {
@@ -625,19 +654,18 @@ if (typeof document !== 'undefined') (function () {
         <div class="verdict ${found >= 6 ? 'good' : found <= 2 ? 'bad' : ''}"><big>${found}/9</big><span>réponses trouvées par le groupe${boom ? ' · 💣 bombe dite' : ''}</span></div>
         <p class="small center">${esc(q.q)}</p>
         <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b></b></div>`).join('')}</div>
-        ${q.note ? `<p class="small">ℹ️ ${esc(q.note)}</p>` : ''}
-        <p class="small">Difficulté ressentie par le groupe (facultatif)</p>
-        <div class="rate" id="arate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div>
+        ${noteHtml(q.note)}
+        <div class="blk">${rateHead('Difficulté ressentie par le groupe')}
+        <div class="rate" id="arate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div><p class="small rsaved" id="rsaved"></p></div>
         <details class="more" ${open ? 'open' : ''}><summary>Signaler · retirer</summary>
           ${reportForm(fx, true)}
           <button class="danger" id="rm" ${removed ? 'disabled' : ''}>${removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>
         </details>
       </section>
       <button class="cta" id="nx">Question suivante →</button><button class="ghost" id="aq">🏁 Terminer la partie</button>`, 'review');
-    const again = () => animReview(q, items, hit, true);
-    $('#arate').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = store.ratings[q.id] = store.ratings[q.id] || {}; r._anim === b.dataset.v ? delete r._anim : r._anim = b.dataset.v; save(); fb(q.id, ANIM_BY, { rate: r._anim || '' }); animReview(q, items, hit, !!($('details.more') || {}).open); };
-    bindReportForm(r => { saveReport(q, r, null, ANIM_BY); items[items.length - 1].t = bombOf(q); again(); });
-    $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(q.id); save(); again(); } };
+    $('#arate').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = store.ratings[q.id] = store.ratings[q.id] || {}; r._anim === b.dataset.v ? delete r._anim : r._anim = b.dataset.v; save(); fb(q.id, ANIM_BY, { rate: r._anim || '' }); markRate($('#arate'), r._anim); };
+    bindReportForm(r => { saveReport(q, r, null, ANIM_BY); items[items.length - 1].t = bombOf(q); bombRefresh(q); });
+    $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(q.id); save(); removedBtn(); } };
     $('#nx').onclick = () => animNext();
     $('#aq').onclick = () => animEnd();
   }
@@ -747,5 +775,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

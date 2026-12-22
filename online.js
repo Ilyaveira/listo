@@ -120,7 +120,7 @@
     const r = pickRoundN(L.poolFor(pf.subs), seenAll(), N, pf.n, 0.10, costFn(store.prof, dmap, pf.hcap));
     if (!r) { O.msg = `Pas assez de questions dans les catégories choisies (${N * pf.n} nécessaires).`; return true; }
     O.msg = '';
-    const order = []; for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][i] });
+    const order = []; for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][(i + k) % pf.n] });
     O.G = { N, players: ids, order, i: 0, totals: Array(N).fill(0), pots: r.hands.map(h => h.reduce((s, q) => s + pot(q), 0)), results: [], dmap, hit: [], items: null, ev: null };
     O.phase = 'intro'; return true;
   }
@@ -300,13 +300,13 @@
       <section class="card"><div class="verdict ${s.raw >= s.pot * 0.6 ? 'good' : s.raw <= 0 ? 'bad' : ''}"><big>${s.raw > 0 ? '+' : ''}${s.raw}</big><span>${esc(s.players[s.p].name)} · ${s.found}/9 trouvées${s.boom ? ' · 💣' : ''} · ${s.pot} pts possibles</span></div>
         <p class="small center">${esc(s.q)}</p>
         <div class="list">${s.items.map(it => `<div class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
-        ${s.note ? `<p class="small">ℹ️ ${esc(s.note)}</p>` : ''}
-        ${inGame ? `<p class="small">Difficulté ressentie (facultatif)</p><div class="rate" id="orate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${s.myRate === v ? 'on' : ''}">${l}</button>`).join('')}</div>` : ''}
+        ${L.noteHtml(s.note)}
+        ${inGame ? `<div class="blk">${L.rateHead('Difficulté ressentie')}<div class="rate" id="orate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${s.myRate === v ? 'on' : ''}">${l}</button>`).join('')}</div><p class="small rsaved" id="rsaved"></p></div>` : ''}
         <details class="more"><summary>⚑ Signaler un problème${s.reported ? ' · ✔ envoyé' : ''}</summary>${L.reportForm({}, s.isHost)}</details>
         ${s.isHost ? `<button class="danger" id="orm" ${s.removed ? 'disabled' : ''}>${s.removed ? 'Question retirée' : 'Retirer cette question du panel'}</button>` : ''}
       </section>
       ${s.canNext ? `<button class="cta" id="onx">${s.last ? '🏁 Voir le bilan' : 'Question suivante →'}</button>` : ''}`, 'online review', stay);
-    if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (!b) return; send({ t: 'rate', v: b.dataset.v });
+    if ($('#orate')) $('#orate').onclick = e => { const b = e.target.closest('button'); if (!b) return; send({ t: 'rate', v: b.dataset.v }); L.markRate($('#orate'), b.classList.contains('on') ? '' : b.dataset.v);
       const pid = localStorage.getItem('listo-mypid'); if (!s.isHost && pid && store.people[pid] && s.qid) { const r = store.ratings[s.qid] = store.ratings[s.qid] || {}; r[pid] === b.dataset.v ? delete r[pid] : r[pid] = b.dataset.v; L.save(); L.fb(s.qid, store.people[pid].name, { rate: r[pid] || '' }); } };
     L.bindReportForm(r => { send({ t: 'report', kinds: r.kinds, comment: r.comment, bomb: r.bomb });
       const pid = localStorage.getItem('listo-mypid'); if (!s.isHost && pid && store.people[pid]) L.fb(s.qid, store.people[pid].name, { kinds: r.kinds, comment: r.comment }); $('details.more').open = false; });

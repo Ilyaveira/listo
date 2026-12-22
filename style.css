@@ -238,3 +238,23 @@ details.cfg[open] summary{margin-bottom:4px}
 .cfgcard #hinfo{margin:4px 0 0}
 .cfgrow2 .setting>span:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .cfgrow2 .stepper span{font-size:13px;white-space:nowrap}
+/* bilan d'une question : tient dans la hauteur visible (v0.15) ; noter / signaler : deux blocs distincts */
+#app.review{padding-top:max(8px,env(safe-area-inset-top));padding-bottom:8px}
+.review .dots{margin:0 0 6px}.review .otag{margin:0 0 4px}
+.review .card{padding:8px 12px;margin-bottom:6px}
+.review .score div{padding:3px 6px}.review .score big{font-size:clamp(19px,3dvh,30px)}
+.review .verdict{padding:0 0 2px}.review .verdict big{font-size:clamp(26px,4.4dvh,42px);line-height:1.05}
+.review .card>.small.center{margin:2px 0 6px;font-size:clamp(13px,1.9dvh,14px)}
+.review .ans{padding:clamp(4px,calc(2.3dvh - 8px),13px) 12px;font-size:clamp(14px,2.05dvh,16px);line-height:1.2}
+.review details.more{margin-top:6px;padding-top:4px}
+.review button.cta{margin-top:4px;padding-top:clamp(10px,1.6dvh,16px);padding-bottom:clamp(10px,1.6dvh,16px)}
+.qnote{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;cursor:pointer;margin:6px 0 0}.qnote.open{display:block}
+.lab{font-weight:700;font-size:14px;margin:2px 0 6px;color:var(--ink)}.lab small{display:block;font-weight:400;color:var(--mut);font-size:12px;margin-top:1px}
+.blk{background:#f7f5fc;border-radius:12px;padding:8px 10px;margin:8px 0}
+.rsaved{color:#15803d;font-weight:600;margin:4px 0 0}.rsaved:empty{display:none}
+.review .score div{display:flex;align-items:baseline;justify-content:center;gap:6px}.review .score big{display:inline;font-size:clamp(18px,2.6dvh,24px)}
+.review .score.many div{padding:2px 4px}.review .score.many big{font-size:18px}
+.review .verdict{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}.review .verdict span{line-height:1.25}
+.review .ans{padding-top:clamp(3px,calc(2.3dvh - 9px),13px);padding-bottom:clamp(3px,calc(2.3dvh - 9px),13px)}
+@media (max-height:600px){.review .qnote{-webkit-line-clamp:1}.review .card>.small.center{margin:0 0 4px}.review .verdict big{font-size:24px}.review .card{padding:6px 10px;margin-bottom:5px}.review .dots{margin:0 0 4px}}
+#fxs.done{opacity:1;background:#dcfce7;color:#15803d;box-shadow:none}
