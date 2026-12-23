@@ -15166,39 +15166,39 @@
    "q": "Citez 9 entraîneurs ayant remporté au moins un titre NBA (jusqu'en 2024)",
    "answers": [
     {
-     "t": "Phil Jackson",
+     "t": "Phil Jackson (Bulls, Lakers)",
      "p": 1
     },
     {
-     "t": "Gregg Popovich",
+     "t": "Gregg Popovich (Spurs)",
      "p": 1
     },
     {
-     "t": "Pat Riley",
+     "t": "Pat Riley (Lakers, Heat)",
      "p": 1
     },
     {
-     "t": "Steve Kerr",
+     "t": "Steve Kerr (Warriors)",
      "p": 1
     },
     {
-     "t": "Red Auerbach",
+     "t": "Red Auerbach (Celtics)",
      "p": 2
     },
     {
-     "t": "Erik Spoelstra",
+     "t": "Erik Spoelstra (Heat)",
      "p": 2
     },
     {
-     "t": "Doc Rivers",
+     "t": "Doc Rivers (Celtics)",
      "p": 2
     },
     {
-     "t": "Chuck Daly",
+     "t": "Chuck Daly (Pistons)",
      "p": 5
     },
     {
-     "t": "Rick Carlisle",
+     "t": "Rick Carlisle (Mavericks)",
      "p": 5
     }
    ],
@@ -15208,7 +15208,7 @@
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "Autres valides : Larry Brown, Rudy Tomjanovich, Mike Budenholzer, Michael Malone, Joe Mazzulla, Nick Nurse, Frank Vogel, Tyronn Lue, K.C. Jones, Tom Heinsohn, Bill Russell (entraîneur-joueur), Red Holzman, Lenny Wilkens, Bill Fitch… Jerry Sloan (Jazz) a perdu les finales 1997 et 1998."
+   "note": "Autres valides : Larry Brown (Pistons), Rudy Tomjanovich (Rockets), Mike Budenholzer (Bucks), Michael Malone (Nuggets), Joe Mazzulla (Celtics), Nick Nurse (Raptors), Frank Vogel (Lakers), Tyronn Lue (Cavaliers), K.C. Jones (Celtics), Tom Heinsohn (Celtics), Bill Russell (Celtics, entraîneur-joueur), Red Holzman (Knicks), Lenny Wilkens (SuperSonics), Bill Fitch (Celtics)… Jerry Sloan (Jazz) a perdu les finales 1997 et 1998. Depuis : Mark Daigneault (Thunder, 2025)."
   },
   {
    "id": "basket-013",
@@ -75015,7 +75015,7 @@
     },
     {
      "t": "Udonis Haslem",
-     "p": 2
+     "p": 5
     },
     {
      "t": "Bam Adebayo",
@@ -75032,7 +75032,7 @@
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "Tim Duncan a fait toute sa carrière aux San Antonio Spurs. Valides non prévus : Tim Hardaway, Gary Payton, Tyler Herro, Glen Rice, Goran Dragić, Hassan Whiteside, Antoine Walker, Rony Seikaly, Kyle Lowry, Jason Williams, Mario Chalmers."
+   "note": "Udonis Haslem a fait toute sa carrière au Heat (2003-2023), mais il est peu connu du grand public. Tim Duncan a fait toute sa carrière aux San Antonio Spurs. Valides non prévus : Tim Hardaway, Gary Payton, Tyler Herro, Glen Rice, Goran Dragić, Hassan Whiteside, Antoine Walker, Rony Seikaly, Kyle Lowry, Jason Williams, Mario Chalmers."
   },
   {
    "id": "basket-n09",
@@ -76145,11 +76145,23 @@
    "id": "rugby-n08",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "moyenne",
+   "lvl": "facile",
    "q": "Citez 9 gestes techniques ou actions de jeu du rugby",
    "answers": [
     {
+     "t": "Essai",
+     "p": 1
+    },
+    {
      "t": "Plaquage",
+     "p": 1
+    },
+    {
+     "t": "Mêlée",
+     "p": 1
+    },
+    {
+     "t": "Touche",
      "p": 1
     },
     {
@@ -76157,41 +76169,29 @@
      "p": 1
     },
     {
-     "t": "Drop",
+     "t": "Transformation",
      "p": 1
     },
     {
-     "t": "Coup de pied à suivre",
-     "p": 1
+     "t": "Drop",
+     "p": 2
     },
     {
      "t": "Raffut",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Cadrage-débordement",
-     "p": 1
-    },
-    {
-     "t": "Passe vissée",
-     "p": 2
-    },
-    {
-     "t": "Chistera",
-     "p": 2
-    },
-    {
-     "t": "Grubber",
      "p": 5
     }
    ],
    "forbidden": {
-    "t": "Dribble"
+    "t": "Corner"
    },
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "Le dribble est surtout un geste de football ou de basket. Valides non prévus : sautée, croisée, passe au pied, chandelle, cuillère, percée, offload (passe après contact), feinte de passe, jeu au pied, pick and go. Aussi valide : Crochet."
+   "note": "Le corner est une action du football (ou du hockey), pas du rugby. Valides non prévus : pénalité, ruck, maul, chistera, grubber, passe vissée, coup de pied à suivre, chandelle, sautée, croisée, offload (passe après contact), percée, crochet, feinte de passe, pick and go, renvoi."
   },
   {
    "id": "mecanique-n01",

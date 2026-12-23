@@ -239,3 +239,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - football-n09 (entraîneurs) : Alex Ferguson passe à 2 pts.
 - basket-n03 (basketteuses françaises) : jugée dure par les deux joueurs, passe en « dure » ; Endéné Miyem et Gabby Williams passent à 2 pts.
 - basket-009 : notes partagées (Normale / Dure), niveau gardé en « moyenne ».
+
+## v0.15.3 (41) — Retours du 23/12/2026 (2e partie)
+
+- rugby-n08 (gestes du rugby) : réponses refaites autour des actions évidentes (essai, plaquage, mêlée, touche, passe, transformation à 1 pt ; drop, raffut à 2 ; cadrage-débordement à 5) ; bombe « Dribble » (discutable : le dribble au pied existe au rugby) remplacée par « Corner » ; niveau facile.
+- basket-012 (entraîneurs titrés NBA) : équipe(s) du titre indiquée(s) pour chaque réponse et dans la note.
+- basket-n08 (Miami Heat) : Udonis Haslem passe à 5 pts.
