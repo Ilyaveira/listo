@@ -245,3 +245,11 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - rugby-n08 (gestes du rugby) : réponses refaites autour des actions évidentes (essai, plaquage, mêlée, touche, passe, transformation à 1 pt ; drop, raffut à 2 ; cadrage-débordement à 5) ; bombe « Dribble » (discutable : le dribble au pied existe au rugby) remplacée par « Corner » ; niveau facile.
 - basket-012 (entraîneurs titrés NBA) : équipe(s) du titre indiquée(s) pour chaque réponse et dans la note.
 - basket-n08 (Miami Heat) : Udonis Haslem passe à 5 pts.
+
+## v0.15.4 (42) — Analyse de la sauvegarde du 23/12/2026
+
+- Sauvegarde reçue : 69 questions jouées (1 fois chacune), 40 notes. Aurel a joué les places « Invité 1 » et « Aurel » le 23/12.
+- Constats : l'ordre des niveaux est juste (réussite moyenne facile 0,46 / moyenne 0,28 / dure 0,11, en part des points possibles) mais les questions réussissent moins que l'estimation par les points (0,35 observé contre 0,44 estimé ; corrélation 0,39) ; les notes concordent avec les résultats (Dure 0,13, Normale 0,41, Facile 0,45) ; fort effet joueur × thème (sport d'Aurel nettement au-dessus du reste).
+- Signalements non transmis jusqu'ici : mythologie-004 (Persée, Thésée, Jason à 2 pts) ; metiers-002 (Zingueur remplacé par Grutier à 5 pts) ; patisserie-005 (Omelette norvégienne remplacée par Dame blanche à 1 pt).
+- Reclassements d'un cran : notés « Dure » ou « Normale » contre leur niveau → litt-etr-008, antiquite-010, sport-g020 en dure ; litt-fr-005, geo-g007, cyclisme-002 en moyenne. Non notés mais résultat extrême (≤ 6 % ou ≥ 80 % des points) → inventions-009, rugby-010, litt-etr-009, fruits-legumes-006 en dure ; hist-g020, foot-g007 en moyenne ; football-015 en facile.
+- Retirées sur le téléphone (mecanique-n10, basket-n11, nautique-005) : gardées dans la base, à supprimer seulement sur demande.

@@ -1464,7 +1464,7 @@
    "source": null,
    "note": "Valides non prévus : Laos, Birmanie, Afghanistan, Kirghizistan, Tadjikistan.",
    "sub": "pays",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "geo-g008",
@@ -3448,7 +3448,7 @@
    "note": "Liste complète en 9. Julie Gayet : relation pendant le mandat de Hollande mais jamais compagne officielle, à l'appréciation. Ségolène Royal s'est séparée de François Hollande en 2007, avant son mandat.",
    "sub": "pol-fr",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "hist-g021",
@@ -4075,7 +4075,7 @@
    "source": null,
    "note": "Nombreux valides non prévus : Aston Villa, West Ham, Leicester, Leeds, Southampton, Fulham, Crystal Palace, Nottingham Forest, Wolverhampton, Swansea et Cardiff (clubs gallois)… Celtic et Rangers jouent en Écosse.",
    "sub": "football",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g008",
@@ -8681,7 +8681,7 @@
    "note": "Pérec : championne olympique mais française (énoncé : étrangers). Valides non prévus : Haile Gebreselassie, Mo Farah, Jackie Joyner-Kersee, Paavo Nurmi, Abebe Bikila, Kenenisa Bekele, Edwin Moses…",
    "sub": "jo",
    "person": true,
-   "lvl": "moyenne"
+   "lvl": "dure"
   },
   {
    "id": "sport-g021",
@@ -13533,7 +13533,7 @@
    "id": "football-015",
    "cat": "sport",
    "sub": "football",
-   "lvl": "moyenne",
+   "lvl": "facile",
    "q": "Citez 9 clubs dans lesquels Zlatan Ibrahimović a joué",
    "answers": [
     {
@@ -17163,7 +17163,7 @@
    "id": "rugby-010",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 clubs anglais ayant évolué en Premiership (championnat d'Angleterre de rugby)",
    "answers": [
     {
@@ -19264,7 +19264,7 @@
    "id": "cyclisme-002",
    "cat": "sport",
    "sub": "cyclisme",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 cols ou montées empruntés par le Tour de France",
    "answers": [
     {
@@ -21626,7 +21626,7 @@
    "cat": "arts",
    "sub": "litt-fr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écrivains français connus sous un pseudonyme (le pseudonyme suffit)",
    "answers": [
     {
@@ -22836,7 +22836,7 @@
    "cat": "arts",
    "sub": "litt-etr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 écrivains de langue allemande",
    "answers": [
     {
@@ -22889,7 +22889,7 @@
    "cat": "arts",
    "sub": "litt-etr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 écrivains d'Amérique latine",
    "answers": [
     {
@@ -24997,15 +24997,15 @@
     },
     {
      "t": "Persée",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Thésée",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Jason",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Œdipe",
@@ -34582,7 +34582,7 @@
    "id": "antiquite-010",
    "cat": "histoire",
    "sub": "antiquite",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 peuples « barbares » ayant pénétré dans l'Empire romain lors des grandes invasions (IIIe-Ve siècles)",
    "answers": [
     {
@@ -50279,7 +50279,7 @@
    "id": "fruits-legumes-006",
    "cat": "gastro",
    "sub": "fruits-legumes",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 courges (genre Cucurbita : variétés ou types)",
    "answers": [
     {
@@ -50819,8 +50819,8 @@
      "p": 2
     },
     {
-     "t": "Omelette norvégienne",
-     "p": 2
+     "t": "Dame blanche",
+     "p": 1
     },
     {
      "t": "Vacherin glacé",
@@ -50845,7 +50845,7 @@
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "La panna cotta est une crème gélifiée servie froide, non glacée. Valides non prévus : chocolat liégeois, bombe glacée, coupe colonel, sundae, Dame blanche, poire Belle-Hélène, affogato… Énoncé élargi : nougat glacé, parfait et granité ne sont pas « à base de glace ou de sorbet »."
+   "note": "La panna cotta est une crème gélifiée servie froide, non glacée. Valides non prévus : chocolat liégeois, bombe glacée, coupe colonel, sundae, omelette norvégienne, poire Belle-Hélène, affogato… Énoncé élargi : nougat glacé, parfait et granité ne sont pas « à base de glace ou de sorbet »."
   },
   {
    "id": "patisserie-006",
@@ -57721,7 +57721,7 @@
    "cat": "science",
    "sub": "inventions",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 biologistes ou naturalistes",
    "answers": [
     {
@@ -60779,7 +60779,7 @@
      "p": 2
     },
     {
-     "t": "Zingueur",
+     "t": "Grutier",
      "p": 5
     }
    ],
@@ -60789,7 +60789,7 @@
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "Valides non prévus : peintre en bâtiment, chauffagiste, grutier, serrurier, terrassier, plaquiste, étancheur, façadier, conducteur de travaux, architecte. L'ébéniste fabrique des meubles."
+   "note": "Valides non prévus : peintre en bâtiment, chauffagiste, zingueur, serrurier, terrassier, plaquiste, étancheur, façadier, conducteur de travaux, architecte. L'ébéniste fabrique des meubles."
   },
   {
    "id": "metiers-003",
