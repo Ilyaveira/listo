@@ -253,3 +253,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Signalements non transmis jusqu'ici : mythologie-004 (Persée, Thésée, Jason à 2 pts) ; metiers-002 (Zingueur remplacé par Grutier à 5 pts) ; patisserie-005 (Omelette norvégienne remplacée par Dame blanche à 1 pt).
 - Reclassements d'un cran : notés « Dure » ou « Normale » contre leur niveau → litt-etr-008, antiquite-010, sport-g020 en dure ; litt-fr-005, geo-g007, cyclisme-002 en moyenne. Non notés mais résultat extrême (≤ 6 % ou ≥ 80 % des points) → inventions-009, rugby-010, litt-etr-009, fruits-legumes-006 en dure ; hist-g020, foot-g007 en moyenne ; football-015 en facile.
 - Retirées sur le téléphone (mecanique-n10, basket-n11, nautique-005) : gardées dans la base, à supprimer seulement sur demande.
+
+## v0.15.5 (43) — Points visibles en mode animateur
+
+- Demande d'Apolline : l'écran de jeu et le bilan du mode animateur affichent de nouveau les points de chaque réponse (1 / 2 / 5, bombe −5), pour donner une idée de leur difficulté. Toujours pas de score ni de classement dans ce mode.

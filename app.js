@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.15.4 (42)';
+  const APP_V = '0.15.5 (43)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -625,7 +625,7 @@ if (typeof document !== 'undefined') (function () {
         <div class="playhead"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><b id="tm">${secs}</b></div>
           <div class="pq"><div class="cat">🎤 ${catLabel(q)}</div><p class="q sm">${esc(q.q)}</p></div></div>
         <p class="small center">Touchez chaque réponse dite par le groupe</p>
-        <div id="list" class="list">${items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b></b></button>`).join('')}</div>
+        <div id="list" class="list">${items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>
         <div class="playfoot"><span class="live"><b id="cnt">0</b> / 9 trouvées</span><button id="fin" class="sec">Terminer</button></div>
       </section>`, 'play');
     keepAwake(true);
@@ -658,7 +658,7 @@ if (typeof document !== 'undefined') (function () {
     view(`${animDots()}<section class="card">
         <div class="verdict ${found >= 6 ? 'good' : found <= 2 ? 'bad' : ''}"><big>${found}/9</big><span>réponses trouvées par le groupe${boom ? ' · 💣 bombe dite' : ''}</span></div>
         <p class="small center">${esc(q.q)}</p>
-        <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b></b></div>`).join('')}</div>
+        <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
         ${noteHtml(q.note)}
         <div class="blk">${rateHead('Difficulté ressentie par le groupe')}
         <div class="rate" id="arate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div><p class="small rsaved" id="rsaved"></p></div>
