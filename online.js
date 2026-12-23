@@ -91,8 +91,8 @@
     else if (a.t === 'start' && cid === 'host' && (O.phase === 'lobby' || O.phase === 'end')) { if (!startGame()) return; }
     else if (a.t === 'lobby' && cid === 'host' && O.phase === 'end') O.phase = 'lobby';
     else if (a.t === 'go' && O.phase === 'intro' && (isAnswerer(cid) || canValidate(cid) || cid === 'host')) {
-      G.items = L.itemsOf(turn().q); G.hit = []; G.end = Date.now() + store.prefs.seconds * 1000; O.phase = 'play';
-      clearInterval(O.timer); O.timer = setInterval(() => { if (O && O.phase === 'play' && Date.now() >= G.end) finish(); }, 200);
+      G.items = L.itemsOf(turn().q); G.hit = []; G.over = false; G.end = Date.now() + store.prefs.seconds * 1000; O.phase = 'play';
+      clearInterval(O.timer); O.timer = setInterval(() => { if (O && O.phase === 'play' && Date.now() >= G.end && !G.over) { G.over = true; clearInterval(O.timer); push(); } }, 200);   // chrono écoulé : le valideur peut encore cocher, puis valide
     } else if (a.t === 'tap' && O.phase === 'play' && canValidate(cid)) {
       const i = +a.i; if (!(i >= 0 && i < G.items.length)) return;
       const on = !G.hit.includes(i); G.hit = on ? [...G.hit, i] : G.hit.filter(x => x !== i);
@@ -152,7 +152,7 @@
     s.cat = L.catLabel(t.q); s.q = t.q.q;
     if (O.phase === 'intro') { const d = G.dmap[t.q.id] ?? 0.5; s.lvl = d < 0.34 ? '★☆☆ Question plutôt facile' : d < 0.67 ? '★★☆ Question moyenne' : '★★★ Question plutôt dure'; s.canGo = s.role !== 'watch' || cid === 'host'; s.secs = store.prefs.seconds; }
     if (O.phase === 'play') {
-      s.left = Math.max(0, G.end - Date.now()); s.secs = store.prefs.seconds; s.ev = G.ev;
+      s.left = Math.max(0, G.end - Date.now()); s.secs = store.prefs.seconds; s.ev = G.ev; s.over = !!G.over;
       s.raw = G.hit.reduce((x, i) => x + G.items[i].p, 0); s.cnt = G.hit.filter(j => !G.items[j].bomb).length;
       if (s.role === 'validate') s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) }));
       else { const hit = i => G.hit.includes(i); s.slots = G.items.map((it, i) => it.bomb ? null : hit(i) ? { t: it.t, p: it.p, hit: 1 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean); s.boom = G.items.some((it, i) => it.bomb && hit(i)) ? G.items.find(it => it.bomb).t : null; }
@@ -278,11 +278,12 @@
         <p class="small center">${head}</p>${list}
         <div class="playfoot"><span class="live"><b>${s.raw}</b> pt · ${s.cnt}/9</span>${val ? '<button id="ofin" class="sec">Terminer</button>' : ''}</div>
       </section>`, 'online play', stay);
+    if (s.over) { L.timeUp('#ofin'); if (!val) { const t = $('#tup'); if (t) t.innerHTML = `⏰ Temps écoulé : ${who(s, s.v)} coche encore ce qui a été dit à temps, puis valide.`; } }
     if (val) { $('#olist').onclick = e => { const b = e.target.closest('.ans'); if (!b) return; const i = +b.dataset.i, on = !b.classList.contains('hit'), it = s.items[i]; b.classList.toggle('hit', on); if (on) { L.floatText(b, it.bomb ? '−5' : '+' + it.p, it.bomb); if (it.bomb) { L.SFX.bomb(); L.buzz([80, 40, 80]); } else { L.SFX.hit(it.p); L.buzz(15); } } send({ t: 'tap', i }); }; $('#ofin').onclick = () => send({ t: 'fin' }); }
     // bombe : effet une seule fois sur le téléphone de celui qui répond
     if (s.ev && s.ev.n !== lastEv) { lastEv = s.ev.n; if (ans) { L.SFX.bomb(); L.buzz([80, 40, 80]); const a = document.getElementById('app'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); } }
     if (!tick) tick = setInterval(() => {
-      const left = Math.max(0, localEnd - Date.now()), sec = Math.ceil(left / 1000), tm = $('#tm'), rg = $('#rg'); if (!tm) return;
+      const left = Math.max(0, localEnd - Date.now()), sec = Math.ceil(left / 1000), tm = $('#tm'), rg = $('#rg'); if (!tm || tm.textContent === '⏰') return;
       tm.textContent = sec; rg.style.strokeDashoffset = CIRC * (1 - left / (s.secs * 1000));
       if (sec !== lastSec) { lastSec = sec; const ring = $('.ring'); if (sec <= 10 && ring) ring.classList.add('hot');
         if (sec === 0 && !zeroDone && (val || ans)) { zeroDone = true; L.SFX.zero(); } else if (val) { if (sec === 0) { } else if (sec <= 3) L.SFX.last(); else if (sec <= 10) L.SFX.tick(); } }

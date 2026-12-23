@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.15.0 (38)';
+  const APP_V = '0.15.1 (39)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -490,9 +490,14 @@ if (typeof document !== 'undefined') (function () {
       const left = Math.max(0, end - Date.now()), sec = Math.ceil(left / 1000);
       $('#tm').textContent = sec; $('#rg').style.strokeDashoffset = C * (1 - left / (secs * 1000));
       if (sec !== lastSec) { lastSec = sec; if (sec <= 10) $('.ring').classList.add('hot'); if (sec === 0) SFX.zero(); else if (sec <= 3) { SFX.last(); pulse(); } else if (sec <= 10) SFX.tick(); }
-      if (left <= 0) finish();
+      if (left <= 0) { clearInterval(timer); timeUp('#fin'); }
     }, 100);
   }
+  // Chrono écoulé : on ne clôt plus la question, on laisse cocher ce qui a été dit à temps, puis « Valider »
+  const timeUp = (btn, msgSel) => { const r = $('.ring'); if (r) r.classList.add('over'); const tm = $('#tm'); if (tm) tm.textContent = '⏰';
+    const b = $(btn); if (b) { b.textContent = '✔ Valider'; b.classList.add('go'); }
+    const msg = '⏰ Temps écoulé : coche encore ce qui a été dit à temps, puis valide.', h = $('.playcard > p.small.center');
+    if (h) { h.id = 'tup'; h.classList.add('tup'); h.textContent = msg; } else { const f = $('.playfoot'); if (f) f.insertAdjacentHTML('beforebegin', `<p class="small center tup" id="tup">${msg}</p>`); } };
   const pulse = () => { const r = $('.ring'); if (!r) return; r.classList.remove('pulse'); void r.offsetWidth; r.classList.add('pulse'); };
   function floatText(el, txt, bad) {
     const r = el.getBoundingClientRect(), f = document.createElement('div');
@@ -637,7 +642,7 @@ if (typeof document !== 'undefined') (function () {
       const left = Math.max(0, end - Date.now()), sec = Math.ceil(left / 1000);
       $('#tm').textContent = sec; $('#rg').style.strokeDashoffset = C * (1 - left / (secs * 1000));
       if (sec !== lastSec) { lastSec = sec; if (sec <= 10) $('.ring').classList.add('hot'); if (sec === 0) SFX.zero(); else if (sec <= 3) { SFX.last(); pulse(); } else if (sec <= 10) SFX.tick(); }
-      if (left <= 0) finish();
+      if (left <= 0) { clearInterval(timer); timeUp('#fin'); }
     }, 100);
   }
   function animRecord(q, items, hit) {
@@ -775,5 +780,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { timeUp, fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

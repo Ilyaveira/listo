@@ -258,3 +258,4 @@ details.cfg[open] summary{margin-bottom:4px}
 .review .ans{padding-top:clamp(3px,calc(2.3dvh - 9px),13px);padding-bottom:clamp(3px,calc(2.3dvh - 9px),13px)}
 @media (max-height:600px){.review .qnote{-webkit-line-clamp:1}.review .card>.small.center{margin:0 0 4px}.review .verdict big{font-size:24px}.review .card{padding:6px 10px;margin-bottom:5px}.review .dots{margin:0 0 4px}}
 #fxs.done{opacity:1;background:#dcfce7;color:#15803d;box-shadow:none}
+.ring.over b{font-size:clamp(20px,3.2dvh,30px)}.tup{color:var(--bad);font-weight:700;margin:6px 0 0}button.go{background:#16a34a;color:#fff}
