@@ -232,3 +232,10 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - À 0 s, la question ne se clôt plus d'elle-même : le chrono affiche ⏰, un message « Temps écoulé : coche encore ce qui a été dit à temps, puis valide » apparaît et le bouton devient « ✔ Valider les réponses ». La question se termine seulement sur ce bouton (ou quand les 9 sont trouvées).
 - Valable pour le mode un téléphone, le mode animateur et le mode en ligne (le valideur garde la main ; les autres voient le message).
+
+## v0.15.2 (40) — Retours du 23/12/2026
+
+- basket-009 (Chicago Bulls) : Dwyane Wade passe à 5 pts (une seule saison à Chicago, 2016-2017) ; note précisée.
+- football-n09 (entraîneurs) : Alex Ferguson passe à 2 pts.
+- basket-n03 (basketteuses françaises) : jugée dure par les deux joueurs, passe en « dure » ; Endéné Miyem et Gabby Williams passent à 2 pts.
+- basket-009 : notes partagées (Normale / Dure), niveau gardé en « moyenne ».

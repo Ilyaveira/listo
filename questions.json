@@ -15037,7 +15037,7 @@
     },
     {
      "t": "Dwyane Wade",
-     "p": 2
+     "p": 5
     },
     {
      "t": "Steve Kerr",
@@ -15050,7 +15050,7 @@
    "evergreen": true,
    "verified": false,
    "source": null,
-   "note": "Autres valides : Horace Grant, John Paxson, Ron Harper, Luc Longley, Bill Cartwright, Luol Deng, Jimmy Butler, Zach LaVine, DeMar DeRozan, Carlos Boozer, Rajon Rondo, Nikola Vučević, Lonzo Ball, Jerry Sloan, Artis Gilmore… Shaquille O'Neal n'a jamais joué à Chicago."
+   "note": "Dwyane Wade n'a fait qu'une saison à Chicago (2016-2017), entre ses années à Miami. Autres valides : Horace Grant, John Paxson, Ron Harper, Luc Longley, Bill Cartwright, Luol Deng, Jimmy Butler, Zach LaVine, DeMar DeRozan, Carlos Boozer, Rajon Rondo, Nikola Vučević, Lonzo Ball, Jerry Sloan, Artis Gilmore… Shaquille O'Neal n'a jamais joué à Chicago."
   },
   {
    "id": "basket-010",
@@ -74156,7 +74156,7 @@
     },
     {
      "t": "Alex Ferguson",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Jürgen Klopp",
@@ -74723,7 +74723,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 basketteuses françaises",
    "answers": [
     {
@@ -74740,11 +74740,11 @@
     },
     {
      "t": "Endéné Miyem",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Gabby Williams",
-     "p": 1
+     "p": 2
     },
     {
      "t": "Isabelle Yacoubou",
