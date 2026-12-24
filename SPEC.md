@@ -268,3 +268,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - Demande d'Apolline : rendre évident, pour un nouveau venu, où renommer les profils.
 - Mode 1 téléphone : bouton ✏️ à côté de chaque joueur. Il renomme le profil choisi ; sur un invité, il demande le prénom et l'enregistre comme profil. Tant qu'un nom par défaut (« Joueur N », « Invité N ») est en place, le titre de la carte affiche « ✏️ = vos prénoms ». Le renommage reste aussi possible dans 🗂️ Données.
+
+## v0.16.2 (46) — Explication des modes de jeu
+
+- Demande d'Apolline : le mode 1 téléphone est sélectionné par défaut, et une phrase courte sous les boutons explique le mode choisi (1 téléphone : on se passe le téléphone ; En ligne : chacun sur son téléphone, avec un code ; Animateur : une personne lit, les autres répondent, sans score). Toucher le mode déjà choisi ne le désélectionne plus.

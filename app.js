@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.16.1 (45)';
+  const APP_V = '0.16.2 (46)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -261,7 +261,8 @@ if (typeof document !== 'undefined') (function () {
   const stepper = (id, val, unit) => `<div class="stepper" data-id="${id}"><button class="st" data-d="-1">−</button><span><b id="${id}">${val}</b> ${unit}</span><button class="st" data-d="1">+</button></div>`;
 
   /* ---------- Accueil ---------- */
-  let cfgOpen = true, cfgAuto = true, mode = null;   // réglages ouverts par défaut si l'écran le permet, puis au choix de l'utilisateur            // mode : 'one' | 'online' | 'anim' — imposé avant de lancer, non mémorisé
+  let cfgOpen = true, cfgAuto = true, mode = 'one';   // réglages ouverts par défaut si l'écran le permet, puis au choix de l'utilisateur            // mode : 'one' | 'online' | 'anim' — imposé avant de lancer, non mémorisé
+  const MODE_DESC = { one: 'Vous jouez à tour de rôle en vous passant ce téléphone.', online: 'Chacun joue sur son téléphone : l’un crée la partie, les autres entrent son code.', anim: 'Une personne lit les questions à voix haute, les autres répondent. Sans score.' };
   const MODES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne'], ['anim', '🎤', 'Animateur']];
   const animPool = () => poolFor(store.prefs.subs).filter(q => store.prefs.animLvl !== 'easy' || q.lvl === 'facile');
   const CAT_SHORT = { sport: 'Sport', arts: 'Arts', divertissement: 'Culture pop', histoire: 'Histoire', geo: 'Géo', gastro: 'Gastro', science: 'Sciences', divers: 'Société' };
@@ -289,6 +290,7 @@ if (typeof document !== 'undefined') (function () {
 <i class="sp sp2"></i>
       <p class="mtitle">${mode ? 'Mode de jeu' : '👇 Choisis un mode de jeu'}</p>
       <div class="modes" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}"><i>${i}</i>${l}</button>`).join('')}</div>
+      ${mode ? `<p class="mdesc">${MODE_DESC[mode]}</p>` : ''}
 <i class="sp"></i>
       ${mode === 'one' ? `<section class="card ${store.slot.length > 3 ? 'many' : ''}">
         <div class="head"><h2>Joueurs <span class="small">${store.slot.some(id => /^(Joueur|Invité) \d+$/.test(store.people[id].name)) ? '· ✏️ = vos prénoms' : '· ordre de jeu'}</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
@@ -346,7 +348,7 @@ if (typeof document !== 'undefined') (function () {
       save(); home(true);
     };
     if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(true); };
-    $('#modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = mode === b.dataset.m ? null : b.dataset.m; home(true); };
+    $('#modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (mode === b.dataset.m) return; mode = b.dataset.m; home(true); };
     if ($('#alv')) $('#alv').onclick = e => { const b = e.target.closest('button'); if (!b) return; pf.animLvl = b.dataset.l; save(); home(true); };
     if ($('#hc')) $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(true); };
     if ($('#hi')) $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
