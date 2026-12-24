@@ -257,3 +257,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.15.5 (43) — Points visibles en mode animateur
 
 - Demande d'Apolline : l'écran de jeu et le bilan du mode animateur affichent de nouveau les points de chaque réponse (1 / 2 / 5, bombe −5), pour donner une idée de leur difficulté. Toujours pas de score ni de classement dans ce mode.
+
+## v0.16.0 (44) — 301 questions « années 90 »
+
+- Demande d'Apolline : des questions faciles ou normales pour des joueurs nés dans les années 1990, sur des connaissances récentes ou les programmes scolaires de leur époque.
+- Ajout de 301 questions (ids `<sous-catégorie>-nNN`, numérotées après les existantes) : 170 faciles, 131 normales, aucune difficile. Répartition : divertissement 182 (dessins animés, séries, films, musique, jeux vidéo, télé), science 27, divers 20, sport 17, histoire 15, gastronomie 15, géographie 13, arts 12.
+- Contrôles automatiques : 9 réponses par question, pas de réponse en double, bombe différente des réponses, similarité des intitulés avec la base (doublons retirés : Printemps arabes, gestes écologiques, numéros d'urgence, Roland-Garros, XV de France, pilotes de F1, événements 2000-2025, Europe des 15…). Questions rédigées de mémoire, non sourcées une à une (verified=false) : à corriger au fil des comptes rendus.
