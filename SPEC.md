@@ -263,3 +263,8 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Demande d'Apolline : des questions faciles ou normales pour des joueurs nés dans les années 1990, sur des connaissances récentes ou les programmes scolaires de leur époque.
 - Ajout de 301 questions (ids `<sous-catégorie>-nNN`, numérotées après les existantes) : 170 faciles, 131 normales, aucune difficile. Répartition : divertissement 182 (dessins animés, séries, films, musique, jeux vidéo, télé), science 27, divers 20, sport 17, histoire 15, gastronomie 15, géographie 13, arts 12.
 - Contrôles automatiques : 9 réponses par question, pas de réponse en double, bombe différente des réponses, similarité des intitulés avec la base (doublons retirés : Printemps arabes, gestes écologiques, numéros d'urgence, Roland-Garros, XV de France, pilotes de F1, événements 2000-2025, Europe des 15…). Questions rédigées de mémoire, non sourcées une à une (verified=false) : à corriger au fil des comptes rendus.
+
+## v0.16.1 (45) — Renommer les joueurs depuis l'accueil
+
+- Demande d'Apolline : rendre évident, pour un nouveau venu, où renommer les profils.
+- Mode 1 téléphone : bouton ✏️ à côté de chaque joueur. Il renomme le profil choisi ; sur un invité, il demande le prénom et l'enregistre comme profil. Tant qu'un nom par défaut (« Joueur N », « Invité N ») est en place, le titre de la carte affiche « ✏️ = vos prénoms ». Le renommage reste aussi possible dans 🗂️ Données.

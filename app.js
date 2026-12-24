@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.16.0 (44)';
+  const APP_V = '0.16.1 (45)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -291,8 +291,8 @@ if (typeof document !== 'undefined') (function () {
       <div class="modes" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}"><i>${i}</i>${l}</button>`).join('')}</div>
 <i class="sp"></i>
       ${mode === 'one' ? `<section class="card ${store.slot.length > 3 ? 'many' : ''}">
-        <div class="head"><h2>Joueurs <span class="small">· ordre de jeu</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
-        ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
+        <div class="head"><h2>Joueurs <span class="small">${store.slot.some(id => /^(Joueur|Invité) \d+$/.test(store.people[id].name)) ? '· ✏️ = vos prénoms' : '· ordre de jeu'}</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
+        ${store.slot.map((id, k) => `<div class="prow"><i class="dot ${COLORS[k]}"></i><select data-k="${k}">${saved().map(([sid, pp]) => `<option value="${sid}" ${id === sid ? 'selected' : ''}>${esc(pp.name)}</option>`).join('')}${store.people[id].guest ? `<option value="${id}" selected>👤 ${esc(store.people[id].name)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select><button class="ib ren" data-ren="${k}" aria-label="Renommer ${esc(store.people[id].name)}" title="Renommer">✏️</button>${k ? `<button class="ib" data-up="${k}" aria-label="Monter"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button>` : '<span class="ib0"></span>'}${store.slot.length > 2 ? `<button class="ib" data-rm="${k}" aria-label="Retirer">✕</button>` : ''}</div>`).join('')}
       </section>` : ''}
 <i class="sp"></i>
       <p class="mtitle row"><span>Choisis les catégories</span><span class="qcount">${mode === 'anim' ? apl : pool.length} / ${total} q.</span></p>
@@ -329,6 +329,7 @@ if (typeof document !== 'undefined') (function () {
       const j = store.slot.indexOf(id); if (j >= 0 && j !== k) store.slot[j] = store.slot[k];
       store.slot[k] = id; bindSlots(); home(true);
     });
+    $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[store.slot[+b.dataset.ren]], n = (prompt(pp.guest ? 'Prénom du joueur (il sera enregistré comme profil)' : 'Nouveau nom', pp.guest ? '' : pp.name) || '').trim().slice(0, 16); if (!n) return; pp.name = n; delete pp.guest; bindSlots(); home(true); });
     $$('[data-up]').forEach(b => b.onclick = () => { const k = +b.dataset.up; [store.slot[k - 1], store.slot[k]] = [store.slot[k], store.slot[k - 1]]; bindSlots(); home(true); });
     $$('[data-rm]').forEach(b => b.onclick = () => { store.slot.splice(+b.dataset.rm, 1); bindSlots(); home(true); });
     if ($('#addp')) $('#addp').onclick = () => { const free = saved().find(([id]) => !store.slot.includes(id)); store.slot.push(free ? free[0] : newGuest()); bindSlots(); home(true); };
