@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.17.0 (48)';
+  const APP_V = '0.17.1 (49)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -262,7 +262,7 @@ if (typeof document !== 'undefined') (function () {
 
   /* ---------- Accueil ---------- */
   let cfgOpen = true, cfgAuto = true, mode = 'one';   // réglages ouverts par défaut si l'écran le permet, puis au choix de l'utilisateur            // mode : 'one' | 'online' | 'anim' — imposé avant de lancer, non mémorisé
-  const MODE_DESC = { 'battle/one': '🏆 Compétition : chacun son tour, sur ce seul téléphone.', 'battle/online': '🏆 Compétition : chacun sur son téléphone ; celui qui répond voit ce qu’il a déjà trouvé.', 'libre/one': '🤝 Pour le plaisir, sans points : une personne lit les questions, les autres répondent.', 'libre/online': '🤝 Pour le plaisir : l’animateur coche sur son téléphone, les autres voient les réponses trouvées sur le leur.' };
+  const MODE_DESC = { 'battle/one': '🏆 Compétition : chacun son tour, sur ce seul téléphone.', 'battle/online': '🏆 Compétition : chacun sur son téléphone ; celui qui répond voit ce qu’il a déjà trouvé.', 'libre/one': '🤝 Pour le plaisir, sans points : une personne lit les questions, les autres répondent.', 'libre/online': '🤝 Pour le plaisir, sans points : l’animateur coche sur son téléphone, les autres voient les réponses trouvées.' };
   const MODES = [['battle', '⚔️', 'Battle'], ['libre', '🎤', 'Quiz libre']], WHERES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne']];
   let kind = 'battle', where = 'one';
   const setMode = () => { mode = kind === 'battle' ? where : 'anim'; };
