@@ -276,3 +276,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.16.3 (47) — Modes : compétition ou sans score
 
 - Demande d'Apolline : préciser que 1 téléphone et En ligne sont des compétitions. Phrases : « 🏆 Compétition : chacun son tour, sur ce seul téléphone. » ; « 🏆 Compétition : chacun sur son téléphone, l'un crée la partie, les autres entrent son code. » ; « 🤝 Sans score : une personne lit les questions à voix haute, les autres répondent. »
+
+## v0.17.0 (48) — Modes Battle et Quiz libre, chacun sur 1 téléphone ou en ligne
+
+- Demande d'Apolline : deux modes, « ⚔️ Battle » (compétition, ex-1 téléphone et En ligne) et « 🎤 Quiz libre » (ex-Animateur), puis un choix « 📱 1 téléphone / 🌐 En ligne ». Par défaut : Battle sur 1 téléphone. Une phrase sous le choix explique la combinaison.
+- Nouveau : Quiz libre en ligne. Le téléphone de l'animateur crée la partie (code de 4 lettres) et joue le mode animateur habituel ; les autres téléphones rejoignent avec le code et voient la question, le chrono et les réponses déjà trouvées (les autres restent floutées), puis la liste complète au bilan. Rien n'est compté sur les téléphones qui suivent ; un téléphone peut rejoindre en cours de partie. Fermer la partie (ou revenir à l'accueil) prévient les autres.
+- Écrans de moins de 600 px de haut : le titre « Mode de jeu » est masqué pour que l'accueil tienne sans défiler.

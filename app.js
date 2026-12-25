@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.16.3 (47)';
+  const APP_V = '0.17.0 (48)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -262,8 +262,10 @@ if (typeof document !== 'undefined') (function () {
 
   /* ---------- Accueil ---------- */
   let cfgOpen = true, cfgAuto = true, mode = 'one';   // réglages ouverts par défaut si l'écran le permet, puis au choix de l'utilisateur            // mode : 'one' | 'online' | 'anim' — imposé avant de lancer, non mémorisé
-  const MODE_DESC = { one: '🏆 Compétition : chacun son tour, sur ce seul téléphone.', online: '🏆 Compétition : chacun sur son téléphone, l’un crée la partie, les autres entrent son code.', anim: '🤝 Sans score : une personne lit les questions à voix haute, les autres répondent.' };
-  const MODES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne'], ['anim', '🎤', 'Animateur']];
+  const MODE_DESC = { 'battle/one': '🏆 Compétition : chacun son tour, sur ce seul téléphone.', 'battle/online': '🏆 Compétition : chacun sur son téléphone ; celui qui répond voit ce qu’il a déjà trouvé.', 'libre/one': '🤝 Pour le plaisir, sans points : une personne lit les questions, les autres répondent.', 'libre/online': '🤝 Pour le plaisir : l’animateur coche sur son téléphone, les autres voient les réponses trouvées sur le leur.' };
+  const MODES = [['battle', '⚔️', 'Battle'], ['libre', '🎤', 'Quiz libre']], WHERES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne']];
+  let kind = 'battle', where = 'one';
+  const setMode = () => { mode = kind === 'battle' ? where : 'anim'; };
   const animPool = () => poolFor(store.prefs.subs).filter(q => store.prefs.animLvl !== 'easy' || q.lvl === 'facile');
   const CAT_SHORT = { sport: 'Sport', arts: 'Arts', divertissement: 'Culture pop', histoire: 'Histoire', geo: 'Géo', gastro: 'Gastro', science: 'Sciences', divers: 'Société' };
   let homeGap = 0;                               // espace ajouté entre les sections de l'accueil, selon la place libre
@@ -280,6 +282,7 @@ if (typeof document !== 'undefined') (function () {
   }
   window.addEventListener('resize', fitHome);
   function home(stay = false) {
+    if ((window.LISTO || {}).animCast && window.LISTO.animStop) return window.LISTO.animStop();   // quiz libre en ligne : on ferme la partie, puis retour ici
     clearInterval(timer); keepAwake(false);
     const pf = store.prefs, pool = poolFor(pf.subs), total = DATA.questions.length - store.removed.length, need = store.slot.length * pf.n;
     const apl = mode === 'anim' ? animPool().length : 0, short = mode === 'one' && pool.length < need;
@@ -289,8 +292,9 @@ if (typeof document !== 'undefined') (function () {
       <header class="hero ${mode ? 'picked' : ''}"><div class="logo"><svg width="42" height="42" style="border-radius:18px;display:block" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#5b21b6"/></linearGradient></defs><rect width="512" height="512" fill="url(#lg)"/><circle cx="256" cy="280" r="136" fill="none" stroke="#ffffff33" stroke-width="30"/><circle cx="256" cy="280" r="136" fill="none" stroke="#14b8a6" stroke-width="30" stroke-linecap="round" stroke-dasharray="640 1000" transform="rotate(-90 256 280)"/><rect x="226" y="100" width="60" height="34" rx="10" fill="#fff"/><path d="M196 282l40 40 80-88" fill="none" stroke="#fff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></svg></div><div><h1>Listo !</h1><p class="sub">9 réponses à trouver. 1 bombe à éviter.</p></div></header>
 <i class="sp sp2"></i>
       <p class="mtitle">${mode ? 'Mode de jeu' : '👇 Choisis un mode de jeu'}</p>
-      <div class="modes" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${mode === k ? 'on' : ''}" aria-pressed="${mode === k}"><i>${i}</i>${l}</button>`).join('')}</div>
-      ${mode ? `<p class="mdesc">${MODE_DESC[mode]}</p>` : ''}
+      <div class="modes two" id="modes">${MODES.map(([k, i, l]) => `<button data-m="${k}" class="${kind === k ? 'on' : ''}" aria-pressed="${kind === k}"><i>${i}</i>${l}</button>`).join('')}</div>
+      <div class="seg wh" id="wh">${WHERES.map(([k, i, l]) => `<button data-w="${k}" class="${where === k ? 'on' : ''}" aria-pressed="${where === k}">${i} ${l}</button>`).join('')}</div>
+      <p class="mdesc">${MODE_DESC[kind + '/' + where]}</p>
 <i class="sp"></i>
       ${mode === 'one' ? `<section class="card ${store.slot.length > 3 ? 'many' : ''}">
         <div class="head"><h2>Joueurs <span class="small">${store.slot.some(id => /^(Joueur|Invité) \d+$/.test(store.people[id].name)) ? '· ✏️ = vos prénoms' : '· ordre de jeu'}</span></h2>${store.slot.length < MAXP ? '<button class="sm addp" id="addp">＋ Ajouter</button>' : `<span class="small">${MAXP}/${MAXP}</span>`}</div>
@@ -348,13 +352,14 @@ if (typeof document !== 'undefined') (function () {
       save(); home(true);
     };
     if ($('#subs')) $('#subs').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); const k = b.dataset.s; pf.subs = pf.subs.includes(k) ? pf.subs.filter(x => x !== k) : [...pf.subs, k]; save(); home(true); };
-    $('#modes').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (mode === b.dataset.m) return; mode = b.dataset.m; home(true); };
+    $('#modes').onclick = e => { const b = e.target.closest('button'); if (!b || kind === b.dataset.m) return; kind = b.dataset.m; setMode(); home(true); };
+    $('#wh').onclick = e => { const b = e.target.closest('button'); if (!b || where === b.dataset.w) return; where = b.dataset.w; setMode(); home(true); };
     if ($('#alv')) $('#alv').onclick = e => { const b = e.target.closest('button'); if (!b) return; pf.animLvl = b.dataset.l; save(); home(true); };
     if ($('#hc')) $('#hc').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.hcap = b.dataset.h; save(); home(true); };
     if ($('#hi')) $('#hi').onclick = () => { $('#hinfo').hidden = !$('#hinfo').hidden; };
     if ($('#es')) $('#es').onclick = e => { const b = e.target.closest('button'); if (!b) return; readNames(); pf.endSnd = b.dataset.e; save(); SFX.zero(); home(true); };
     $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(true); };
-    $('#go').onclick = () => { if (!ok) return; readNames(); audio(); if (mode === 'one') startRound(); else if (mode === 'online') window.LISTO.online(); else animStart(); };
+    $('#go').onclick = () => { if (!ok) return; readNames(); audio(); if (mode === 'one') startRound(); else if (mode === 'online') window.LISTO.online(); else if (where === 'online') window.LISTO.online('anim'); else animStart(); };
     $('#st').onclick = () => { readNames(); stats(); };
     $('#dt').onclick = () => { readNames(); data(); };
   }
@@ -608,7 +613,8 @@ if (typeof document !== 'undefined') (function () {
     const min = Math.min(...pk.map(q => store.seen[q.id] || 0)), cand = pk.filter(q => (store.seen[q.id] || 0) === min);
     A.q = cand[Math.floor(Math.random() * cand.length)]; A.cycle.push(A.q.cat); A.done.add(A.q.id); A.n++; animIntro();
   }
-  const animDots = () => `<p class="small center anum">🎤 Question ${A.n}${A.results.length ? ` · ${A.results.reduce((s, r) => s + r.found, 0)} réponses trouvées jusqu'ici` : ''}</p>`;
+  const cast = st => { const L = window.LISTO; if (L.animCast) L.animCast(Object.assign({ n: A.n }, st)); };
+  const animDots = () => `${window.LISTO.animCast && window.LISTO.animTag ? window.LISTO.animTag() : ''}<p class="small center anum">🎤 Question ${A.n}${A.results.length ? ` · ${A.results.reduce((s, r) => s + r.found, 0)} réponses trouvées jusqu'ici` : ''}</p>`;
   function animIntro() {
     const q = A.q;
     view(`${animDots()}<section class="card turncard p0">
@@ -617,6 +623,7 @@ if (typeof document !== 'undefined') (function () {
         <button class="cta big" id="aplay">▶ Lancer le chrono · ${store.prefs.seconds} s</button>
         <button class="ghost sm" id="askip">Passer cette question</button>
       </section><button class="ghost" id="aq">🏁 Terminer la partie</button>`, 'intro');
+    cast({ ph: 'intro', cat: catLabel(q), q: q.q });
     $('#aplay').onclick = animPlay;
     $('#askip').onclick = () => { A.n--; animNext(); };
     $('#aq').onclick = () => { if (confirm('Terminer la partie ?')) animEnd(); };
@@ -632,12 +639,17 @@ if (typeof document !== 'undefined') (function () {
         <div class="playfoot"><span class="live"><b id="cnt">0</b> / 9 trouvées</span><button id="fin" class="sec">Terminer</button></div>
       </section>`, 'play');
     keepAwake(true);
-    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(false); animRecord(q, items, hit); };
+    let over = false;
+    const send = () => cast({ ph: 'play', cat: catLabel(q), q: q.q, left: Math.max(0, end - Date.now()), secs, over, cnt: cnt(),
+      slots: items.map((it, i) => it.bomb ? null : hit.has(i) ? { t: it.t, p: it.p, hit: 1 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean),
+      boom: items.some((it, i) => it.bomb && hit.has(i)) ? items.find(it => it.bomb).t : null });
+    send();
+    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(!!window.LISTO.animCast); animRecord(q, items, hit); };
     $('#list').onclick = e => {
       const b = e.target.closest('.ans'); if (!b || done) return; const i = +b.dataset.i, it = items[i], on = !hit.has(i);
       on ? hit.add(i) : hit.delete(i); b.classList.toggle('hit', on); $('#cnt').textContent = cnt();
       if (on) { if (it.bomb) { SFX.bomb(); buzz([80, 40, 80]); $app.classList.remove('shake'); void $app.offsetWidth; $app.classList.add('shake'); } else { floatText(b, '✔', false); SFX.hit(it.p); buzz(15); } }
-      if (cnt() === 9) setTimeout(finish, 400);
+      send(); if (cnt() === 9) setTimeout(finish, 400);
     };
     $('#fin').onclick = finish;
     let lastSec = secs;
@@ -645,7 +657,7 @@ if (typeof document !== 'undefined') (function () {
       const left = Math.max(0, end - Date.now()), sec = Math.ceil(left / 1000);
       $('#tm').textContent = sec; $('#rg').style.strokeDashoffset = C * (1 - left / (secs * 1000));
       if (sec !== lastSec) { lastSec = sec; if (sec <= 10) $('.ring').classList.add('hot'); if (sec === 0) SFX.zero(); else if (sec <= 3) { SFX.last(); pulse(); } else if (sec <= 10) SFX.tick(); }
-      if (left <= 0) { clearInterval(timer); timeUp('#fin'); }
+      if (left <= 0) { clearInterval(timer); timeUp('#fin'); over = true; send(); }
     }, 100);
   }
   function animRecord(q, items, hit) {
@@ -671,6 +683,7 @@ if (typeof document !== 'undefined') (function () {
         </details>
       </section>
       <button class="cta" id="nx">Question suivante →</button><button class="ghost" id="aq">🏁 Terminer la partie</button>`, 'review');
+    cast({ ph: 'review', q: q.q, cat: catLabel(q), found, boom, note: q.note || '', items: items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: hit.has(i) })) });
     $('#arate').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = store.ratings[q.id] = store.ratings[q.id] || {}; r._anim === b.dataset.v ? delete r._anim : r._anim = b.dataset.v; save(); fb(q.id, ANIM_BY, { rate: r._anim || '' }); markRate($('#arate'), r._anim); };
     bindReportForm(r => { saveReport(q, r, null, ANIM_BY); items[items.length - 1].t = bombOf(q); bombRefresh(q); });
     $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(q.id); save(); removedBtn(); } };
@@ -690,7 +703,8 @@ if (typeof document !== 'undefined') (function () {
         ${R.length ? `<table>${R.map(r => `<tr><td>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.found}/9${r.boom ? ' 💣' : ''}</td><td class="small">${rl[(store.ratings[r.q.id] || {})._anim] || ''}</td></tr>`).join('')}</table>` : ''}
       </section>
       ${R.length ? feedbackCard(animFb().n, 'rcopy') : ''}
-      <button class="cta" id="again">🔁 Nouvelle partie animateur</button><button class="ghost" id="hm">Accueil</button>`, 'end');
+      ${window.LISTO.animTag && window.LISTO.animCast ? window.LISTO.animTag() : ''}<button class="cta" id="again">🔁 Nouvelle partie</button><button class="ghost" id="hm">Accueil</button>`, 'end');
+    cast({ ph: 'end', count: R.length, tot });
     if ($('#rcopy')) $('#rcopy').onclick = () => copyText(animFb().text);
     $('#again').onclick = () => { audio(); animStart(); }; $('#hm').onclick = () => home();
   }
@@ -783,5 +797,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { timeUp, fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { timeUp, fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, animStart, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

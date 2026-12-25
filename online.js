@@ -17,11 +17,14 @@
   const gen = () => Array.from({ length: 4 }, () => LETTERS[Math.floor(Math.random() * LETTERS.length)]).join('');
   const stopTick = () => { clearInterval(tick); tick = null; };
   function leave() { stopTick(); if (O && O.timer) clearInterval(O.timer);
+    if (O && O.kind === 'anim' && O.role === 'host') { for (const c of Object.values(O.conns)) { try { c.send({ t: 'state', s: { kind: 'anim', ph: 'closed', code: O.code } }); } catch { } } }
+    L.animCast = null;
     if (O && O.role === 'host') { for (const id of Object.keys(store.people)) if (store.people[id].remote) delete store.people[id]; store.slot = store.slot.filter(id => store.people[id]); L.bindSlots(); } try { peer && peer.destroy(); } catch { } peer = null; O = null; L.keepAwake(false); L.home(); }
 
   /* ---------- Écran d'entrée ---------- */
-  function menu(msg = '') {
+  function menu(msg = '', kind = 'battle') {
     stopTick();
+    if (kind === 'anim') return animMenu(msg);
     L.view(`<h1>🌐 Partie en ligne</h1>
       <p class="sub">Chacun joue sur son téléphone, dans la même pièce. Celui qui répond voit sa liste floutée ; le joueur suivant valide ce qu'il dit. Il faut du réseau sur tous les téléphones.</p>
       ${msg ? `<div class="warnbox">${esc(msg)}</div>` : ''}
@@ -194,7 +197,7 @@
           else if (d && d.t === 'res') { const q = L.data().questions.find(x => x.id === d.qid); if (!q || typeof d.raw !== 'number') return;
             L.learn(q, d.raw); const pid = localStorage.getItem('listo-mypid'); if (d.mine && pid && store.people[pid]) L.credit(pid, q, d.raw); L.bindSlots(); }
         });
-        c.on('close', () => { if (O && O.role === 'guest') lost(); });
+        c.on('close', () => { if (O && O.role === 'guest' && !(O.s && O.s.ph === 'closed')) lost(); });
       });
       peer.on('error', e => { clearTimeout(timeout); if (!O || O.role !== 'guest') return; if (e.type === 'peer-unavailable') menu('Partie ' + code + ' introuvable : vérifie le code, et que le téléphone qui l’a créée a l’appli ouverte au premier plan (s’il est passé en veille ou sur une autre appli, recrée la partie). [diag : code]'); else if (O.s) lost(); else menu(failMsg(e)); });
     }).catch(e => menu(failMsg(e)));
@@ -217,6 +220,7 @@
 
   function render(s) {
     if (!s) return;
+    if (s.kind === 'anim') { const k = 'anim:' + s.ph + ':' + (s.n || 0), st = k === lastKey; lastKey = k; return animView(s, st); }
     const key = s.phase + ':' + (s.i ?? '');
     const stay = key === lastKey; lastKey = key;
     // son de fin du temps : joué dès que l'hôte clôt le tour au chrono (le compte à rebours local peut ne pas atteindre 0 avant)
@@ -237,7 +241,7 @@
     const UP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
     const ready = s.devices.filter(d => d.name).length;
     L.view(`${tag(s)}<h1>🌐 Salon</h1>
-      <section class="card center"><p class="small">Code de la partie, à taper sur les autres téléphones (Accueil › 🌐 › Rejoindre)</p><div class="bigcode">${esc(s.code)}</div></section>
+      <section class="card center"><p class="small">Code de la partie, à taper sur les autres téléphones (Accueil › ⚔️ Battle › 🌐 En ligne › Lancer › Rejoindre)</p><div class="bigcode">${esc(s.code)}</div></section>
       <section class="card"><h2>Mon profil</h2>${s.isHost ? '' : '<p class="small">Tes profils de ce téléphone : tes résultats y seront enregistrés après chaque question.</p>'}
         <select id="opick"><option value="" ${s.me ? '' : 'selected'} disabled>— choisis ton profil —</option>${picks}${s.myGuest ? `<option value="${s.me}" selected>👤 ${esc(s.myGuest)} (non enregistré)</option>` : ''}<option value="__guest">👤 Nouvel invité (non enregistré)</option><option value="+">＋ Nouveau profil…</option></select></section>
       <section class="card"><div class="head"><h2>Joueurs</h2><span class="small">dans l'ordre de jeu</span></div>
@@ -334,5 +338,83 @@
     $('#oq').onclick = () => { if (!s.isHost || confirm('Fermer la partie pour tout le monde ?')) leave(); };
   }
 
-  L.online = () => menu();
+  /* =================== QUIZ LIBRE EN LIGNE ===================
+     L'hôte est l'animateur : il joue le mode animateur habituel (app.js) qui lui envoie chaque étape via L.animCast ;
+     les autres téléphones voient la question, le chrono et les réponses trouvées (les autres restent floutées). */
+  function animMenu(msg) {
+    L.view(`<h1>🎤 Quiz libre en ligne</h1>
+      <p class="sub">Une personne anime sur son téléphone : elle lit les questions et coche les réponses dites. Les autres suivent sur leur téléphone les réponses déjà trouvées. Il faut du réseau sur tous les téléphones.</p>
+      ${msg ? `<div class="warnbox">${esc(msg)}</div>` : ''}
+      <section class="card"><h2>Animer</h2>
+        <p class="small">Ce téléphone affiche toutes les réponses : il doit rester allumé, l'appli ouverte, jusqu'à la fin. La partie utilise les réglages de l'accueil (catégories, chrono, niveau).</p>
+        <button class="cta" id="oc">Créer la partie (je suis l'animateur)</button></section>
+      <section class="card"><h2>Rejoindre</h2>
+        <div class="row"><input type="text" id="ocode" maxlength="4" placeholder="Code (4 lettres)" autocomplete="off" style="text-transform:uppercase"><button class="cta" id="oj" style="flex:0 0 auto;width:auto">Rejoindre</button></div></section>
+      <button class="ghost" id="hm">Retour</button>`, 'online');
+    $('#oc').onclick = () => animHost();
+    $('#oj').onclick = () => { const c = $('#ocode').value.trim().toUpperCase(); if (c.length === 4) join(c); };
+    $('#hm').onclick = () => { leave(); };
+  }
+  const nConn = () => O ? Object.keys(O.conns).length : 0;
+  const connTxt = () => { const n = nConn(); return n ? `${n} téléphone${n > 1 ? 's' : ''} connecté${n > 1 ? 's' : ''}` : 'aucun téléphone connecté'; };
+  const animState = () => Object.assign({ kind: 'anim', code: O.code }, O.as);
+  function animPush() { if (!O || O.kind !== 'anim') return; const st = animState(); for (const c of Object.values(O.conns)) { try { c.send({ t: 'state', s: st }); } catch { } }
+    const tg = document.getElementById('atag'); if (tg) tg.textContent = `🌐 ${O.code} · ${connTxt()}`; if (O.as.ph === 'lobby') animLobby(); }
+  function animHost() {
+    wait('Création de la partie…');
+    loadLib().then(() => {
+      const code = gen();
+      peer = new Peer(PREFIX + code, peerOpts());
+      O = { role: 'host', kind: 'anim', code, conns: {}, as: { ph: 'lobby' } };
+      peer.on('open', () => { L.keepAwake(true); animPush(); });
+      peer.on('error', e => { if (e.type === 'unavailable-id') { try { peer.destroy(); } catch { } animHost(); } else if (O && O.as.ph === 'lobby' && !nConn() && e.type !== 'peer-unavailable') animMenu(failMsg(e)); });
+      peer.on('disconnected', () => { try { peer.reconnect(); } catch { } });
+      peer.on('connection', c => {
+        c.on('data', d => { if (d && d.t === 'hello' && d.cid) { O.conns[d.cid] = c; c.cid = d.cid; animPush(); } });
+        c.on('close', () => { if (c.cid && O && O.conns[c.cid] === c) { delete O.conns[c.cid]; animPush(); } });
+      });
+    }).catch(e => animMenu(failMsg(e)));
+  }
+  function animLobby() {
+    L.view(`<div class="otag" id="atag">🌐 ${esc(O.code)} · ${connTxt()}</div><h1>🎤 Salon</h1>
+      <section class="card center"><p class="small">Code de la partie, à taper sur les autres téléphones (Accueil › 🎤 Quiz libre › 🌐 En ligne › Lancer › Rejoindre)</p><div class="bigcode">${esc(O.code)}</div>
+        <p>${connTxt()}</p></section>
+      <button class="cta" id="ogo">▶ Lancer le quiz</button>
+      <button class="ghost" id="oq">Fermer la partie</button>`, 'online lobby', true);
+    $('#ogo').onclick = () => { L.audio(); L.animCast = st => { O.as = st; animPush(); }; L.animStart(); };
+    $('#oq').onclick = leave;
+  }
+  L.animTag = () => O && O.kind === 'anim' ? `<div class="otag" id="atag">🌐 ${esc(O.code)} · ${connTxt()}</div>` : '';
+  L.animStop = () => leave();
+
+  // Téléphone qui suit (invité)
+  function animView(s, stay) {
+    const tg = `<div class="otag">🌐 ${esc(s.code)} · 🎤 Quiz libre</div>`, head = s.n ? `<p class="small center anum">🎤 Question ${s.n}</p>` : '';
+    if (s.ph !== 'play') { stopTick(); lastSec = null; }
+    if (s.ph === 'lobby') { L.view(`${tg}<h1>🎤 Quiz libre</h1><section class="card center"><p>Connecté à la partie <b>${esc(s.code)}</b>.</p><p class="small">En attente du lancement par l'animateur…</p></section><button class="ghost" id="oq">Quitter</button>`, 'online lobby', stay); }
+    else if (s.ph === 'intro') { L.view(`${tg}${head}<section class="card turncard p0"><div class="cat">${s.cat}</div><p class="q">${esc(s.q)}</p><p class="small center">L'animateur lit la question et lance le chrono.</p></section><button class="ghost" id="oq">Quitter</button>`, 'online intro', stay); }
+    else if (s.ph === 'play') {
+      const R = 52, CIRC = 2 * Math.PI * R; localEnd = Date.now() + s.left;
+      const list = `<div class="list">${s.slots.map(it => it.hit ? `<div class="ans hit"><span>✔ ${esc(it.t)}</span><b>${it.p}</b></div>` : `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}${s.boom ? `<div class="ans hit bomb"><span>💣 ${esc(s.boom)}</span><b>−5</b></div>` : ''}</div>`;
+      L.view(`${tg}${head}<section class="card playcard">
+        <div class="playhead"><div class="ring ${s.over ? 'over' : s.left <= 10000 ? 'hot' : ''}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><b id="tm">${s.over ? '⏰' : Math.ceil(s.left / 1000)}</b></div>
+          <div class="pq"><div class="cat">🎤 ${s.cat}</div><p class="q sm">${esc(s.q)}</p></div></div>
+        <p class="small center ${s.over ? 'tup' : ''}">${s.over ? '⏰ Temps écoulé : l’animateur coche encore ce qui a été dit à temps.' : 'Dites vos réponses à voix haute : celles trouvées apparaissent ici.'}</p>${list}
+        <div class="playfoot"><span class="live"><b>${s.cnt}</b> / 9 trouvées</span></div></section>`, 'online play', stay);
+      if (!tick) tick = setInterval(() => {
+        const left = Math.max(0, localEnd - Date.now()), sec = Math.ceil(left / 1000), tm = $('#tm'), rg = $('#rg'); if (!tm || tm.textContent === '⏰') return;
+        tm.textContent = sec; rg.style.strokeDashoffset = CIRC * (1 - left / ((s.secs || 60) * 1000));
+        if (sec !== lastSec) { lastSec = sec; const ring = $('.ring'); if (sec <= 10 && ring) ring.classList.add('hot'); }
+      }, 100);
+    }
+    else if (s.ph === 'review') { L.view(`${tg}${head}<section class="card"><div class="verdict ${s.found >= 6 ? 'good' : s.found <= 2 ? 'bad' : ''}"><big>${s.found}/9</big><span>réponses trouvées par le groupe${s.boom ? ' · 💣 bombe dite' : ''}</span></div>
+        <p class="small center">${esc(s.q)}</p>
+        <div class="list">${s.items.map(it => `<div class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        ${L.noteHtml(s.note)}<p class="small center">L'animateur passe à la question suivante.</p></section><button class="ghost" id="oq">Quitter</button>`, 'online review', stay); }
+    else if (s.ph === 'end') { L.view(`${tg}<div class="trophy">🎤</div><h1 class="center">Partie terminée</h1><section class="card center"><p>${s.count} question${s.count > 1 ? 's' : ''} · ${s.tot} réponse${s.tot > 1 ? 's' : ''} trouvée${s.tot > 1 ? 's' : ''} au total</p><p class="small">L'animateur peut relancer une partie : restez connectés.</p></section><button class="ghost" id="oq">Quitter</button>`, 'online end', stay); }
+    else if (s.ph === 'closed') { try { peer && peer.destroy(); } catch { } L.view(`<h1>🎤 Partie fermée</h1><section class="card"><p>L'animateur a fermé la partie ${esc(s.code)}.</p></section><button class="cta" id="oq">Accueil</button>`, 'online', false); }
+    const q = $('#oq'); if (q) q.onclick = leave;
+  }
+
+  L.online = k => menu('', k);
 })();
