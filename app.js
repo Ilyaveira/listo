@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.17.1 (49)';
+  const APP_V = '0.17.2 (50)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -733,7 +733,12 @@ if (typeof document !== 'undefined') (function () {
     view(`<h1>📊 Stats</h1><p class="sub">Réussite = points bruts / points possibles (· nb de questions). Étoiles = niveau des questions que le jeu choisit pour chacun dans ce thème (adaptation : ${ADAPT_LABEL[lvl]}). Les sous-catégories apparaissent une fois jouées.</p>
       <section class="card"><div class="chips" id="ssel">${all.map(id => `<button class="chip ${cols.includes(id) ? 'on' : ''}" data-id="${id}">${esc(store.people[id].name)}</button>`).join('')}</div>
         <div class="hscroll"><table class="stats"><tr><th></th>${cols.map(id => `<th><span class="who ${col(id)}">${esc(store.people[id].name)}</span></th>`).join('')}</tr>${rows}</table></div></section>
+      <section class="card"><h2>Profils enregistrés</h2>
+        ${saved().map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
+        <p class="small">Un profil en jeu (choisi à l'accueil) ne peut pas être supprimé. Pour ajouter un profil : « ＋ Nouveau profil… » dans la liste des joueurs de l'accueil (ou ✏️ pour renommer depuis l'accueil). L'invité n'est pas enregistré : il repart de zéro à chaque fois qu'on le choisit.</p></section>
       <button class="cta" id="hm">Retour</button>`, 'stats', stay);
+    $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[b.dataset.ren], n = (prompt('Nouveau nom', pp.name) || '').trim().slice(0, 16); if (n) { pp.name = n; bindSlots(); stats(true); } });
+    $$('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (confirm(`Supprimer ${store.people[id].name} et tout son profil ?`)) { delete store.people[id]; Object.values(store.ratings).forEach(r => delete r[id]); bindSlots(); stats(true); } });
     $('#ssel').onclick = e => { const b = e.target.closest('button'); if (!b) return; const id = b.dataset.id; statSel = cols.includes(id) ? cols.filter(x => x !== id) : [...cols, id]; if (!statSel.length) statSel = [id]; stats(true); };
     $('#hm').onclick = home;
   }
@@ -756,9 +761,6 @@ if (typeof document !== 'undefined') (function () {
         ${sentN ? `<button class="ghost sm" id="rall">Recopier tout l’historique (${sentN} déjà envoyés)</button>` : ''}
         ${bombs ? `<p class="small">${bombs} bombe${bombs > 1 ? 's' : ''} remplacée${bombs > 1 ? 's' : ''} sur ce téléphone. <button class="ghost sm" id="rclr">Annuler les remplacements</button></p>` : ''}
       </section>
-      <section class="card"><h2>Profils enregistrés</h2>
-        ${saved().map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
-        <p class="small">Un profil en jeu (choisi à l'accueil) ne peut pas être supprimé. Pour ajouter un profil : « ＋ Nouveau profil… » dans la liste des joueurs de l'accueil. L'invité n'est pas enregistré : il repart de zéro à chaque fois qu'on le choisit.</p></section>
       <section class="card">
         <button class="cta" id="ex">Sauvegarder tout (profils, stats, notes, corrections)</button>
         <button class="sec" id="im">Restaurer une sauvegarde</button><input type="file" id="imf" accept="application/json,.json" hidden>
@@ -772,8 +774,6 @@ if (typeof document !== 'undefined') (function () {
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'listo-sauvegarde-' + new Date().toISOString().slice(0, 10) + '.json'; a.click();
     };
     if (navigator.storage && navigator.storage.persisted) navigator.storage.persisted().then(ok => { const e = $('#pst'); if (e) e.textContent = ok ? '🔒 Stockage protégé : le navigateur ne l’effacera pas pour faire de la place.' : '⚠️ Stockage non protégé : pensez à sauvegarder de temps en temps.'; });
-    $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[b.dataset.ren], n = (prompt('Nouveau nom', pp.name) || '').trim().slice(0, 16); if (n) { pp.name = n; bindSlots(); data(); } });
-    $$('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (confirm(`Supprimer ${store.people[id].name} et tout son profil ?`)) { delete store.people[id]; Object.values(store.ratings).forEach(r => delete r[id]); bindSlots(); data(); } });
     if ($('#rcp')) $('#rcp').onclick = () => copyText(feedbackText('Retours Listo', unsent));
     if ($('#rsent')) $('#rsent').onclick = () => { if (confirm('Marquer ces retours comme envoyés à Claude ?')) { unsent.forEach(e => e.sent = true); save(); data(); } };
     if ($('#rall')) $('#rall').onclick = () => copyText(feedbackText('Retours Listo (historique complet)', all));

@@ -266,3 +266,4 @@ details.cfg[open] summary{margin-bottom:4px}
 @media (max-height:600px){.seg.wh{margin:0 0 3px;padding:2px}.seg.wh button{padding:3px 4px;font-size:12px}.mdesc{font-size:11px;line-height:1.15;margin:-1px 0 3px}.modes{margin-bottom:4px}}
 @media (max-height:600px){.home .mtitle:not(.row){display:none}}
 @media (max-height:600px){.seg.wh{margin-bottom:2px}.mdesc{margin-bottom:2px}}
+.setting > span:has(> [data-ren]){white-space:nowrap;flex:0 0 auto}

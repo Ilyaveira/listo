@@ -286,3 +286,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.17.1 (49) — « sans points » aussi pour Quiz libre en ligne
 
 - Phrase : « 🤝 Pour le plaisir, sans points : l’animateur coche sur son téléphone, les autres voient les réponses trouvées. »
+
+## v0.17.2 (50) — Profils dans l'onglet Stats
+
+- Demande d'Apolline : la carte « Profils enregistrés » (renommer, supprimer) passe de 🗂️ Données à 📊 Stats, sous le tableau. La remise à zéro du niveau et les sauvegardes restent dans Données.
