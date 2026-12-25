@@ -290,3 +290,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.17.2 (50) — Profils dans l'onglet Stats
 
 - Demande d'Apolline : la carte « Profils enregistrés » (renommer, supprimer) passe de 🗂️ Données à 📊 Stats, sous le tableau. La remise à zéro du niveau et les sauvegardes restent dans Données.
+
+## v0.17.3 (51) — Profils en haut de Stats
+
+- Demande d'Apolline : la carte « Profils enregistrés » passe en haut de l'onglet 📊 Stats, au-dessus du tableau des statistiques.

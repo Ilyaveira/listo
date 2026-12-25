@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.17.2 (50)';
+  const APP_V = '0.17.3 (51)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -730,12 +730,13 @@ if (typeof document !== 'undefined') (function () {
         .map(([s, v]) => `<tr class="srow"><td>› ${esc(v[0])}</td>${cols.map(id => cell(id, store.people[id].subStats[c + '/' + s], { cat: c, sub: s })).join('')}</tr>`).join('');
       return head + subs;
     }).join('');
-    view(`<h1>📊 Stats</h1><p class="sub">Réussite = points bruts / points possibles (· nb de questions). Étoiles = niveau des questions que le jeu choisit pour chacun dans ce thème (adaptation : ${ADAPT_LABEL[lvl]}). Les sous-catégories apparaissent une fois jouées.</p>
-      <section class="card"><div class="chips" id="ssel">${all.map(id => `<button class="chip ${cols.includes(id) ? 'on' : ''}" data-id="${id}">${esc(store.people[id].name)}</button>`).join('')}</div>
-        <div class="hscroll"><table class="stats"><tr><th></th>${cols.map(id => `<th><span class="who ${col(id)}">${esc(store.people[id].name)}</span></th>`).join('')}</tr>${rows}</table></div></section>
+    view(`<h1>📊 Stats</h1>
       <section class="card"><h2>Profils enregistrés</h2>
         ${saved().map(([id, pp]) => `<div class="setting"><span>${esc(pp.name)} <span class="mut small">· ${((pp.prof || {}).all || {}).n || 0} questions</span></span><span><button class="sec sm" data-ren="${id}">Renommer</button> <button class="danger sm" data-del="${id}" ${store.slot.includes(id) ? 'disabled' : ''}>Supprimer</button></span></div>`).join('')}
         <p class="small">Un profil en jeu (choisi à l'accueil) ne peut pas être supprimé. Pour ajouter un profil : « ＋ Nouveau profil… » dans la liste des joueurs de l'accueil (ou ✏️ pour renommer depuis l'accueil). L'invité n'est pas enregistré : il repart de zéro à chaque fois qu'on le choisit.</p></section>
+      <p class="sub">Réussite = points bruts / points possibles (· nb de questions). Étoiles = niveau des questions que le jeu choisit pour chacun dans ce thème (adaptation : ${ADAPT_LABEL[lvl]}). Les sous-catégories apparaissent une fois jouées.</p>
+      <section class="card"><div class="chips" id="ssel">${all.map(id => `<button class="chip ${cols.includes(id) ? 'on' : ''}" data-id="${id}">${esc(store.people[id].name)}</button>`).join('')}</div>
+        <div class="hscroll"><table class="stats"><tr><th></th>${cols.map(id => `<th><span class="who ${col(id)}">${esc(store.people[id].name)}</span></th>`).join('')}</tr>${rows}</table></div></section>
       <button class="cta" id="hm">Retour</button>`, 'stats', stay);
     $$('[data-ren]').forEach(b => b.onclick = () => { const pp = store.people[b.dataset.ren], n = (prompt('Nouveau nom', pp.name) || '').trim().slice(0, 16); if (n) { pp.name = n; bindSlots(); stats(true); } });
     $$('[data-del]').forEach(b => b.onclick = () => { const id = b.dataset.del; if (confirm(`Supprimer ${store.people[id].name} et tout son profil ?`)) { delete store.people[id]; Object.values(store.ratings).forEach(r => delete r[id]); bindSlots(); stats(true); } });
