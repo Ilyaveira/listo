@@ -1256,7 +1256,7 @@
    "source": null,
    "note": "Valides non prévus : Aude, Hérault, Orne, Vire, Canche, Authie, Aa, Rance, Blavet, Odet, Aulne, Sèvre niortaise, Têt, Argens… La Dordogne est un cas limite (se jette dans la Gironde).",
    "sub": "relief",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "geo-g004",
@@ -1308,7 +1308,7 @@
    "source": null,
    "note": "Valides non prévus : Belgrade, Bratislava, Beyrouth, Bamako, Bangui, Brazzaville, Bichkek, Bissau, Bagdad, Bridgetown, Belmopan, Bandar Seri Begawan. Berne (« ville fédérale ») à accepter.",
    "sub": "pays",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "geo-g005",
@@ -1568,7 +1568,7 @@
    "source": null,
    "note": "Valides non prévus : Loire, Allier, Haute-Loire. Métropole de Lyon (collectivité) à accepter avec le Rhône.",
    "sub": "france",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "geo-g010",
@@ -1724,7 +1724,7 @@
    "source": null,
    "note": "Abidjan est la capitale économique ; capitale officielle de la Côte d'Ivoire : Yamoussoukro. Nombreux valides non prévus (Bamako, Niamey, Tripoli, Kigali, Libreville, Yaoundé…).",
    "sub": "pays",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "geo-g013",
@@ -1828,7 +1828,7 @@
    "source": null,
    "note": "Valides non prévus : Smart (origine germano-suisse, à accepter), Borgward, NSU, DKW, Horch. Škoda (tchèque) et Seat (espagnole) appartiennent au groupe Volkswagen.",
    "sub": "transports",
-   "lvl": "dure"
+   "lvl": "moyenne"
   },
   {
    "id": "geo-g015",
@@ -1932,7 +1932,7 @@
    "source": null,
    "note": "Valides non prévus : Somalie, Kiribati, Sao Tomé-et-Principe. Maldives : cas limite (eaux territoriales). Le Cameroun est entièrement au nord de l'équateur.",
    "sub": "pays",
-   "lvl": "moyenne"
+   "lvl": "dure"
   },
   {
    "id": "geo-g017",
@@ -2818,7 +2818,7 @@
    "source": null,
    "note": "Valides non prévus : Jean sans Terre, Henri V, Richard III, Marie Ire (Tudor), Jacques Ier, Charles Ier, Anne, George III, Édouard VII, George V… Philip était prince consort, jamais roi.",
    "sub": "pol-int",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "hist-g009",
@@ -2924,7 +2924,7 @@
    "note": "Valides non prévus : Rousseau, Pierre Curie, André Malraux, Jean Monnet, René Cassin, Missak et Mélinée Manouchian, Maurice Genevoix, Germaine Tillion, Geneviève de Gaulle-Anthonioz, Félix Éboué, Condorcet, Monge, Lazare Carnot. Joséphine Baker : cénotaphe seulement (inhumée à Monaco). De Gaulle repose à Colombey-les-Deux-Églises.",
    "sub": "pol-fr",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "hist-g011",
@@ -2976,7 +2976,7 @@
    "source": null,
    "note": "Valides non prévus : Côte d'Ivoire, Burkina Faso, Bénin, Tchad, Gabon, Congo (Brazzaville), Centrafrique, Djibouti, Comores. Cameroun et Togo : mandats de la SDN puis tutelle ONU, à l'appréciation. La RDC était une colonie belge.",
    "sub": "xxe",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "hist-g012",
@@ -3500,7 +3500,7 @@
    "source": null,
    "note": "Valide non prévu : Luxembourg (grand-duché). Andorre (coprincipauté) et Vatican (monarchie élective) : à l'appréciation. La Grèce est une république depuis 1973-1974.",
    "sub": "pol-int",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "hist-g022",
@@ -3604,7 +3604,7 @@
    "source": null,
    "note": "Valides non prévus : Marie-Thérèse d'Autriche, Claude de France, Éléonore d'Autriche, Marie Stuart, Isabeau de Bavière, Marguerite de Provence, Marie-Amélie (reine des Français). Joséphine fut impératrice, pas reine de France.",
    "sub": "ancien-regime",
-   "lvl": "moyenne"
+   "lvl": "dure"
   },
   {
    "id": "hist-g024",
@@ -3656,7 +3656,7 @@
    "source": null,
    "note": "Nombreux valides non prévus : Argentine, Brésil, Finlande, Islande, Norvège, Danemark, Irlande, Philippines, Sri Lanka, Bangladesh, Libéria, Mexique (2024), Pérou, Turquie… Aucune femme n'a été présidente des États-Unis.",
    "sub": "pol-int",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "hist-g025",
@@ -3812,7 +3812,7 @@
    "source": null,
    "note": "Valides non prévus : Reims, Nice, Lens, Auxerre, Strasbourg, Sochaux, Sète, Roubaix-Tourcoing, Racing Paris, Olympique lillois. Rennes n'a jamais été champion.",
    "sub": "football",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g003",
@@ -4023,7 +4023,7 @@
    "source": null,
    "note": "Valides non prévus : Uruguay, Italie, Suisse, Chili, Angleterre, Argentine, Espagne, États-Unis, Japon. Le Portugal a organisé l'Euro 2004 (Coupe du monde 2030 en co-organisation, hors borne).",
    "sub": "football",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g007",
@@ -4232,7 +4232,7 @@
    "note": "Valides non prévus : Nicolas Anelka, Lassana Diarra, Ferland Mendy, Theo Hernández, Julien Faubert. Griezmann a joué à l'Atlético de Madrid et au FC Barcelone.",
    "sub": "football",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g011",
@@ -4337,7 +4337,7 @@
    "source": null,
    "note": "Valides non prévus : Égypte, Afrique du Sud, Zaïre (RDC), Angola. Le Mali ne s'est jamais qualifié (jusqu'en 2022).",
    "sub": "football",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g013",
@@ -4494,7 +4494,7 @@
    "note": "Valide non prévu : Jean-Pierre Papin (30 buts). Liste complète : 10 joueurs. Cantona : 20 buts ; Zidane : 31 ; Fontaine : 30.",
    "sub": "football",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g016",
@@ -4599,7 +4599,7 @@
    "note": "Valides non prévus : Maxwell, Nenê, Alex, Ricardo, Ceará, Rafinha… Ronaldo (le Brésilien) n'a jamais joué au PSG.",
    "sub": "football",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g018",
@@ -4704,7 +4704,7 @@
    "note": "Valides non prévus : Jupp Heynckes, Hansi Flick, Frank Rijkaard, Vicente del Bosque, Rafael Benítez, Thomas Tuchel, Roberto Di Matteo, Arrigo Sacchi, Fabio Capello, Johan Cruyff, Louis van Gaal, Marcello Lippi, Bob Paisley, Ernst Happel. Wenger n'a jamais gagné la C1.",
    "sub": "football",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g020",
@@ -4756,7 +4756,7 @@
    "source": null,
    "note": "Valides non prévus : Afrique du Sud, Zambie, Zaïre (RDC), Congo, Éthiopie, Soudan. Burkina Faso : finaliste 2013 seulement. CAN 2025 (finale en janvier 2026) volontairement hors borne.",
    "sub": "football",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g021",
@@ -4861,7 +4861,7 @@
    "source": null,
    "note": "Liste complète en 9 (membres de la CONMEBOL). Le Venezuela ne s'est jamais qualifié (jusqu'en 2022).",
    "sub": "football",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g023",
@@ -4914,7 +4914,7 @@
    "note": "Valides non prévus : Achraf Hakimi, Sergio Ramos, Keylor Navas, Gianluigi Donnarumma, Gianluigi Buffon, Thiago Motta, Javier Pastore, Ezequiel Lavezzi, Mauricio Pochettino, Vitinha, Kvaratskhelia… Cristiano Ronaldo n'a jamais joué au PSG.",
    "sub": "football",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "foot-g024",
@@ -5802,7 +5802,7 @@
    "source": null,
    "note": "MoMA et Metropolitan Museum : New York, hors Europe. Valides non prévus : Guggenheim de Bilbao, Pergamon, Galerie Borghèse, Musée Reina Sofía, Kunsthistorisches Museum, Acropole…",
    "sub": "monuments",
-   "lvl": "moyenne"
+   "lvl": "dure"
   },
   {
    "id": "arts-g016",
@@ -6534,7 +6534,7 @@
    "source": null,
    "note": "Retour vers le futur : réalisé par Robert Zemeckis (Spielberg producteur). Valides non prévus : autres Indiana Jones, La Guerre des mondes, Lincoln, Ready Player One, A.I., Le Terminal…",
    "sub": "cine-int",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "div-g005",
@@ -6586,7 +6586,7 @@
    "source": null,
    "note": "Shrek : DreamWorks. Valides non prévus : Wall-E, Coco, Soul, Rebelle, Le Voyage d'Arlo, Luca, Alerte rouge, Élémentaire…",
    "sub": "animation",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "div-g006",
@@ -6951,7 +6951,7 @@
    "source": null,
    "note": "Derrick : série allemande. Valides non prévus : très nombreux (Julie Lescaut, Joséphine ange gardien, Caméra Café, Un gars, une fille, HPI, Candice Renoir…).",
    "sub": "series",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "div-g013",
@@ -7630,7 +7630,7 @@
    "source": null,
    "note": "La Traviata : opéra de Verdi. (Carmen écartée comme bombe : adaptations en comédie musicale, ex. Carmen Jones.) Valides non prévus : Les Misérables, Le Roi lion, Les Dix Commandements, Mozart l'opéra rock, Chicago, Cabaret, Hamilton…",
    "sub": "musique-int",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g001",
@@ -7789,7 +7789,7 @@
    "note": "Kournikova n'a gagné le Grand Chelem qu'en double. Valides non prévus : Venus Williams, Monica Seles, Chris Evert, Martina Hingis, Kim Clijsters, Iga Świątek, Naomi Osaka…",
    "sub": "tennis",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g004",
@@ -7842,7 +7842,7 @@
    "note": "Valides non prévus : Mika Häkkinen, Kimi Räikkönen, Nelson Piquet, Jackie Stewart, Jim Clark, Damon Hill, Jenson Button, Nico Rosberg…",
    "sub": "mecanique",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g005",
@@ -8156,7 +8156,7 @@
    "note": "Kevin Mayer : deux fois médaillé d'argent, jamais champion olympique. Valides non prévus : très nombreux (Guy Drut, Carole Montillet, Florian Rousseau, Nikola Karabatic, Brice Guyart, Laura Flessel…).",
    "sub": "jo",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g011",
@@ -8366,7 +8366,7 @@
    "note": "Barkley (Dream Team 1992) : finaliste 1993, jamais champion NBA, retraité en 2000. Valides non prévus : Tim Duncan, Scottie Pippen, Dennis Rodman, Kevin Durant, Dirk Nowitzki, Giannis Antetokounmpo, Bill Russell, Wilt Chamberlain, Manu Ginóbili…",
    "sub": "basket",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g015",
@@ -8524,7 +8524,7 @@
    "source": null,
    "note": "Paris-Roubaix : course cycliste. Valides non prévus : autres Grands Prix de F1, Formule E, 24 Heures de Spa, Trophée Andros, Rallye du Tour de Corse, DTM…",
    "sub": "mecanique",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g018",
@@ -8733,7 +8733,7 @@
    "source": null,
    "note": "Badminton : volant. Valides non prévus : softball, polo, crosse (lacrosse), jeu de paume, racquetball, pickleball, beach tennis…",
    "sub": "autres",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g022",
@@ -8838,7 +8838,7 @@
    "note": "Wawrinka : suisse. Valides non prévus : Sébastien Grosjean, Arnaud Clément, Lucas Pouille, Ugo Humbert, Arthur Fils, Benoît Paire, Julien Benneteau, Nicolas Mahut…",
    "sub": "tennis",
    "person": true,
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sport-g024",
@@ -9514,7 +9514,7 @@
    "source": null,
    "note": "Limoncello est une liqueur servie pure. Valides non prévus : Cuba libre, Tequila sunrise, Sex on the beach, Kir, Mai tai, Martini dry, Americano, Long Island iced tea, Gin tonic.",
    "sub": "boissons",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "gastro-g012",
@@ -9826,7 +9826,7 @@
    "source": null,
    "note": "Chianti est italien. Valides non prévus : Jura, Savoie, Sud-Ouest, Corse, Lorraine.",
    "sub": "boissons",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "gastro-g018",
@@ -10346,7 +10346,7 @@
    "source": null,
    "note": "Le ménisque est un cartilage. Valides non prévus : péroné (fibula), cubitus (ulna), omoplate (scapula), vertèbre, côte, sacrum, mandibule, astragale, calcanéum, étrier, marteau, enclume, phalange, os hyoïde.",
    "sub": "corps",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sci-g003",
@@ -10607,7 +10607,7 @@
    "source": null,
    "note": "Le requin est un poisson. Valides non prévus : béluga, dugong, marsouin, éléphant de mer, lion de mer, loutre de mer, rorqual, baleine à bosse.",
    "sub": "animaux",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sci-g008",
@@ -11387,7 +11387,7 @@
    "source": null,
    "note": "La perle est une matière organique, pas une pierre. Valides non prévus : grenat, jade, lapis-lazuli, péridot, tourmaline, citrine, onyx, agate, malachite, œil-de-tigre, tanzanite. Strass = imitation en verre. Perle retirée comme bombe : traditionnellement rangée parmi les matières précieuses (décret 2002-65 : pierres gemmes et perles).",
    "sub": "terre",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "sci-g023",
@@ -11699,7 +11699,7 @@
    "source": null,
    "note": "Le gaélique est parlé en Irlande et en Écosse. Valides non prévus : provençal, gascon, gallo, franco-provençal, normand, platt lorrain, tahitien, kanak, savoyard.",
    "sub": "langue",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "divers-g004",
@@ -11855,7 +11855,7 @@
    "source": null,
    "note": "Amiral : Marine nationale. Valides non prévus : caporal-chef, sergent-chef, adjudant-chef, major, aspirant, sous-lieutenant, lieutenant-colonel, brigadier. Maréchal est une dignité, non prévu.",
    "sub": "metiers",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "divers-g007",
@@ -12167,7 +12167,7 @@
    "source": null,
    "note": "Anatole appartient à l'ancien alphabet français (Anatole, Berthe, Célestin…). Valides non prévus : Foxtrot, Golf, Hotel, India, Juliett, Kilo, Lima, Mike, November, Papa, Quebec, Sierra, Uniform, Victor, Whiskey, X-ray, Yankee.",
    "sub": "symboles",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "divers-g013",
@@ -12219,7 +12219,7 @@
    "source": null,
    "note": "Les cathares étaient un mouvement religieux jugé hérétique, pas un ordre. Valides non prévus : Clarisses, Capucins, Augustins, Prémontrés, Hospitaliers (ordre de Malte), Clunisiens, Ursulines, Salésiens, Lazaristes.",
    "sub": "traditions",
-   "lvl": "moyenne"
+   "lvl": "dure"
   },
   {
    "id": "divers-g014",
@@ -12323,7 +12323,7 @@
    "source": null,
    "note": "« Wesh » vient de l'arabe, ce n'est pas du verlan. Valides non prévus : teubé, reum, reup, céfran, tromé, chanmé, zonmé, féca, laisse béton, ouam.",
    "sub": "langue",
-   "lvl": "facile"
+   "lvl": "moyenne"
   },
   {
    "id": "divers-g016",
@@ -13322,7 +13322,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué à la Juventus de Turin",
    "answers": [
     {
@@ -13375,7 +13375,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué (titulaire ou entré en jeu) la finale de la Coupe du monde 2022, Argentine-France",
    "answers": [
     {
@@ -13428,7 +13428,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 entraîneurs ayant dirigé le Paris Saint-Germain (jusqu'en 2024)",
    "answers": [
     {
@@ -13481,7 +13481,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 footballeurs français ayant remporté la Coupe des clubs champions / Ligue des champions (jusqu'en 2024)",
    "answers": [
     {
@@ -13637,7 +13637,7 @@
    "id": "football-017",
    "cat": "sport",
    "sub": "football",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 clubs ayant remporté la Coupe UEFA / Ligue Europa (jusqu'en 2024)",
    "answers": [
     {
@@ -13796,7 +13796,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs de l'Olympique de Marseille vainqueur de la Ligue des champions 1993",
    "answers": [
     {
@@ -13848,7 +13848,7 @@
    "id": "football-021",
    "cat": "sport",
    "sub": "football",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 stades où un club de Ligue 1 jouait ses matchs à domicile lors de la saison 2023-2024",
    "answers": [
     {
@@ -13901,7 +13901,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "dure",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant marqué au moins 10 buts en phases finales de Coupe du monde (jusqu'en 2022)",
    "answers": [
     {
@@ -14164,7 +14164,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "dure",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant marqué au moins un but lors d'une finale de Coupe du monde (hors tirs au but)",
    "answers": [
     {
@@ -14320,7 +14320,7 @@
    "id": "football-030",
    "cat": "sport",
    "sub": "football",
-   "lvl": "dure",
+   "lvl": "moyenne",
    "q": "Citez 9 villes ayant accueilli une finale de la Coupe des clubs champions / Ligue des champions masculine (jusqu'en 2024)",
    "answers": [
     {
@@ -14582,7 +14582,7 @@
    "id": "basket-001",
    "cat": "sport",
    "sub": "basket",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 villes (ou agglomérations) accueillant une franchise NBA en 2024",
    "answers": [
     {
@@ -14688,7 +14688,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué pour les Los Angeles Lakers",
    "answers": [
     {
@@ -14792,7 +14792,7 @@
    "id": "basket-005",
    "cat": "sport",
    "sub": "basket",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 franchises NBA ayant remporté au moins un titre de champion (sous leur nom actuel ou un ancien nom, jusqu'en 2024)",
    "answers": [
     {
@@ -14845,7 +14845,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs élus MVP de la saison régulière NBA (jusqu'en 2024)",
    "answers": [
     {
@@ -14898,7 +14898,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 des 12 joueurs de la « Dream Team » américaine des JO de Barcelone 1992",
    "answers": [
     {
@@ -14951,7 +14951,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs NBA nés hors des États-Unis",
    "answers": [
     {
@@ -15057,7 +15057,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué pour les San Antonio Spurs",
    "answers": [
     {
@@ -15109,7 +15109,7 @@
    "id": "basket-011",
    "cat": "sport",
    "sub": "basket",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pays ayant remporté au moins une médaille olympique en basket masculin (jusqu'en 2024)",
    "answers": [
     {
@@ -15162,7 +15162,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 entraîneurs ayant remporté au moins un titre NBA (jusqu'en 2024)",
    "answers": [
     {
@@ -15215,7 +15215,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant marqué plus de 25 000 points en carrière NBA, saison régulière (jusqu'en 2024)",
    "answers": [
     {
@@ -15796,7 +15796,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant remporté le simple messieurs de Wimbledon depuis 1968 (jusqu'en 2024)",
    "answers": [
     {
@@ -15953,7 +15953,7 @@
    "id": "tennis-005",
    "cat": "sport",
    "sub": "tennis",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pays ayant remporté la Coupe Davis (jusqu'en 2024)",
    "answers": [
     {
@@ -16005,7 +16005,7 @@
    "id": "tennis-006",
    "cat": "sport",
    "sub": "tennis",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 tournois masculins du Grand Chelem ou de la catégorie Masters 1000 (calendrier 2024)",
    "answers": [
     {
@@ -16058,7 +16058,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ou joueuses ayant remporté au moins 10 titres du Grand Chelem en simple (jusqu'en 2024)",
    "answers": [
     {
@@ -16111,7 +16111,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ou joueuses de tennis gauchers",
    "answers": [
     {
@@ -16164,7 +16164,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ou joueuses de tennis argentins",
    "answers": [
     {
@@ -16217,7 +16217,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant remporté le Masters de fin de saison (ATP Finals / Masters Cup, jusqu'en 2024)",
    "answers": [
     {
@@ -16376,7 +16376,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "dure",
+   "lvl": "moyenne",
    "q": "Citez 9 Français ou Françaises ayant remporté un tournoi du Grand Chelem en simple (toutes époques ; Roland-Garros compté à partir de 1925, année de son ouverture aux étrangers)",
    "answers": [
     {
@@ -16535,7 +16535,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "dure",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant remporté à la fois Roland-Garros et Wimbledon en simple messieurs (toutes époques, jusqu'en 2024)",
    "answers": [
     {
@@ -16692,7 +16692,7 @@
    "id": "rugby-001",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 clubs ayant disputé le Top 14 lors de la saison 2023-2024",
    "answers": [
     {
@@ -16849,7 +16849,7 @@
    "cat": "sport",
    "sub": "rugby",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs ayant joué au Stade toulousain",
    "answers": [
     {
@@ -16953,7 +16953,7 @@
    "id": "rugby-006",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 des 20 nations ayant participé à la Coupe du monde de rugby 2023 en France",
    "answers": [
     {
@@ -17111,7 +17111,7 @@
    "cat": "sport",
    "sub": "rugby",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 sélectionneurs (entraîneurs principaux) du XV de France depuis 1981 (jusqu'en 2024)",
    "answers": [
     {
@@ -17373,7 +17373,7 @@
    "id": "rugby-014",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez les 9 villes (ou communes) dont un stade a accueilli des matchs de la Coupe du monde de rugby 2023",
    "answers": [
     {
@@ -17530,7 +17530,7 @@
    "id": "mecanique-001",
    "cat": "sport",
    "sub": "mecanique",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écuries (constructeurs) ayant remporté au moins un Grand Prix de Formule 1 (jusqu'en 2024)",
    "answers": [
     {
@@ -17635,7 +17635,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pilotes ayant couru en Formule 1 pour la Scuderia Ferrari (jusqu'en 2024)",
    "answers": [
     {
@@ -17688,7 +17688,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pilotes ayant remporté le Grand Prix de Monaco de Formule 1 (jusqu'en 2024)",
    "answers": [
     {
@@ -17741,7 +17741,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pilotes britanniques ayant couru en Formule 1",
    "answers": [
     {
@@ -17846,7 +17846,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pilotes français ayant remporté au moins un Grand Prix de Formule 1 (jusqu'en 2024)",
    "answers": [
     {
@@ -17899,7 +17899,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pilotes champions du monde de vitesse moto dans la catégorie reine (500 cm³ puis MotoGP, jusqu'en 2024)",
    "answers": [
     {
@@ -18003,7 +18003,7 @@
    "id": "mecanique-010",
    "cat": "sport",
    "sub": "mecanique",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pays traversés par le rallye Dakar au cours de son histoire (jusqu'en 2025)",
    "answers": [
     {
@@ -18476,7 +18476,7 @@
    "id": "jo-003",
    "cat": "sport",
    "sub": "jo",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 lieux (sites, monuments ou villes) ayant accueilli des épreuves des JO de Paris 2024",
    "answers": [
     {
@@ -18581,7 +18581,7 @@
    "cat": "sport",
    "sub": "jo",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 sportifs ou sportives américains (États-Unis) champions olympiques (jusqu'en 2024)",
    "answers": [
     {
@@ -18634,7 +18634,7 @@
    "cat": "sport",
    "sub": "jo",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 sportifs ou sportives ayant remporté au moins 5 médailles d'or olympiques (JO d'été et d'hiver confondus, jusqu'en 2024)",
    "answers": [
     {
@@ -18740,7 +18740,7 @@
    "cat": "sport",
    "sub": "jo",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 sprinteurs ayant couru le 100 m en moins de 10 secondes (chrono électronique homologué, jusqu'en 2024)",
    "answers": [
     {
@@ -18793,7 +18793,7 @@
    "cat": "sport",
    "sub": "jo",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 athlètes ayant représenté la Jamaïque en athlétisme",
    "answers": [
     {
@@ -18846,7 +18846,7 @@
    "cat": "sport",
    "sub": "jo",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 athlètes français (athlétisme) médaillés aux Jeux olympiques (jusqu'en 2024)",
    "answers": [
     {
@@ -19212,7 +19212,7 @@
    "cat": "sport",
    "sub": "cyclisme",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 coureurs étrangers (non français) vainqueurs du Tour de France (palmarès officiel, jusqu'en 2024)",
    "answers": [
     {
@@ -19316,7 +19316,7 @@
    "id": "cyclisme-003",
    "cat": "sport",
    "sub": "cyclisme",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pays étrangers ayant accueilli au moins une étape (départ ou arrivée) du Tour de France (jusqu'en 2024)",
    "answers": [
     {
@@ -19369,7 +19369,7 @@
    "cat": "sport",
    "sub": "cyclisme",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 coureurs cyclistes professionnels belges",
    "answers": [
     {
@@ -19526,7 +19526,7 @@
    "cat": "sport",
    "sub": "cyclisme",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 vainqueurs du Tour d'Italie (Giro, jusqu'en 2024)",
    "answers": [
     {
@@ -19999,7 +19999,7 @@
    "cat": "sport",
    "sub": "hiver",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 skieurs ou skieuses alpins étrangers (non français) célèbres",
    "answers": [
     {
@@ -20052,7 +20052,7 @@
    "cat": "sport",
    "sub": "hiver",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 sportifs ou sportives français champions olympiques aux Jeux d'hiver (jusqu'en 2022)",
    "answers": [
     {
@@ -20105,7 +20105,7 @@
    "cat": "sport",
    "sub": "hiver",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 biathlètes français (hommes ou femmes)",
    "answers": [
     {
@@ -20420,7 +20420,7 @@
    "cat": "sport",
    "sub": "nautique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 nageurs ou nageuses champions olympiques (toutes nationalités, jusqu'en 2024)",
    "answers": [
     {
@@ -20525,7 +20525,7 @@
    "cat": "sport",
    "sub": "nautique",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 skippers ayant pris le départ du Vendée Globe (jusqu'à l'édition 2024-2025)",
    "answers": [
     {
@@ -20789,7 +20789,7 @@
    "cat": "sport",
    "sub": "combat",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 judokas français médaillés olympiques (jusqu'en 2024)",
    "answers": [
     {
@@ -21207,7 +21207,7 @@
    "id": "autres-003",
    "cat": "sport",
    "sub": "autres",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 nations ayant remporté le championnat du monde de handball masculin (jusqu'en 2025)",
    "answers": [
     {
@@ -21416,7 +21416,7 @@
    "id": "litt-fr-001",
    "cat": "arts",
    "sub": "litt-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 romans d'Alexandre Dumas (père)",
    "answers": [
     {
@@ -21521,7 +21521,7 @@
    "cat": "arts",
    "sub": "litt-fr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écrivaines (femmes de lettres) françaises",
    "answers": [
     {
@@ -21573,7 +21573,7 @@
    "id": "litt-fr-004",
    "cat": "arts",
    "sub": "litt-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 mouvements ou courants littéraires (en France)",
    "answers": [
     {
@@ -21626,7 +21626,7 @@
    "cat": "arts",
    "sub": "litt-fr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 écrivains français connus sous un pseudonyme (le pseudonyme suffit)",
    "answers": [
     {
@@ -21679,7 +21679,7 @@
    "cat": "arts",
    "sub": "litt-fr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écrivains français dont le nom de famille commence par la lettre « B »",
    "answers": [
     {
@@ -21732,7 +21732,7 @@
    "cat": "arts",
    "sub": "litt-fr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages des romans de Jules Verne",
    "answers": [
     {
@@ -21784,7 +21784,7 @@
    "id": "litt-fr-008",
    "cat": "arts",
    "sub": "litt-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 prix littéraires français",
    "answers": [
     {
@@ -21941,7 +21941,7 @@
    "id": "litt-fr-011",
    "cat": "arts",
    "sub": "litt-fr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 œuvres de Voltaire",
    "answers": [
     {
@@ -22468,7 +22468,7 @@
    "cat": "arts",
    "sub": "litt-etr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écrivains de langue russe",
    "answers": [
     {
@@ -22521,7 +22521,7 @@
    "cat": "arts",
    "sub": "litt-etr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écrivains américains (États-Unis)",
    "answers": [
     {
@@ -22626,7 +22626,7 @@
    "id": "litt-etr-004",
    "cat": "arts",
    "sub": "litt-etr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 romans de Stephen King",
    "answers": [
     {
@@ -22679,7 +22679,7 @@
    "cat": "arts",
    "sub": "litt-etr",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages des aventures de Sherlock Holmes (Arthur Conan Doyle)",
    "answers": [
     {
@@ -22731,7 +22731,7 @@
    "id": "litt-etr-006",
    "cat": "arts",
    "sub": "litt-etr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 romans de Charles Dickens",
    "answers": [
     {
@@ -22783,7 +22783,7 @@
    "id": "litt-etr-007",
    "cat": "arts",
    "sub": "litt-etr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 romans d'Agatha Christie",
    "answers": [
     {
@@ -23254,7 +23254,7 @@
    "id": "poesie-theatre-001",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de pièces de Molière",
    "answers": [
     {
@@ -23306,7 +23306,7 @@
    "id": "poesie-theatre-002",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pièces de théâtre écrites en français et créées au XXe siècle",
    "answers": [
     {
@@ -23359,7 +23359,7 @@
    "cat": "arts",
    "sub": "poesie-theatre",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 poètes français du XXe siècle",
    "answers": [
     {
@@ -23411,7 +23411,7 @@
    "id": "poesie-theatre-004",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 formes ou genres de poèmes",
    "answers": [
     {
@@ -23463,7 +23463,7 @@
    "id": "poesie-theatre-005",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages types de la commedia dell'arte",
    "answers": [
     {
@@ -23515,7 +23515,7 @@
    "id": "poesie-theatre-006",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 recueils de poèmes de la littérature française",
    "answers": [
     {
@@ -23568,7 +23568,7 @@
    "cat": "arts",
    "sub": "poesie-theatre",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 personnages de Roméo et Juliette de Shakespeare",
    "answers": [
     {
@@ -23935,7 +23935,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 sculpteurs (toutes époques, toutes nationalités)",
    "answers": [
     {
@@ -23987,7 +23987,7 @@
    "id": "beaux-arts-003",
    "cat": "arts",
    "sub": "beaux-arts",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 mouvements ou courants de la peinture",
    "answers": [
     {
@@ -24039,7 +24039,7 @@
    "id": "beaux-arts-004",
    "cat": "arts",
    "sub": "beaux-arts",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 tableaux exposés au musée du Louvre",
    "answers": [
     {
@@ -24091,7 +24091,7 @@
    "id": "beaux-arts-005",
    "cat": "arts",
    "sub": "beaux-arts",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 tableaux de Vincent van Gogh",
    "answers": [
     {
@@ -24143,7 +24143,7 @@
    "id": "beaux-arts-006",
    "cat": "arts",
    "sub": "beaux-arts",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 sculptures célèbres (titre de l'œuvre)",
    "answers": [
     {
@@ -24196,7 +24196,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 peintres dont le nom de famille commence par la lettre « M »",
    "answers": [
     {
@@ -24249,7 +24249,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 architectes",
    "answers": [
     {
@@ -24406,7 +24406,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 peintres américains (États-Unis)",
    "answers": [
     {
@@ -24876,7 +24876,7 @@
    "id": "mythologie-002",
    "cat": "arts",
    "sub": "mythologie",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 dieux ou déesses de l'Égypte antique",
    "answers": [
     {
@@ -24980,7 +24980,7 @@
    "id": "mythologie-004",
    "cat": "arts",
    "sub": "mythologie",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 héros (mortels ou demi-dieux) de la mythologie grecque",
    "answers": [
     {
@@ -25032,7 +25032,7 @@
    "id": "mythologie-005",
    "cat": "arts",
    "sub": "mythologie",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages ayant pris part à la guerre de Troie",
    "answers": [
     {
@@ -25084,7 +25084,7 @@
    "id": "mythologie-006",
    "cat": "arts",
    "sub": "mythologie",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages, créatures ou lieux des Enfers de la mythologie grecque",
    "answers": [
     {
@@ -25604,7 +25604,7 @@
    "id": "classique-001",
    "cat": "arts",
    "sub": "classique",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 œuvres de Wolfgang Amadeus Mozart",
    "answers": [
     {
@@ -25656,7 +25656,7 @@
    "id": "classique-002",
    "cat": "arts",
    "sub": "classique",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 œuvres de Ludwig van Beethoven",
    "answers": [
     {
@@ -25709,7 +25709,7 @@
    "cat": "arts",
    "sub": "classique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 compositeurs russes",
    "answers": [
     {
@@ -25762,7 +25762,7 @@
    "cat": "arts",
    "sub": "classique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 compositeurs français de musique classique",
    "answers": [
     {
@@ -26183,7 +26183,7 @@
    "cat": "arts",
    "sub": "jeunesse",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de Winnie l'ourson (livres d'A. A. Milne ou dessins animés Disney)",
    "answers": [
     {
@@ -26235,7 +26235,7 @@
    "id": "jeunesse-003",
    "cat": "arts",
    "sub": "jeunesse",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 contes de Hans Christian Andersen",
    "answers": [
     {
@@ -26708,7 +26708,7 @@
    "cat": "arts",
    "sub": "philo",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 philosophes allemands",
    "answers": [
     {
@@ -26760,7 +26760,7 @@
    "id": "philo-003",
    "cat": "arts",
    "sub": "philo",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 courants ou écoles philosophiques",
    "answers": [
     {
@@ -26813,7 +26813,7 @@
    "cat": "arts",
    "sub": "philo",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 philosophes dont le nom usuel commence par la lettre « S »",
    "answers": [
     {
@@ -26918,7 +26918,7 @@
    "id": "philo-006",
    "cat": "arts",
    "sub": "philo",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 œuvres de Jean-Paul Sartre",
    "answers": [
     {
@@ -27179,7 +27179,7 @@
    "id": "cine-fr-001",
    "cat": "divertissement",
    "sub": "cine-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films avec Jean-Paul Belmondo",
    "answers": [
     {
@@ -27283,7 +27283,7 @@
    "id": "cine-fr-003",
    "cat": "divertissement",
    "sub": "cine-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films avec Bourvil",
    "answers": [
     {
@@ -27335,7 +27335,7 @@
    "id": "cine-fr-004",
    "cat": "divertissement",
    "sub": "cine-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films avec Alain Delon",
    "answers": [
     {
@@ -27491,7 +27491,7 @@
    "id": "cine-fr-007",
    "cat": "divertissement",
    "sub": "cine-fr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 films avec Jean Gabin",
    "answers": [
     {
@@ -27647,7 +27647,7 @@
    "id": "cine-fr-010",
    "cat": "divertissement",
    "sub": "cine-fr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 films réalisés par Claude Zidi",
    "answers": [
     {
@@ -28168,7 +28168,7 @@
    "id": "cine-int-004",
    "cat": "divertissement",
    "sub": "cine-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films réalisés par Alfred Hitchcock",
    "answers": [
     {
@@ -28220,7 +28220,7 @@
    "id": "cine-int-005",
    "cat": "divertissement",
    "sub": "cine-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films ayant remporté l'Oscar du meilleur film (jusqu'en 2024)",
    "answers": [
     {
@@ -28272,7 +28272,7 @@
    "id": "cine-int-006",
    "cat": "divertissement",
    "sub": "cine-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films avec Robert De Niro",
    "answers": [
     {
@@ -28324,7 +28324,7 @@
    "id": "cine-int-007",
    "cat": "divertissement",
    "sub": "cine-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 films avec Meryl Streep",
    "answers": [
     {
@@ -28480,7 +28480,7 @@
    "id": "cine-int-010",
    "cat": "divertissement",
    "sub": "cine-int",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 films réalisés par Stanley Kubrick",
    "answers": [
     {
@@ -29107,7 +29107,7 @@
    "id": "series-004",
    "cat": "divertissement",
    "sub": "series",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 séries télévisées britanniques",
    "answers": [
     {
@@ -29736,7 +29736,7 @@
    "id": "animation-001",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 longs métrages des studios DreamWorks Animation",
    "answers": [
     {
@@ -29996,7 +29996,7 @@
    "id": "animation-007",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 longs métrages d'animation en volume (pâte à modeler, marionnettes, stop motion)",
    "answers": [
     {
@@ -30048,7 +30048,7 @@
    "id": "animation-008",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 séries animées produites par le studio Hanna-Barbera",
    "answers": [
     {
@@ -30100,7 +30100,7 @@
    "id": "animation-009",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 longs métrages d'animation français (y compris coproductions françaises)",
    "answers": [
     {
@@ -30465,7 +30465,7 @@
    "id": "chanson-fr-002",
    "cat": "divertissement",
    "sub": "chanson-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de Michel Sardou",
    "answers": [
     {
@@ -30621,7 +30621,7 @@
    "id": "chanson-fr-005",
    "cat": "divertissement",
    "sub": "chanson-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de Renaud",
    "answers": [
     {
@@ -30673,7 +30673,7 @@
    "id": "chanson-fr-006",
    "cat": "divertissement",
    "sub": "chanson-fr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de Charles Aznavour",
    "answers": [
     {
@@ -30777,7 +30777,7 @@
    "id": "chanson-fr-008",
    "cat": "divertissement",
    "sub": "chanson-fr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 chansons de Georges Brassens",
    "answers": [
     {
@@ -31246,7 +31246,7 @@
    "id": "musique-int-002",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de Madonna",
    "answers": [
     {
@@ -31350,7 +31350,7 @@
    "id": "musique-int-004",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons interprétées par Elvis Presley",
    "answers": [
     {
@@ -31402,7 +31402,7 @@
    "id": "musique-int-005",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de Bob Marley (and the Wailers)",
    "answers": [
     {
@@ -31454,7 +31454,7 @@
    "id": "musique-int-006",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons du groupe U2",
    "answers": [
     {
@@ -31506,7 +31506,7 @@
    "id": "musique-int-007",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 chansons de Whitney Houston",
    "answers": [
     {
@@ -31558,7 +31558,7 @@
    "id": "musique-int-008",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 chansons des Bee Gees",
    "answers": [
     {
@@ -31610,7 +31610,7 @@
    "id": "musique-int-009",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 chansons de Bruce Springsteen",
    "answers": [
     {
@@ -31820,7 +31820,7 @@
    "cat": "divertissement",
    "sub": "musique-int",
    "person": true,
-   "lvl": "dure",
+   "lvl": "moyenne",
    "q": "Citez 9 musiciens ou chanteurs morts à 27 ans (« Club des 27 »)",
    "answers": [
     {
@@ -32187,7 +32187,7 @@
    "id": "bd-005",
    "cat": "divertissement",
    "sub": "bd",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages des Peanuts (Snoopy) de Charles Schulz",
    "answers": [
     {
@@ -32656,7 +32656,7 @@
    "id": "jv-002",
    "cat": "divertissement",
    "sub": "jv",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 jeux vidéo sortis dans les années 1980 (1980-1989)",
    "answers": [
     {
@@ -33958,7 +33958,7 @@
    "id": "jeux-006",
    "cat": "divertissement",
    "sub": "jeux",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 termes du vocabulaire du jeu d'échecs (hors noms des pièces)",
    "answers": [
     {
@@ -34218,7 +34218,7 @@
    "id": "antiquite-002",
    "cat": "histoire",
    "sub": "antiquite",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 villes importantes de l'Antiquité situées hors de Grèce et d'Italie",
    "answers": [
     {
@@ -34374,7 +34374,7 @@
    "id": "antiquite-005",
    "cat": "histoire",
    "sub": "antiquite",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages historiques de l'Antiquité (avant 476) dont le nom usuel commence par la lettre C",
    "answers": [
     {
@@ -34426,7 +34426,7 @@
    "id": "antiquite-006",
    "cat": "histoire",
    "sub": "antiquite",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 aliments couramment consommés dans la Rome antique",
    "answers": [
     {
@@ -34947,7 +34947,7 @@
    "id": "moyen-age-001",
    "cat": "histoire",
    "sub": "moyen-age",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages ayant joué un rôle dans la guerre de Cent Ans (1337-1453)",
    "answers": [
     {
@@ -35051,7 +35051,7 @@
    "id": "moyen-age-003",
    "cat": "histoire",
    "sub": "moyen-age",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages ayant joué un rôle dans les croisades (1095-1291), dans un camp ou dans l'autre",
    "answers": [
     {
@@ -35155,7 +35155,7 @@
    "id": "moyen-age-005",
    "cat": "histoire",
    "sub": "moyen-age",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 batailles du Moyen Âge (nom du lieu)",
    "answers": [
     {
@@ -35207,7 +35207,7 @@
    "id": "moyen-age-006",
    "cat": "histoire",
    "sub": "moyen-age",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 lieux de pèlerinage chrétien importants au Moyen Âge",
    "answers": [
     {
@@ -35259,7 +35259,7 @@
    "id": "moyen-age-007",
    "cat": "histoire",
    "sub": "moyen-age",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 rois de France de la dynastie des Capétiens directs (987-1328)",
    "answers": [
     {
@@ -35311,7 +35311,7 @@
    "id": "moyen-age-008",
    "cat": "histoire",
    "sub": "moyen-age",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 rois des Francs mérovingiens ou carolingiens",
    "answers": [
     {
@@ -35677,7 +35677,7 @@
    "cat": "histoire",
    "sub": "ancien-regime",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 écrivains, musiciens ou artistes ayant travaillé sous le règne de Louis XIV (1643-1715)",
    "answers": [
     {
@@ -35781,7 +35781,7 @@
    "id": "ancien-regime-003",
    "cat": "histoire",
    "sub": "ancien-regime",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 philosophes ou penseurs des Lumières (XVIIIe siècle)",
    "answers": [
     {
@@ -35834,7 +35834,7 @@
    "cat": "histoire",
    "sub": "ancien-regime",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnalités ayant joué un rôle dans la guerre d'indépendance des États-Unis (1775-1783)",
    "answers": [
     {
@@ -35886,7 +35886,7 @@
    "id": "ancien-regime-005",
    "cat": "histoire",
    "sub": "ancien-regime",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 ministres ou principaux conseillers des rois de France entre 1500 et 1789",
    "answers": [
     {
@@ -36412,7 +36412,7 @@
    "cat": "histoire",
    "sub": "revolution",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 membres de la famille de Napoléon Ier (parents, frères et sœurs, épouses, enfants, beaux-enfants, neveux)",
    "answers": [
     {
@@ -36568,7 +36568,7 @@
    "id": "revolution-004",
    "cat": "histoire",
    "sub": "revolution",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 institutions ou créations durables dues à Napoléon Bonaparte (Consulat ou Empire)",
    "answers": [
     {
@@ -36621,7 +36621,7 @@
    "cat": "histoire",
    "sub": "revolution",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnalités guillotinées pendant la Révolution française",
    "answers": [
     {
@@ -36673,7 +36673,7 @@
    "id": "revolution-006",
    "cat": "histoire",
    "sub": "revolution",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pays actuels sur le territoire desquels Napoléon a personnellement livré bataille",
    "answers": [
     {
@@ -37142,7 +37142,7 @@
    "id": "xixe-001",
    "cat": "histoire",
    "sub": "xixe",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 souverains européens ayant régné (au moins en partie) au XIXe siècle",
    "answers": [
     {
@@ -37352,7 +37352,7 @@
    "cat": "histoire",
    "sub": "xixe",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 femmes célèbres dont l'essentiel de la vie publique ou de l'œuvre se situe au XIXe siècle",
    "answers": [
     {
@@ -37457,7 +37457,7 @@
    "id": "xixe-007",
    "cat": "histoire",
    "sub": "xixe",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 États européens devenus indépendants ou unifiés au XIXe siècle",
    "answers": [
     {
@@ -37876,7 +37876,7 @@
    "cat": "histoire",
    "sub": "guerres",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 résistants français de la Seconde Guerre mondiale",
    "answers": [
     {
@@ -37928,7 +37928,7 @@
    "id": "guerres-004",
    "cat": "histoire",
    "sub": "guerres",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 batailles ou opérations militaires de la Seconde Guerre mondiale",
    "answers": [
     {
@@ -37981,7 +37981,7 @@
    "cat": "histoire",
    "sub": "guerres",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnalités ayant joué un rôle (militaire, politique ou autre) pendant la Première Guerre mondiale",
    "answers": [
     {
@@ -38607,7 +38607,7 @@
    "id": "xxe-001",
    "cat": "histoire",
    "sub": "xxe",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 événements ou crises de la guerre froide (1947-1991)",
    "answers": [
     {
@@ -38974,7 +38974,7 @@
    "cat": "histoire",
    "sub": "xxe",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 personnalités de la guerre d'Algérie (1954-1962)",
    "answers": [
     {
@@ -39658,7 +39658,7 @@
    "cat": "histoire",
    "sub": "pol-fr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 ministres de l'Intérieur sous la Ve République (jusqu'en 2024)",
    "answers": [
     {
@@ -39711,7 +39711,7 @@
    "cat": "histoire",
    "sub": "pol-fr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 ministres de l'Éducation nationale sous la Ve République (jusqu'en 2024)",
    "answers": [
     {
@@ -40289,7 +40289,7 @@
    "id": "pol-int-004",
    "cat": "histoire",
    "sub": "pol-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 organisations intergouvernementales ne faisant pas partie du système des Nations unies",
    "answers": [
     {
@@ -40916,7 +40916,7 @@
    "id": "pays-003",
    "cat": "geo",
    "sub": "pays",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pays dont le drapeau national comporte au moins une étoile",
    "answers": [
     {
@@ -41228,7 +41228,7 @@
    "id": "pays-009",
    "cat": "geo",
    "sub": "pays",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pays dont le drapeau national est uniquement rouge et blanc",
    "answers": [
     {
@@ -42008,7 +42008,7 @@
    "id": "pays-025",
    "cat": "geo",
    "sub": "pays",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 États dont la capitale porte le même nom français que l'État (en ignorant un simple « Ville » ou « Cité » ajouté)",
    "answers": [
     {
@@ -43152,7 +43152,7 @@
    "id": "france-008",
    "cat": "geo",
    "sub": "france",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 villes ou villages de Corse",
    "answers": [
     {
@@ -43412,7 +43412,7 @@
    "id": "france-013",
    "cat": "geo",
    "sub": "france",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez les 9 départements bordés par la mer Méditerranée",
    "answers": [
     {
@@ -43984,7 +43984,7 @@
    "id": "france-024",
    "cat": "geo",
    "sub": "france",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 départements dont le nom vient d'une montagne ou d'un massif",
    "answers": [
     {
@@ -44192,7 +44192,7 @@
    "id": "relief-003",
    "cat": "geo",
    "sub": "relief",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 fleuves du continent américain (cours d'eau se jetant dans la mer)",
    "answers": [
     {
@@ -44348,7 +44348,7 @@
    "id": "relief-006",
    "cat": "geo",
    "sub": "relief",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 golfes (nom comportant le mot « golfe »)",
    "answers": [
     {
@@ -44400,7 +44400,7 @@
    "id": "relief-007",
    "cat": "geo",
    "sub": "relief",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 fleuves ou rivières d'Asie",
    "answers": [
     {
@@ -44608,7 +44608,7 @@
    "id": "relief-011",
    "cat": "geo",
    "sub": "relief",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 affluents de la Seine",
    "answers": [
     {
@@ -45336,7 +45336,7 @@
    "id": "monuments-005",
    "cat": "geo",
    "sub": "monuments",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 cathédrales gothiques de France (nommer la ville)",
    "answers": [
     {
@@ -46740,7 +46740,7 @@
    "id": "economie-002",
    "cat": "geo",
    "sub": "economie",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 anciennes monnaies nationales remplacées par l'euro",
    "answers": [
     {
@@ -46948,7 +46948,7 @@
    "id": "economie-006",
    "cat": "geo",
    "sub": "economie",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 villes accueillant une grande place boursière",
    "answers": [
     {
@@ -47783,7 +47783,7 @@
    "id": "cuisine-fr-007",
    "cat": "gastro",
    "sub": "cuisine-fr",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 spécialités culinaires lyonnaises",
    "answers": [
     {
@@ -48407,7 +48407,7 @@
    "id": "monde-004",
    "cat": "gastro",
    "sub": "monde",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 plats ou spécialités de la cuisine chinoise",
    "answers": [
     {
@@ -49031,7 +49031,7 @@
    "id": "fromages-002",
    "cat": "gastro",
    "sub": "fromages",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 fromages à pâte persillée (bleus)",
    "answers": [
     {
@@ -49083,7 +49083,7 @@
    "id": "fromages-003",
    "cat": "gastro",
    "sub": "fromages",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 fromages étrangers (hors France et Italie)",
    "answers": [
     {
@@ -49135,7 +49135,7 @@
    "id": "fromages-004",
    "cat": "gastro",
    "sub": "fromages",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 fromages dont le nom commence par « Saint- » ou « Sainte- »",
    "answers": [
     {
@@ -49187,7 +49187,7 @@
    "id": "fromages-005",
    "cat": "gastro",
    "sub": "fromages",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 fromages au lait de chèvre",
    "answers": [
     {
@@ -49239,7 +49239,7 @@
    "id": "fromages-006",
    "cat": "gastro",
    "sub": "fromages",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 fromages à croûte lavée",
    "answers": [
     {
@@ -49655,7 +49655,7 @@
    "id": "viandes-004",
    "cat": "gastro",
    "sub": "viandes",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 charcuteries italiennes",
    "answers": [
     {
@@ -51319,7 +51319,7 @@
    "id": "boissons-004",
    "cat": "gastro",
    "sub": "boissons",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 vins effervescents (appellations ou types)",
    "answers": [
     {
@@ -51371,7 +51371,7 @@
    "id": "boissons-005",
    "cat": "gastro",
    "sub": "boissons",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 marques de bière belges",
    "answers": [
     {
@@ -51423,7 +51423,7 @@
    "id": "boissons-006",
    "cat": "gastro",
    "sub": "boissons",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 apéritifs français (anisés, vins aromatisés, mistelles, etc.)",
    "answers": [
     {
@@ -51943,7 +51943,7 @@
    "id": "epices-005",
    "cat": "gastro",
    "sub": "epices",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 sauces de cuisines étrangères (non françaises)",
    "answers": [
     {
@@ -52359,7 +52359,7 @@
    "id": "corps-005",
    "cat": "science",
    "sub": "corps",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 médicaments désignés par leur principe actif (DCI, pas un nom de marque)",
    "answers": [
     {
@@ -52515,7 +52515,7 @@
    "id": "corps-008",
    "cat": "science",
    "sub": "corps",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 maladies humaines causées par une bactérie",
    "answers": [
     {
@@ -52619,7 +52619,7 @@
    "id": "corps-010",
    "cat": "science",
    "sub": "corps",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 parties de l'oreille",
    "answers": [
     {
@@ -53555,7 +53555,7 @@
    "id": "animaux-011",
    "cat": "science",
    "sub": "animaux",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 races de chats",
    "answers": [
     {
@@ -54283,7 +54283,7 @@
    "id": "plantes-009",
    "cat": "science",
    "sub": "plantes",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 plantes grimpantes",
    "answers": [
     {
@@ -54752,7 +54752,7 @@
    "id": "astro-004",
    "cat": "science",
    "sub": "astro",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 vaisseaux spatiaux habités ou stations spatiales",
    "answers": [
     {
@@ -54856,7 +54856,7 @@
    "id": "astro-006",
    "cat": "science",
    "sub": "astro",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 étoiles (nom propre)",
    "answers": [
     {
@@ -55012,7 +55012,7 @@
    "id": "astro-009",
    "cat": "science",
    "sub": "astro",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 télescopes (au sol ou spatiaux) ou observatoires astronomiques",
    "answers": [
     {
@@ -57406,7 +57406,7 @@
    "id": "inventions-003",
    "cat": "science",
    "sub": "inventions",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 inventions de la Chine ancienne",
    "answers": [
     {
@@ -57511,7 +57511,7 @@
    "cat": "science",
    "sub": "inventions",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 scientifiques nés entre 1450 et 1700",
    "answers": [
     {
@@ -57668,7 +57668,7 @@
    "cat": "science",
    "sub": "inventions",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 femmes scientifiques",
    "answers": [
     {
@@ -58351,7 +58351,7 @@
    "id": "terre-004",
    "cat": "science",
    "sub": "terre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 instruments de mesure utilisés en météorologie",
    "answers": [
     {
@@ -58403,7 +58403,7 @@
    "id": "terre-005",
    "cat": "science",
    "sub": "terre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 plaques tectoniques",
    "answers": [
     {
@@ -59443,7 +59443,7 @@
    "id": "langue-009",
    "cat": "divers",
    "sub": "langue",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 figures de style",
    "answers": [
     {
@@ -61003,7 +61003,7 @@
    "id": "metiers-007",
    "cat": "divers",
    "sub": "metiers",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 métiers aujourd'hui disparus en France",
    "answers": [
     {
@@ -61315,7 +61315,7 @@
    "id": "mode-002",
    "cat": "divers",
    "sub": "mode",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 maisons de mode ou de luxe italiennes",
    "answers": [
     {
@@ -63605,7 +63605,7 @@
    "id": "symboles-001",
    "cat": "divers",
    "sub": "symboles",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pays dont le drapeau est formé de trois bandes verticales de trois couleurs différentes (emblème éventuel compris)",
    "answers": [
     {
@@ -71689,7 +71689,7 @@
    "id": "poesie-theatre-n01",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de pièces de Shakespeare",
    "answers": [
     {
@@ -72262,7 +72262,7 @@
    "id": "philo-n01",
    "cat": "arts",
    "sub": "philo",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 citations ou formules célèbres de philosophes (l'auteur suffit pour les valider)",
    "answers": [
     {
@@ -72783,7 +72783,7 @@
    "id": "classique-n05",
    "cat": "arts",
    "sub": "classique",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 mots du vocabulaire de la danse classique",
    "answers": [
     {
@@ -72836,7 +72836,7 @@
    "cat": "arts",
    "sub": "classique",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 compositeurs de musiques de films",
    "answers": [
     {
@@ -72992,7 +72992,7 @@
    "id": "litt-etr-n04",
    "cat": "arts",
    "sub": "litt-etr",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 romans de science-fiction ou d'anticipation (titre français)",
    "answers": [
     {
@@ -73148,7 +73148,7 @@
    "id": "jeunesse-n08",
    "cat": "arts",
    "sub": "jeunesse",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 lieux imaginaires de la littérature ou des contes",
    "answers": [
     {
@@ -73616,7 +73616,7 @@
    "id": "poesie-theatre-n03",
    "cat": "arts",
    "sub": "poesie-theatre",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 mots du vocabulaire de la poésie",
    "answers": [
     {
@@ -73932,7 +73932,7 @@
    "id": "football-n05",
    "cat": "sport",
    "sub": "football",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 clubs de football allemands",
    "answers": [
     {
@@ -74301,7 +74301,7 @@
    "id": "football-n12",
    "cat": "sport",
    "sub": "football",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 marques d'équipements sportifs ayant habillé des clubs ou sélections de football",
    "answers": [
     {
@@ -74565,7 +74565,7 @@
    "id": "football-n17",
    "cat": "sport",
    "sub": "football",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 clubs de football néerlandais ou portugais",
    "answers": [
     {
@@ -74775,7 +74775,7 @@
    "id": "basket-n04",
    "cat": "sport",
    "sub": "basket",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 clubs européens de basket-ball (Euroligue, actuels ou passés)",
    "answers": [
     {
@@ -74828,7 +74828,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué pour les Golden State Warriors",
    "answers": [
     {
@@ -74881,7 +74881,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué pour les Boston Celtics",
    "answers": [
     {
@@ -74986,7 +74986,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué pour le Miami Heat",
    "answers": [
     {
@@ -75039,7 +75039,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué pour les New York Knicks",
    "answers": [
     {
@@ -75302,7 +75302,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ou joueuses de tennis russes",
    "answers": [
     {
@@ -75355,7 +75355,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 joueurs de tennis américains (hommes)",
    "answers": [
     {
@@ -75618,7 +75618,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ou joueuses de tennis allemands",
    "answers": [
     {
@@ -75882,7 +75882,7 @@
    "id": "rugby-n03",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 stades où se joue du rugby à XV au plus haut niveau (nom du stade)",
    "answers": [
     {
@@ -75988,7 +75988,7 @@
    "cat": "sport",
    "sub": "rugby",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs sud-africains (Springboks)",
    "answers": [
     {
@@ -76041,7 +76041,7 @@
    "cat": "sport",
    "sub": "rugby",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs de rugby anglais",
    "answers": [
     {
@@ -76093,7 +76093,7 @@
    "id": "rugby-n07",
    "cat": "sport",
    "sub": "rugby",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 franchises ou provinces du United Rugby Championship (Irlande, Écosse, pays de Galles, Italie, Afrique du Sud)",
    "answers": [
     {
@@ -76197,7 +76197,7 @@
    "id": "mecanique-n01",
    "cat": "sport",
    "sub": "mecanique",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 circuits de Formule 1 (nom du circuit)",
    "answers": [
     {
@@ -76250,7 +76250,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pilotes de Formule 1 de la saison 2025",
    "answers": [
     {
@@ -76459,7 +76459,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 pilotes français de Formule 1 (toutes époques)",
    "answers": [
     {
@@ -76512,7 +76512,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pilotes ayant couru en Formule 1 pour McLaren",
    "answers": [
     {
@@ -76617,7 +76617,7 @@
    "id": "mecanique-n09",
    "cat": "sport",
    "sub": "mecanique",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 éléments ou pièces d'une Formule 1",
    "answers": [
     {
@@ -80161,7 +80161,7 @@
    "cat": "histoire",
    "sub": "pol-int",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 chanceliers fédéraux allemands (depuis 1949)",
    "answers": [
     {
@@ -80580,7 +80580,7 @@
    "cat": "histoire",
    "sub": "xxe",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnalités de la guerre froide (1947-1991)",
    "answers": [
     {
@@ -80788,7 +80788,7 @@
    "id": "xxe-n08",
    "cat": "histoire",
    "sub": "xxe",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 lieux de mémoire des guerres et drames du XXe siècle",
    "answers": [
     {
@@ -83651,7 +83651,7 @@
    "id": "traditions-n07",
    "cat": "divers",
    "sub": "traditions",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 anniversaires de mariage (nom des noces, avec ou sans l'année)",
    "answers": [
     {
@@ -84120,7 +84120,7 @@
    "cat": "sport",
    "sub": "mecanique",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 pilotes de Formule 1 d'Amérique latine",
    "answers": [
     {
@@ -84225,7 +84225,7 @@
    "id": "mecanique-n15",
    "cat": "sport",
    "sub": "mecanique",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 écuries de Formule 1 disparues",
    "answers": [
     {
@@ -84383,7 +84383,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 footballeurs français ayant joué en Bundesliga (Allemagne)",
    "answers": [
     {
@@ -84436,7 +84436,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué à l'AS Monaco",
    "answers": [
     {
@@ -84489,7 +84489,7 @@
    "cat": "sport",
    "sub": "football",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué au LOSC (Lille)",
    "answers": [
     {
@@ -84595,7 +84595,7 @@
    "cat": "sport",
    "sub": "basket",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ayant joué pour les Cleveland Cavaliers",
    "answers": [
     {
@@ -84701,7 +84701,7 @@
    "cat": "sport",
    "sub": "tennis",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs ou joueuses de tennis italiens",
    "answers": [
     {
@@ -84859,7 +84859,7 @@
    "cat": "sport",
    "sub": "rugby",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 joueurs de rugby irlandais",
    "answers": [
     {
@@ -85589,7 +85589,7 @@
    "cat": "histoire",
    "sub": "pol-int",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 dirigeants africains célèbres depuis les indépendances",
    "answers": [
     {
@@ -86321,7 +86321,7 @@
    "cat": "arts",
    "sub": "litt-fr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 écrivains lauréats du prix Goncourt",
    "answers": [
     {
@@ -86374,7 +86374,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 photographes célèbres",
    "answers": [
     {
@@ -87206,7 +87206,7 @@
    "id": "animation-n06",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de la saga L'Âge de glace",
    "answers": [
     {
@@ -87310,7 +87310,7 @@
    "id": "animation-n08",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de Naruto (manga ou dessin animé)",
    "answers": [
     {
@@ -87466,7 +87466,7 @@
    "id": "animation-n11",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de Kung Fu Panda",
    "answers": [
     {
@@ -87518,7 +87518,7 @@
    "id": "animation-n12",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de Cars (Pixar)",
    "answers": [
     {
@@ -87570,7 +87570,7 @@
    "id": "animation-n13",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de Monstres et Cie (Pixar)",
    "answers": [
     {
@@ -87622,7 +87622,7 @@
    "id": "animation-n14",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages des Indestructibles (Pixar)",
    "answers": [
     {
@@ -88350,7 +88350,7 @@
    "id": "animation-n28",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de Peppa Pig",
    "answers": [
     {
@@ -88402,7 +88402,7 @@
    "id": "animation-n29",
    "cat": "divertissement",
    "sub": "animation",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 dessins animés pour les tout-petits diffusés depuis 2010",
    "answers": [
     {
@@ -89858,7 +89858,7 @@
    "id": "series-n16",
    "cat": "divertissement",
    "sub": "series",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de la série Le Prince de Bel-Air",
    "answers": [
     {
@@ -91106,7 +91106,7 @@
    "id": "jv-n10",
    "cat": "divertissement",
    "sub": "jv",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de jeux Nintendo qui ne viennent pas de l'univers de Mario",
    "answers": [
     {
@@ -93972,7 +93972,7 @@
    "id": "musique-int-n21",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 artistes ou groupes de K-pop",
    "answers": [
     {
@@ -94495,7 +94495,7 @@
    "cat": "divertissement",
    "sub": "chanson-fr",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 DJ ou groupes français de musique électronique",
    "answers": [
     {
@@ -96107,7 +96107,7 @@
    "id": "villes-n01",
    "cat": "geo",
    "sub": "villes",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 mégapoles de plus de 10 millions d'habitants (agglomération)",
    "answers": [
     {
@@ -96732,7 +96732,7 @@
    "id": "quotidien-n18",
    "cat": "divers",
    "sub": "quotidien",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 matières, options ou épreuves du lycée général avant la réforme du bac de 2021",
    "answers": [
     {
@@ -99973,7 +99973,7 @@
    "cat": "arts",
    "sub": "beaux-arts",
    "person": true,
-   "lvl": "moyenne",
+   "lvl": "dure",
    "q": "Citez 9 artistes contemporains ou de street art (actifs après 1980)",
    "answers": [
     {
@@ -100233,7 +100233,7 @@
    "id": "jeunesse-n16",
    "cat": "arts",
    "sub": "jeunesse",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 créatures ou animaux magiques de l'univers Harry Potter",
    "answers": [
     {
@@ -100389,7 +100389,7 @@
    "id": "jeux-n03",
    "cat": "divertissement",
    "sub": "jeux",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 gammes ou univers de LEGO",
    "answers": [
     {
@@ -101015,7 +101015,7 @@
    "id": "jv-n19",
    "cat": "divertissement",
    "sub": "jv",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 jeux vidéo sur ordinateur (PC) célèbres des années 1990 et 2000",
    "answers": [
     {
@@ -101380,7 +101380,7 @@
    "id": "cine-int-n22",
    "cat": "divertissement",
    "sub": "cine-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 personnages de la prélogie Star Wars (épisodes I à III)",
    "answers": [
     {
@@ -101484,7 +101484,7 @@
    "id": "musique-int-n23",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de Justin Bieber",
    "answers": [
     {
@@ -102004,7 +102004,7 @@
    "id": "musique-int-n25",
    "cat": "divertissement",
    "sub": "musique-int",
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 chansons de David Guetta (seul ou en featuring)",
    "answers": [
     {
@@ -102369,7 +102369,7 @@
    "cat": "sport",
    "sub": "autres",
    "person": true,
-   "lvl": "facile",
+   "lvl": "moyenne",
    "q": "Citez 9 catcheurs vedettes de la WWE depuis 1995",
    "answers": [
     {

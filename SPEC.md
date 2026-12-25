@@ -312,3 +312,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.18.3 (55) — Bombe plus connue
 
 - Demande d'Apolline (sans lui dire laquelle) : bombe des dessins animés 90-2000 remplacée par une série plus connue, lancée en 2013.
+
+## v0.19.0 (56) — Recalage des niveaux
+
+- Demande d'Apolline. Constat (sauvegarde du 23/12, 68 questions) : hors sport, « facile » ne rapportait que 46 % des points, « normale » 18 %, « dure » 7 % ; 25 notes « dure » sur 37.
+- Règles appliquées : 1) structure — « facile » exige au moins 5 réponses à 1 point, « normale » au moins 3 ; une « dure » avec 5 réponses à 1 point ou plus et un sujet grand public remonte en « normale » ; 2) jugement — un sujet spécialisé (palmarès sportifs pointus, effectifs de clubs, œuvres d'un artiste ancien, etc.) descend d'un cran.
+- Résultat : 309 changements (204 facile → normale, 98 normale → dure, 7 dure → normale). Base : 771 faciles, 614 normales, 575 dures (avant : 975 / 501 / 484).
