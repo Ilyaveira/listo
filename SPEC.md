@@ -272,3 +272,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.16.2 (46) — Explication des modes de jeu
 
 - Demande d'Apolline : le mode 1 téléphone est sélectionné par défaut, et une phrase courte sous les boutons explique le mode choisi (1 téléphone : on se passe le téléphone ; En ligne : chacun sur son téléphone, avec un code ; Animateur : une personne lit, les autres répondent, sans score). Toucher le mode déjà choisi ne le désélectionne plus.
+
+## v0.16.3 (47) — Modes : compétition ou sans score
+
+- Demande d'Apolline : préciser que 1 téléphone et En ligne sont des compétitions. Phrases : « 🏆 Compétition : chacun son tour, sur ce seul téléphone. » ; « 🏆 Compétition : chacun sur son téléphone, l'un crée la partie, les autres entrent son code. » ; « 🤝 Sans score : une personne lit les questions à voix haute, les autres répondent. »

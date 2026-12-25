@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.16.2 (46)';
+  const APP_V = '0.16.3 (47)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -262,7 +262,7 @@ if (typeof document !== 'undefined') (function () {
 
   /* ---------- Accueil ---------- */
   let cfgOpen = true, cfgAuto = true, mode = 'one';   // réglages ouverts par défaut si l'écran le permet, puis au choix de l'utilisateur            // mode : 'one' | 'online' | 'anim' — imposé avant de lancer, non mémorisé
-  const MODE_DESC = { one: 'Vous jouez à tour de rôle en vous passant ce téléphone.', online: 'Chacun joue sur son téléphone : l’un crée la partie, les autres entrent son code.', anim: 'Une personne lit les questions à voix haute, les autres répondent. Sans score.' };
+  const MODE_DESC = { one: '🏆 Compétition : chacun son tour, sur ce seul téléphone.', online: '🏆 Compétition : chacun sur son téléphone, l’un crée la partie, les autres entrent son code.', anim: '🤝 Sans score : une personne lit les questions à voix haute, les autres répondent.' };
   const MODES = [['one', '📱', '1 téléphone'], ['online', '🌐', 'En ligne'], ['anim', '🎤', 'Animateur']];
   const animPool = () => poolFor(store.prefs.subs).filter(q => store.prefs.animLvl !== 'easy' || q.lvl === 'facile');
   const CAT_SHORT = { sport: 'Sport', arts: 'Arts', divertissement: 'Culture pop', histoire: 'Histoire', geo: 'Géo', gastro: 'Gastro', science: 'Sciences', divers: 'Société' };
