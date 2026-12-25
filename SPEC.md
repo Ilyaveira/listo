@@ -298,3 +298,8 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.18.0 (52) — Tutoriel
 
 - Trois écrans (principe, points et bombe, modes), affichés au premier lancement sur un téléphone qui n'a encore vu aucune question, puis à tout moment via « ❓ Règles » sur l'accueil. « Passer » ou « C'est parti ! » mémorise qu'il a été vu.
+
+## v0.18.1 (53) — Vérification des questions, lot 1
+
+- Relu : les 301 questions « années 90 » et les 166 questions datées (« jusqu'en… », « en 2024/2025 »). Relecture de mémoire, sauf points vérifiés en ligne (Seinfeld, Saiyan).
+- Corrigé : bombe Angèle → Jean-Jacques Goldman (« révélés depuis 2000 ») ; Seinfeld (1989) → Dawson (« séries lancées dans les années 1990 ») ; bombe Les Mystérieuses Cités d'or → Bluey (dessins animés 90-2000) ; Le Pianiste → Love Actually (films US/UK 2000-2010) ; « Le Croc » → Le capitaine de la garde (Raiponce) ; notes nettoyées (Saiyan n'est pas une chanson d'Angèle, titres incertains retirés, statut de Socrate en philo).
