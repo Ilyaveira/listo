@@ -303,3 +303,8 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - Relu : les 301 questions « années 90 » et les 166 questions datées (« jusqu'en… », « en 2024/2025 »). Relecture de mémoire, sauf points vérifiés en ligne (Seinfeld, Saiyan).
 - Corrigé : bombe Angèle → Jean-Jacques Goldman (« révélés depuis 2000 ») ; Seinfeld (1989) → Dawson (« séries lancées dans les années 1990 ») ; bombe Les Mystérieuses Cités d'or → Bluey (dessins animés 90-2000) ; Le Pianiste → Love Actually (films US/UK 2000-2010) ; « Le Croc » → Le capitaine de la garde (Raiponce) ; notes nettoyées (Saiyan n'est pas une chanson d'Angèle, titres incertains retirés, statut de Socrate en philo).
+
+## v0.18.2 (54) — Vérification des questions, lot 2
+
+- Demande d'Apolline : bombes moins évidentes. « Révélés depuis 2000 » : Jean-Jacques Goldman → -M- (révélé en 1998, *Le Baptême*). Dessins animés 90-2000 : Bluey → Miraculous (TF1, octobre 2015).
+- Relu : les 1 144 questions restantes non vérifiées (histoire, divertissement, sport, géographie, sciences, arts, société, gastronomie). Aucune erreur trouvée. Points douteux vérifiés en ligne : Rommel jamais membre du NSDAP, Gravelines-Dunkerque jamais champion de France, Gaudu sans victoire d'étape sur le Tour jusqu'en 2024.
