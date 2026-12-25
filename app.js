@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.18.2 (54)';
+  const APP_V = '0.18.3 (55)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];

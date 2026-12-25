@@ -308,3 +308,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 
 - Demande d'Apolline : bombes moins évidentes. « Révélés depuis 2000 » : Jean-Jacques Goldman → -M- (révélé en 1998, *Le Baptême*). Dessins animés 90-2000 : Bluey → Miraculous (TF1, octobre 2015).
 - Relu : les 1 144 questions restantes non vérifiées (histoire, divertissement, sport, géographie, sciences, arts, société, gastronomie). Aucune erreur trouvée. Points douteux vérifiés en ligne : Rommel jamais membre du NSDAP, Gravelines-Dunkerque jamais champion de France, Gaudu sans victoire d'étape sur le Tour jusqu'en 2024.
+
+## v0.18.3 (55) — Bombe plus connue
+
+- Demande d'Apolline (sans lui dire laquelle) : bombe des dessins animés 90-2000 remplacée par une série plus connue, lancée en 2013.

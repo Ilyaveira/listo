@@ -1,4 +1,4 @@
-const V='listo-v54';
+const V='listo-v55';
 const FILES=['./','index.html','style.css','app.js','questions.json','manifest.webmanifest?v=8','icon-chrono.svg','icon-chrono-192.png','icon-chrono-512.png','online.js','peerjs.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
