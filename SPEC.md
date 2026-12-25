@@ -294,3 +294,7 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 ## v0.17.3 (51) — Profils en haut de Stats
 
 - Demande d'Apolline : la carte « Profils enregistrés » passe en haut de l'onglet 📊 Stats, au-dessus du tableau des statistiques.
+
+## v0.18.0 (52) — Tutoriel
+
+- Trois écrans (principe, points et bombe, modes), affichés au premier lancement sur un téléphone qui n'a encore vu aucune question, puis à tout moment via « ❓ Règles » sur l'accueil. « Passer » ou « C'est parti ! » mémorise qu'il a été vu.

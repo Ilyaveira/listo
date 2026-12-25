@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.17.3 (51)';
+  const APP_V = '0.18.0 (52)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -222,11 +222,35 @@ if (typeof document !== 'undefined') (function () {
   const buzz = p => { if (navigator.vibrate) navigator.vibrate(p); };
   const keepAwake = async on => { try { if (on && 'wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); else if (!on && wake) { await wake.release(); wake = null; } } catch { } };
 
-  const boot = d => { DATA = d; home(); };
+  const boot = d => { DATA = d; if (!store.prefs.tuto && !Object.keys(store.seen).length) tuto(0); else home(); };
   if (window.NEUF_DATA) setTimeout(() => boot(window.NEUF_DATA));
   else fetch('questions.json').then(r => r.json()).then(boot).catch(() => { $app.innerHTML = '<p style="color:#fff">Impossible de charger questions.json</p>'; });
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => { });
   if ('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(() => { });
+
+
+  // Tutoriel : 3 écrans au premier lancement (aucune question encore vue), puis via « Aide » sur l'accueil
+  const TUTO = [
+    ['🎯', 'Le principe', `<p>Chaque question demande de <b>citer 9 choses</b>. Les 9 réponses sont cachées et un chrono tourne : dites-en le plus possible à voix haute avant la fin.</p>
+      <div class="tdemo"><p class="q sm">Citez 9 pays d'Amérique du Sud</p><div class="list"><div class="ans hit"><span>✔ Brésil</span><b>1</b></div><div class="ans hit"><span>✔ Pérou</span><b>1</b></div><div class="ans veil"><span class="blur">████████</span><b>2</b></div><div class="ans veil"><span class="blur">██████</span><b>5</b></div></div></div>`],
+    ['⭐', 'Les points', `<p>Chaque réponse vaut <b>1, 2 ou 5 points</b> : plus elle est rare, plus elle rapporte.</p>
+      <p>💣 Une <b>bombe</b> se cache aussi : une réponse piège qui a l'air juste mais ne l'est pas. La dire coûte <b>5 points</b>.</p>
+      <div class="tdemo"><div class="list"><div class="ans"><span>Argentine</span><b>1</b></div><div class="ans"><span>Uruguay</span><b>2</b></div><div class="ans"><span>Suriname</span><b>5</b></div><div class="ans bomb"><span>💣 Mexique</span><b>−5</b></div></div></div>`],
+    ['🎮', 'Les modes', `<p><b>⚔️ Battle</b> : compétition, chacun son tour, le plus de points gagne. Sur un seul téléphone, c'est le joueur suivant qui le tient et touche les réponses dites.</p>
+      <p><b>🎤 Quiz libre</b> : pour le plaisir, sans points. Une personne lit les questions et coche, les autres répondent.</p>
+      <p>Les deux se jouent sur <b>📱 1 téléphone</b> (on se le passe) ou <b>🌐 En ligne</b> (chacun le sien, avec un code de 4 lettres).</p>`],
+  ];
+  function tuto(i) {
+    const [ic, ti, body] = TUTO[i], last = i === TUTO.length - 1;
+    view(`<div class="tuto"><p class="tstep">${TUTO.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}</p>
+      <section class="card"><div class="tic">${ic}</div><h2 class="center">${ti}</h2>${body}</section>
+      <button class="cta" id="tnx">${last ? "▶ C'est parti !" : 'Suivant →'}</button>
+      ${last ? (i ? '<button class="ghost" id="tpv">← Précédent</button>' : '') : `<button class="ghost" id="tsk">Passer</button>`}</div>`, 'tutorial');
+    const done = () => { store.prefs.tuto = true; save(); home(); };
+    $('#tnx').onclick = () => last ? done() : tuto(i + 1);
+    if ($('#tsk')) $('#tsk').onclick = done;
+    if ($('#tpv')) $('#tpv').onclick = () => tuto(i - 1);
+  }
 
   const TX = () => DATA.taxonomy;
   const catIcon = c => (TX()[c] || {}).icon || '❓';
@@ -324,7 +348,7 @@ if (typeof document !== 'undefined') (function () {
 <i class="sp"></i>
       <button class="cta" id="go" ${ok ? '' : 'disabled'}>${mode ? '▶ Lancer la partie' : '▶ Lancer la partie <small>· choisis un mode</small>'}</button>
 <i class="sp"></i>
-      <nav class="tabs icons"><button id="st"><i>📊</i>Stats</button><button id="dt"><i>🗂️</i>Données</button><button id="snd"><i>${pf.sound ? '🔊' : '🔇'}</i>${pf.sound ? 'Son' : 'Muet'}</button></nav>`, 'home', stay);
+      <nav class="tabs icons"><button id="hlp"><i>❓</i>Règles</button><button id="st"><i>📊</i>Stats</button><button id="dt"><i>🗂️</i>Données</button><button id="snd"><i>${pf.sound ? '🔊' : '🔇'}</i>${pf.sound ? 'Son' : 'Muet'}</button></nav>`, 'home', stay);
     fitHome();
     $('#cfg').ontoggle = () => { if ($('#cfg').open === cfgOpen) return; cfgOpen = $('#cfg').open; cfgAuto = false; fitHome(); };
     const readNames = () => { };
@@ -361,6 +385,7 @@ if (typeof document !== 'undefined') (function () {
     $('#snd').onclick = () => { readNames(); pf.sound = !pf.sound; save(); if (pf.sound) SFX.hit(5); home(true); };
     $('#go').onclick = () => { if (!ok) return; readNames(); audio(); if (mode === 'one') startRound(); else if (mode === 'online') window.LISTO.online(); else if (where === 'online') window.LISTO.online('anim'); else animStart(); };
     $('#st').onclick = () => { readNames(); stats(); };
+    $('#hlp').onclick = () => tuto(0);
     $('#dt').onclick = () => { readNames(); data(); };
   }
   function handicapStatus() {
