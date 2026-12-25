@@ -318,3 +318,10 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Demande d'Apolline. Constat (sauvegarde du 23/12, 68 questions) : hors sport, « facile » ne rapportait que 46 % des points, « normale » 18 %, « dure » 7 % ; 25 notes « dure » sur 37.
 - Règles appliquées : 1) structure — « facile » exige au moins 5 réponses à 1 point, « normale » au moins 3 ; une « dure » avec 5 réponses à 1 point ou plus et un sujet grand public remonte en « normale » ; 2) jugement — un sujet spécialisé (palmarès sportifs pointus, effectifs de clubs, œuvres d'un artiste ancien, etc.) descend d'un cran.
 - Résultat : 309 changements (204 facile → normale, 98 normale → dure, 7 dure → normale). Base : 771 faciles, 614 normales, 575 dures (avant : 975 / 501 / 484).
+
+## v0.19.1 (57) — Barème minimum et questions faciles
+
+- Règle demandée par Apolline : chaque question a au moins une réponse à 5 points et au moins deux réponses à 2 points.
+- Mise en conformité de 909 questions (599 faciles, 272 normales, 38 dures) : faute de classement fin dans un même groupe, la dernière réponse à 2 points de la liste passe à 5 points, et si besoin la dernière réponse à 1 point passe à 2 points. Aucune question facile ne descend sous 5 réponses à 1 point.
+- 42 nouvelles questions faciles pour des joueurs nés dans les années 1990 en France (barème 6 × 1, 2 × 2, 1 × 5), sur des thèmes absents de la base (vérification de proximité avec les 1 960 questions existantes) : plage, tri sélectif, mariage, Halloween, Pâques, Nouvel An, émotions, qualités, fête foraine, maquillage, coiffures, baskets, crêpes, glaces, chocolat, petit-déjeuner, burger, sandwichs, barbecue, styles de musique, festivals, personnages d'histoire de l'école primaire, Titeuf, films de Noël, grandes villes, restaurant asiatique, santé, animaux de montagne, drapeaux tricolores, etc.
+- Base : 2 002 questions.
