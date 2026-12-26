@@ -1018,19 +1018,19 @@
     },
     {
      "t": "Legolas",
-     "p": 2
+     "p": 1
+    },
+    {
+     "t": "Sam",
+     "p": 1
     },
     {
      "t": "Gimli",
      "p": 2
     },
     {
-     "t": "Sam",
-     "p": 2
-    },
-    {
      "t": "Boromir",
-     "p": 5
+     "p": 2
     },
     {
      "t": "Merry",
@@ -1908,16 +1908,16 @@
      "p": 2
     },
     {
-     "t": "Gabon",
-     "p": 2
-    },
-    {
      "t": "Congo (Brazzaville)",
      "p": 2
     },
     {
      "t": "République démocratique du Congo",
      "p": 2
+    },
+    {
+     "t": "Gabon",
+     "p": 5
     },
     {
      "t": "Indonésie",
@@ -3636,15 +3636,15 @@
      "p": 2
     },
     {
-     "t": "Pakistan",
+     "t": "Nouvelle-Zélande",
      "p": 2
+    },
+    {
+     "t": "Pakistan",
+     "p": 5
     },
     {
      "t": "Chili",
-     "p": 2
-    },
-    {
-     "t": "Nouvelle-Zélande",
      "p": 5
     }
    ],
@@ -5770,14 +5770,6 @@
      "p": 2
     },
     {
-     "t": "Galerie des Offices",
-     "p": 2
-    },
-    {
-     "t": "Musée de l'Ermitage",
-     "p": 2
-    },
-    {
      "t": "National Gallery",
      "p": 2
     },
@@ -5791,6 +5783,14 @@
     },
     {
      "t": "Tate Modern",
+     "p": 2
+    },
+    {
+     "t": "Galerie des Offices",
+     "p": 5
+    },
+    {
+     "t": "Musée de l'Ermitage",
      "p": 5
     }
    ],
@@ -7028,7 +7028,7 @@
     },
     {
      "t": "Dracaufeu",
-     "p": 2
+     "p": 1
     },
     {
      "t": "Rondoudou",
@@ -8031,15 +8031,15 @@
      "p": 2
     },
     {
-     "t": "Talonneur",
-     "p": 2
-    },
-    {
      "t": "Deuxième ligne",
      "p": 2
     },
     {
      "t": "Troisième ligne",
+     "p": 2
+    },
+    {
+     "t": "Talonneur",
      "p": 5
     }
    ],
@@ -8139,11 +8139,11 @@
      "p": 2
     },
     {
-     "t": "Jeannie Longo",
+     "t": "Clarisse Agbegnenou",
      "p": 2
     },
     {
-     "t": "Clarisse Agbegnenou",
+     "t": "Jeannie Longo",
      "p": 5
     }
    ],
@@ -9123,7 +9123,7 @@
     },
     {
      "t": "Farfalle",
-     "p": 2
+     "p": 1
     },
     {
      "t": "Fusilli",
@@ -9810,11 +9810,11 @@
      "p": 2
     },
     {
-     "t": "Languedoc-Roussillon",
+     "t": "Provence",
      "p": 2
     },
     {
-     "t": "Provence",
+     "t": "Languedoc-Roussillon",
      "p": 5
     }
    ],
@@ -11527,11 +11527,11 @@
      "p": 2
     },
     {
-     "t": "Mante religieuse",
+     "t": "Cigale",
      "p": 2
     },
     {
-     "t": "Cigale",
+     "t": "Mante religieuse",
      "p": 5
     }
    ],
@@ -11839,11 +11839,11 @@
      "p": 2
     },
     {
-     "t": "Adjudant",
+     "t": "Commandant",
      "p": 2
     },
     {
-     "t": "Commandant",
+     "t": "Adjudant",
      "p": 5
     }
    ],
@@ -13184,12 +13184,12 @@
      "p": 1
     },
     {
-     "t": "George Weah",
+     "t": "Achraf Hakimi",
      "p": 1
     },
     {
-     "t": "Roger Milla",
-     "p": 1
+     "t": "George Weah",
+     "p": 2
     },
     {
      "t": "Riyad Mahrez",
@@ -13200,7 +13200,7 @@
      "p": 2
     },
     {
-     "t": "Achraf Hakimi",
+     "t": "Roger Milla",
      "p": 5
     }
    ],
@@ -13354,11 +13354,11 @@
      "p": 2
     },
     {
-     "t": "Pavel Nedvěd",
+     "t": "Roberto Baggio",
      "p": 2
     },
     {
-     "t": "Roberto Baggio",
+     "t": "Pavel Nedvěd",
      "p": 5
     }
    ],
@@ -14873,15 +14873,15 @@
      "p": 1
     },
     {
-     "t": "Kareem Abdul-Jabbar",
-     "p": 2
-    },
-    {
      "t": "Nikola Jokić",
      "p": 2
     },
     {
      "t": "Giannis Antetokounmpo",
+     "p": 2
+    },
+    {
+     "t": "Kareem Abdul-Jabbar",
      "p": 5
     }
    ],
@@ -15235,15 +15235,7 @@
      "p": 1
     },
     {
-     "t": "Karl Malone",
-     "p": 2
-    },
-    {
      "t": "Dirk Nowitzki",
-     "p": 2
-    },
-    {
-     "t": "Wilt Chamberlain",
      "p": 2
     },
     {
@@ -15252,6 +15244,14 @@
     },
     {
      "t": "Shaquille O'Neal",
+     "p": 2
+    },
+    {
+     "t": "Karl Malone",
+     "p": 5
+    },
+    {
+     "t": "Wilt Chamberlain",
      "p": 5
     }
    ],
@@ -15824,15 +15824,15 @@
      "p": 1
     },
     {
-     "t": "Boris Becker",
-     "p": 2
-    },
-    {
      "t": "John McEnroe",
      "p": 2
     },
     {
      "t": "Carlos Alcaraz",
+     "p": 2
+    },
+    {
+     "t": "Boris Becker",
      "p": 5
     }
    ],
@@ -24111,15 +24111,7 @@
      "p": 1
     },
     {
-     "t": "Les Mangeurs de pommes de terre",
-     "p": 2
-    },
-    {
      "t": "Terrasse du café le soir",
-     "p": 2
-    },
-    {
-     "t": "L'Église d'Auvers-sur-Oise",
      "p": 2
     },
     {
@@ -24128,6 +24120,14 @@
     },
     {
      "t": "Les Iris",
+     "p": 2
+    },
+    {
+     "t": "Les Mangeurs de pommes de terre",
+     "p": 5
+    },
+    {
+     "t": "L'Église d'Auvers-sur-Oise",
      "p": 5
     }
    ],
@@ -24960,11 +24960,11 @@
      "p": 2
     },
     {
-     "t": "Chimère",
+     "t": "Sphinx",
      "p": 2
     },
     {
-     "t": "Sphinx",
+     "t": "Chimère",
      "p": 5
     }
    ],
@@ -25064,11 +25064,11 @@
      "p": 2
     },
     {
-     "t": "Patrocle",
+     "t": "Cassandre",
      "p": 2
     },
     {
-     "t": "Cassandre",
+     "t": "Patrocle",
      "p": 5
     }
    ],
@@ -28300,15 +28300,15 @@
      "p": 2
     },
     {
-     "t": "Voyage au bout de l'enfer",
-     "p": 2
-    },
-    {
      "t": "Il était une fois en Amérique",
      "p": 2
     },
     {
      "t": "Heat",
+     "p": 2
+    },
+    {
+     "t": "Voyage au bout de l'enfer",
      "p": 5
     }
    ],
@@ -29035,11 +29035,11 @@
      "p": 2
     },
     {
-     "t": "House of Cards",
+     "t": "Emily in Paris",
      "p": 2
     },
     {
-     "t": "Emily in Paris",
+     "t": "House of Cards",
      "p": 5
     }
    ],
@@ -32740,11 +32740,11 @@
      "p": 2
     },
     {
-     "t": "Master Chief",
+     "t": "Rayman",
      "p": 2
     },
     {
-     "t": "Rayman",
+     "t": "Master Chief",
      "p": 5
     }
    ],
@@ -33830,15 +33830,15 @@
      "p": 2
     },
     {
-     "t": "Meccano",
-     "p": 2
-    },
-    {
      "t": "Majorette",
      "p": 2
     },
     {
      "t": "Polly Pocket",
+     "p": 2
+    },
+    {
+     "t": "Meccano",
      "p": 5
     }
    ],
@@ -37803,11 +37803,11 @@
      "p": 2
     },
     {
-     "t": "Australie",
+     "t": "Belgique",
      "p": 2
     },
     {
-     "t": "Belgique",
+     "t": "Australie",
      "p": 5
     }
    ],
@@ -39404,14 +39404,6 @@
      "p": 1
     },
     {
-     "t": "Georges Pompidou",
-     "p": 1
-    },
-    {
-     "t": "Valéry Giscard d'Estaing",
-     "p": 1
-    },
-    {
      "t": "François Mitterrand",
      "p": 1
     },
@@ -39425,10 +39417,18 @@
     },
     {
      "t": "François Hollande",
-     "p": 2
+     "p": 1
     },
     {
      "t": "Emmanuel Macron",
+     "p": 1
+    },
+    {
+     "t": "Georges Pompidou",
+     "p": 2
+    },
+    {
+     "t": "Valéry Giscard d'Estaing",
      "p": 2
     },
     {
@@ -40896,11 +40896,11 @@
      "p": 2
     },
     {
-     "t": "Mauritanie",
+     "t": "Malaisie",
      "p": 2
     },
     {
-     "t": "Malaisie",
+     "t": "Mauritanie",
      "p": 5
     }
    ],
@@ -41148,19 +41148,19 @@
      "p": 1
     },
     {
-     "t": "Lima",
-     "p": 2
-    },
-    {
      "t": "Santiago",
      "p": 2
     },
     {
-     "t": "Bogota",
+     "t": "La Havane",
      "p": 2
     },
     {
-     "t": "La Havane",
+     "t": "Lima",
+     "p": 5
+    },
+    {
+     "t": "Bogota",
      "p": 5
     }
    ],
@@ -42968,10 +42968,6 @@
      "p": 1
     },
     {
-     "t": "Évreux",
-     "p": 2
-    },
-    {
      "t": "Dieppe",
      "p": 2
     },
@@ -42981,6 +42977,10 @@
     },
     {
      "t": "Honfleur",
+     "p": 2
+    },
+    {
+     "t": "Évreux",
      "p": 5
     }
    ],
@@ -44380,11 +44380,11 @@
      "p": 2
     },
     {
-     "t": "Golfe de Botnie",
+     "t": "Golfe de Saint-Tropez",
      "p": 2
     },
     {
-     "t": "Golfe de Saint-Tropez",
+     "t": "Golfe de Botnie",
      "p": 5
     }
    ],
@@ -45208,15 +45208,15 @@
      "p": 1
     },
     {
-     "t": "Cathédrale Saint-Paul",
-     "p": 2
-    },
-    {
      "t": "Trafalgar Square",
      "p": 2
     },
     {
      "t": "Piccadilly Circus",
+     "p": 2
+    },
+    {
+     "t": "Cathédrale Saint-Paul",
      "p": 5
     }
    ],
@@ -45988,15 +45988,15 @@
      "p": 1
     },
     {
-     "t": "Nvidia",
-     "p": 2
-    },
-    {
      "t": "Intel",
      "p": 2
     },
     {
      "t": "IBM",
+     "p": 2
+    },
+    {
+     "t": "Nvidia",
      "p": 5
     }
    ],
@@ -46148,11 +46148,11 @@
      "p": 2
     },
     {
-     "t": "CIC",
+     "t": "La Banque Postale",
      "p": 2
     },
     {
-     "t": "La Banque Postale",
+     "t": "CIC",
      "p": 5
     }
    ],
@@ -50099,15 +50099,15 @@
      "p": 2
     },
     {
-     "t": "Noix du Brésil",
+     "t": "Châtaigne",
      "p": 2
+    },
+    {
+     "t": "Noix du Brésil",
+     "p": 5
     },
     {
      "t": "Noix de macadamia",
-     "p": 2
-    },
-    {
-     "t": "Châtaigne",
      "p": 5
     }
    ],
@@ -53171,11 +53171,11 @@
      "p": 2
     },
     {
-     "t": "Varan",
+     "t": "Gecko",
      "p": 2
     },
     {
-     "t": "Gecko",
+     "t": "Varan",
      "p": 5
     }
    ],
@@ -53327,11 +53327,11 @@
      "p": 2
     },
     {
-     "t": "Milan",
+     "t": "Condor",
      "p": 2
     },
     {
-     "t": "Condor",
+     "t": "Milan",
      "p": 5
     }
    ],
@@ -63269,15 +63269,15 @@
      "p": 2
     },
     {
-     "t": "504",
+     "t": "3008",
      "p": 2
+    },
+    {
+     "t": "504",
+     "p": 5
     },
     {
      "t": "404",
-     "p": 2
-    },
-    {
-     "t": "3008",
      "p": 5
     }
    ],
@@ -63729,16 +63729,12 @@
      "p": 1
     },
     {
-     "t": "Epsilon",
-     "p": 1
-    },
-    {
      "t": "Pi",
      "p": 1
     },
     {
      "t": "Oméga",
-     "p": 2
+     "p": 1
     },
     {
      "t": "Sigma",
@@ -63746,6 +63742,10 @@
     },
     {
      "t": "Lambda",
+     "p": 2
+    },
+    {
+     "t": "Epsilon",
      "p": 5
     }
    ],
@@ -64089,10 +64089,6 @@
      "p": 1
     },
     {
-     "t": "Michel Platini",
-     "p": 1
-    },
-    {
      "t": "Karim Benzema",
      "p": 1
     },
@@ -64101,15 +64097,19 @@
      "p": 1
     },
     {
+     "t": "Paul Pogba",
+     "p": 1
+    },
+    {
+     "t": "Michel Platini",
+     "p": 2
+    },
+    {
      "t": "Franck Ribéry",
      "p": 2
     },
     {
      "t": "Eric Cantona",
-     "p": 2
-    },
-    {
-     "t": "Paul Pogba",
      "p": 5
     }
    ],
@@ -64158,11 +64158,11 @@
      "p": 2
     },
     {
-     "t": "San Siro",
+     "t": "Maracanã",
      "p": 2
     },
     {
-     "t": "Maracanã",
+     "t": "San Siro",
      "p": 5
     }
    ],
@@ -64314,11 +64314,11 @@
      "p": 2
     },
     {
-     "t": "Larry Bird",
+     "t": "Victor Wembanyama",
      "p": 2
     },
     {
-     "t": "Victor Wembanyama",
+     "t": "Larry Bird",
      "p": 5
     }
    ],
@@ -64616,23 +64616,23 @@
      "p": 1
     },
     {
-     "t": "Marie-José Pérec",
-     "p": 1
-    },
-    {
-     "t": "Laure Manaudou",
-     "p": 1
-    },
-    {
-     "t": "Alain Prost",
-     "p": 2
-    },
-    {
      "t": "Kylian Mbappé",
-     "p": 2
+     "p": 1
     },
     {
      "t": "Léon Marchand",
+     "p": 1
+    },
+    {
+     "t": "Marie-José Pérec",
+     "p": 2
+    },
+    {
+     "t": "Laure Manaudou",
+     "p": 2
+    },
+    {
+     "t": "Alain Prost",
      "p": 5
     }
    ],
@@ -65566,15 +65566,15 @@
      "p": 1
     },
     {
-     "t": "Gulliver",
-     "p": 2
-    },
-    {
      "t": "Dracula",
      "p": 2
     },
     {
      "t": "Pinocchio",
+     "p": 2
+    },
+    {
+     "t": "Gulliver",
      "p": 5
     }
    ],
@@ -65828,15 +65828,15 @@
      "p": 1
     },
     {
-     "t": "Aurore",
-     "p": 2
-    },
-    {
      "t": "Mulan",
      "p": 2
     },
     {
      "t": "Vaiana",
+     "p": 2
+    },
+    {
+     "t": "Aurore",
      "p": 5
     }
    ],
@@ -65984,15 +65984,15 @@
      "p": 1
     },
     {
-     "t": "Colin-maillard",
-     "p": 2
-    },
-    {
      "t": "Pierre-feuille-ciseaux",
      "p": 2
     },
     {
      "t": "Un, deux, trois, soleil",
+     "p": 2
+    },
+    {
+     "t": "Colin-maillard",
      "p": 5
     }
    ],
@@ -66040,11 +66040,11 @@
      "p": 2
     },
     {
-     "t": "Jean Gabin",
+     "t": "Christian Clavier",
      "p": 2
     },
     {
-     "t": "Christian Clavier",
+     "t": "Jean Gabin",
      "p": 5
     }
    ],
@@ -66562,15 +66562,15 @@
      "p": 1
     },
     {
-     "t": "Zelda",
-     "p": 2
-    },
-    {
      "t": "GTA",
      "p": 2
     },
     {
      "t": "Sonic",
+     "p": 2
+    },
+    {
+     "t": "Zelda",
      "p": 5
     }
    ],
@@ -66667,15 +66667,15 @@
      "p": 1
     },
     {
-     "t": "Dallas",
-     "p": 2
-    },
-    {
      "t": "Lost",
      "p": 2
     },
     {
      "t": "Breaking Bad",
+     "p": 2
+    },
+    {
+     "t": "Dallas",
      "p": 5
     }
    ],
@@ -68182,11 +68182,11 @@
      "p": 2
     },
     {
-     "t": "Capitole",
+     "t": "Hollywood",
      "p": 2
     },
     {
-     "t": "Hollywood",
+     "t": "Capitole",
      "p": 5
     }
    ],
@@ -68430,10 +68430,6 @@
      "p": 1
     },
     {
-     "t": "Prélèvement",
-     "p": 1
-    },
-    {
      "t": "PayPal",
      "p": 1
     },
@@ -68447,6 +68443,10 @@
     },
     {
      "t": "Apple Pay",
+     "p": 2
+    },
+    {
+     "t": "Prélèvement",
      "p": 5
     }
    ],
@@ -68858,11 +68858,11 @@
      "p": 2
     },
     {
-     "t": "Tarte à la rhubarbe",
+     "t": "Tarte aux framboises",
      "p": 2
     },
     {
-     "t": "Tarte aux framboises",
+     "t": "Tarte à la rhubarbe",
      "p": 5
     }
    ],
@@ -69007,18 +69007,18 @@
     },
     {
      "t": "Cassis",
-     "p": 1
-    },
-    {
-     "t": "Orgeat",
-     "p": 2
-    },
-    {
-     "t": "Violette",
      "p": 2
     },
     {
      "t": "Framboise",
+     "p": 2
+    },
+    {
+     "t": "Orgeat",
+     "p": 5
+    },
+    {
+     "t": "Violette",
      "p": 5
     }
    ],
@@ -69062,15 +69062,15 @@
      "p": 1
     },
     {
-     "t": "Cidre",
-     "p": 2
-    },
-    {
      "t": "Pastis",
      "p": 2
     },
     {
      "t": "Gin",
+     "p": 2
+    },
+    {
+     "t": "Cidre",
      "p": 5
     }
    ],
@@ -69722,20 +69722,20 @@
      "p": 1
     },
     {
-     "t": "Merle",
-     "p": 1
-    },
-    {
-     "t": "Mésange",
-     "p": 1
-    },
-    {
      "t": "Hirondelle",
      "p": 1
     },
     {
      "t": "Corbeau",
      "p": 1
+    },
+    {
+     "t": "Aigle",
+     "p": 1
+    },
+    {
+     "t": "Merle",
+     "p": 2
     },
     {
      "t": "Pie",
@@ -69746,7 +69746,7 @@
      "p": 2
     },
     {
-     "t": "Aigle",
+     "t": "Mésange",
      "p": 5
     }
    ],
@@ -70778,15 +70778,15 @@
      "p": 1
     },
     {
-     "t": "Libraire",
-     "p": 2
-    },
-    {
      "t": "Charcutier",
      "p": 2
     },
     {
      "t": "Pâtissier",
+     "p": 2
+    },
+    {
+     "t": "Libraire",
      "p": 5
     }
    ],
@@ -70886,11 +70886,11 @@
      "p": 2
     },
     {
-     "t": "Tramway",
+     "t": "Moto",
      "p": 2
     },
     {
-     "t": "Moto",
+     "t": "Tramway",
      "p": 5
     }
    ],
@@ -71774,11 +71774,11 @@
      "p": 2
     },
     {
-     "t": "Berthe Morisot",
+     "t": "Édouard Manet",
      "p": 2
     },
     {
-     "t": "Édouard Manet",
+     "t": "Berthe Morisot",
      "p": 5
     }
    ],
@@ -71978,15 +71978,15 @@
      "p": 1
     },
     {
-     "t": "Giselle",
-     "p": 2
-    },
-    {
      "t": "La Belle au bois dormant",
      "p": 2
     },
     {
      "t": "Aïda",
+     "p": 2
+    },
+    {
+     "t": "Giselle",
      "p": 5
     }
    ],
@@ -72138,11 +72138,11 @@
      "p": 2
     },
     {
-     "t": "L'Île au trésor",
+     "t": "Le Petit Nicolas",
      "p": 2
     },
     {
-     "t": "Le Petit Nicolas",
+     "t": "L'Île au trésor",
      "p": 5
     }
    ],
@@ -72331,19 +72331,15 @@
      "p": 1
     },
     {
-     "t": "Jean de Brunhoff",
-     "p": 1
-    },
-    {
-     "t": "Sempé",
-     "p": 1
-    },
-    {
      "t": "Peyo",
      "p": 1
     },
     {
      "t": "Franquin",
+     "p": 1
+    },
+    {
+     "t": "Sempé",
      "p": 2
     },
     {
@@ -72352,6 +72348,10 @@
     },
     {
      "t": "Zep",
+     "p": 2
+    },
+    {
+     "t": "Jean de Brunhoff",
      "p": 5
     }
    ],
@@ -72655,15 +72655,15 @@
      "p": 1
     },
     {
-     "t": "Soupir",
-     "p": 2
-    },
-    {
      "t": "Gamme",
      "p": 2
     },
     {
      "t": "Dièse",
+     "p": 2
+    },
+    {
+     "t": "Soupir",
      "p": 5
     }
    ],
@@ -72707,15 +72707,15 @@
      "p": 1
     },
     {
-     "t": "Alto",
-     "p": 2
-    },
-    {
      "t": "Banjo",
      "p": 2
     },
     {
      "t": "Mandoline",
+     "p": 2
+    },
+    {
+     "t": "Alto",
      "p": 5
     }
    ],
@@ -72807,10 +72807,6 @@
      "p": 1
     },
     {
-     "t": "Entrechat",
-     "p": 1
-    },
-    {
      "t": "Pas de deux",
      "p": 2
     },
@@ -72820,6 +72816,10 @@
     },
     {
      "t": "Petit rat",
+     "p": 2
+    },
+    {
+     "t": "Entrechat",
      "p": 5
     }
    ],
@@ -72916,15 +72916,15 @@
      "p": 1
     },
     {
-     "t": "Essai",
-     "p": 2
-    },
-    {
      "t": "Autobiographie",
      "p": 2
     },
     {
      "t": "Science-fiction",
+     "p": 2
+    },
+    {
+     "t": "Essai",
      "p": 5
     }
    ],
@@ -73020,15 +73020,15 @@
      "p": 1
     },
     {
-     "t": "Fondation",
-     "p": 2
-    },
-    {
      "t": "Vingt Mille Lieues sous les mers",
      "p": 2
     },
     {
      "t": "Frankenstein",
+     "p": 2
+    },
+    {
+     "t": "Fondation",
      "p": 5
     }
    ],
@@ -73180,11 +73180,11 @@
      "p": 2
     },
     {
-     "t": "Utopia",
+     "t": "Eldorado",
      "p": 2
     },
     {
-     "t": "Eldorado",
+     "t": "Utopia",
      "p": 5
     }
    ],
@@ -73328,10 +73328,6 @@
      "p": 1
     },
     {
-     "t": "Burin",
-     "p": 1
-    },
-    {
      "t": "Ciseau",
      "p": 2
     },
@@ -73341,6 +73337,10 @@
     },
     {
      "t": "Marbre",
+     "p": 2
+    },
+    {
+     "t": "Burin",
      "p": 5
     }
    ],
@@ -73644,15 +73644,15 @@
      "p": 1
     },
     {
-     "t": "Tercet",
-     "p": 2
-    },
-    {
      "t": "Pied (ou syllabe)",
      "p": 2
     },
     {
      "t": "Refrain",
+     "p": 2
+    },
+    {
+     "t": "Tercet",
      "p": 5
     }
    ],
@@ -73701,11 +73701,11 @@
      "p": 2
     },
     {
-     "t": "Goethe",
+     "t": "Agatha Christie",
      "p": 2
     },
     {
-     "t": "Agatha Christie",
+     "t": "Goethe",
      "p": 5
     }
    ],
@@ -74069,11 +74069,11 @@
      "p": 2
     },
     {
-     "t": "Lev Yachine",
+     "t": "Mike Maignan",
      "p": 2
     },
     {
-     "t": "Mike Maignan",
+     "t": "Lev Yachine",
      "p": 5
     }
    ],
@@ -74386,11 +74386,11 @@
      "p": 2
     },
     {
-     "t": "Garrincha",
+     "t": "Roberto Carlos",
      "p": 2
     },
     {
-     "t": "Roberto Carlos",
+     "t": "Garrincha",
      "p": 5
     }
    ],
@@ -77378,11 +77378,11 @@
      "p": 2
     },
     {
-     "t": "Bœuf musqué",
+     "t": "Renne (ou caribou)",
      "p": 2
     },
     {
-     "t": "Renne (ou caribou)",
+     "t": "Bœuf musqué",
      "p": 5
     }
    ],
@@ -77634,15 +77634,15 @@
      "p": 1
     },
     {
-     "t": "Tatou",
-     "p": 2
-    },
-    {
      "t": "Bernard-l'ermite",
      "p": 2
     },
     {
      "t": "Langouste",
+     "p": 2
+    },
+    {
+     "t": "Tatou",
      "p": 5
     }
    ],
@@ -77690,11 +77690,11 @@
      "p": 2
     },
     {
-     "t": "Furet",
+     "t": "Tortue",
      "p": 2
     },
     {
-     "t": "Tortue",
+     "t": "Furet",
      "p": 5
     }
    ],
@@ -77998,15 +77998,15 @@
      "p": 1
     },
     {
-     "t": "Tapir",
-     "p": 2
-    },
-    {
      "t": "Orang-outan",
      "p": 2
     },
     {
      "t": "Boa",
+     "p": 2
+    },
+    {
+     "t": "Tapir",
      "p": 5
     }
    ],
@@ -78470,11 +78470,11 @@
      "p": 2
     },
     {
-     "t": "Potentielle",
+     "t": "Sonore",
      "p": 2
     },
     {
-     "t": "Sonore",
+     "t": "Potentielle",
      "p": 5
     }
    ],
@@ -78782,11 +78782,11 @@
      "p": 2
     },
     {
-     "t": "Hypoténuse",
+     "t": "Diagonale",
      "p": 2
     },
     {
-     "t": "Diagonale",
+     "t": "Hypoténuse",
      "p": 5
     }
    ],
@@ -78887,11 +78887,11 @@
      "p": 2
     },
     {
-     "t": "Waze",
+     "t": "Spotify",
      "p": 2
     },
     {
-     "t": "Spotify",
+     "t": "Waze",
      "p": 5
     }
    ],
@@ -79514,11 +79514,11 @@
      "p": 2
     },
     {
-     "t": "Pedro Sánchez",
+     "t": "Narendra Modi",
      "p": 2
     },
     {
-     "t": "Narendra Modi",
+     "t": "Pedro Sánchez",
      "p": 5
     }
    ],
@@ -79618,11 +79618,11 @@
      "p": 2
     },
     {
-     "t": "Guerre du Haut-Karabakh",
+     "t": "Guerre au Mali (Sahel)",
      "p": 2
     },
     {
-     "t": "Guerre au Mali (Sahel)",
+     "t": "Guerre du Haut-Karabakh",
      "p": 5
     }
    ],
@@ -80503,15 +80503,15 @@
      "p": 1
     },
     {
-     "t": "Manifestations de la place Tian'anmen",
-     "p": 2
-    },
-    {
      "t": "Guerres de Yougoslavie",
      "p": 2
     },
     {
      "t": "Mort de Lady Diana",
+     "p": 2
+    },
+    {
+     "t": "Manifestations de la place Tian'anmen",
      "p": 5
     }
    ],
@@ -80608,15 +80608,15 @@
      "p": 1
     },
     {
-     "t": "Leonid Brejnev",
-     "p": 2
-    },
-    {
      "t": "Richard Nixon",
      "p": 2
     },
     {
      "t": "Mao Zedong",
+     "p": 2
+    },
+    {
+     "t": "Leonid Brejnev",
      "p": 5
     }
    ],
@@ -87290,11 +87290,11 @@
      "p": 2
     },
     {
-     "t": "Vector",
+     "t": "Kevin",
      "p": 2
     },
     {
-     "t": "Kevin",
+     "t": "Vector",
      "p": 5
     }
    ],
@@ -87962,15 +87962,15 @@
      "p": 1
     },
     {
-     "t": "Zip",
-     "p": 2
-    },
-    {
      "t": "Le Fou",
      "p": 2
     },
     {
      "t": "Maurice",
+     "p": 2
+    },
+    {
+     "t": "Zip",
      "p": 5
     }
    ],
@@ -92697,15 +92697,15 @@
      "p": 1
     },
     {
-     "t": "Volte-face",
-     "p": 2
-    },
-    {
      "t": "Rock",
      "p": 2
     },
     {
      "t": "Independence Day",
+     "p": 2
+    },
+    {
+     "t": "Volte-face",
      "p": 5
     }
    ],
@@ -94735,11 +94735,11 @@
      "p": 2
     },
     {
-     "t": "Edward Elric",
+     "t": "Ken le Survivant",
      "p": 2
     },
     {
-     "t": "Ken le Survivant",
+     "t": "Edward Elric",
      "p": 5
     }
    ],
@@ -94995,11 +94995,11 @@
      "p": 2
     },
     {
-     "t": "Attestation de déplacement",
+     "t": "Test PCR",
      "p": 2
     },
     {
-     "t": "Test PCR",
+     "t": "Attestation de déplacement",
      "p": 5
     }
    ],
@@ -95043,15 +95043,15 @@
      "p": 1
     },
     {
-     "t": "Subduction",
-     "p": 2
-    },
-    {
      "t": "Cheminée",
      "p": 2
     },
     {
      "t": "Épicentre",
+     "p": 2
+    },
+    {
+     "t": "Subduction",
      "p": 5
     }
    ],
@@ -95099,11 +95099,11 @@
      "p": 2
     },
     {
-     "t": "Transpiration des plantes",
+     "t": "Nappe phréatique",
      "p": 2
     },
     {
-     "t": "Nappe phréatique",
+     "t": "Transpiration des plantes",
      "p": 5
     }
    ],
@@ -95671,11 +95671,11 @@
      "p": 2
     },
     {
-     "t": "Apple TV",
+     "t": "iTunes",
      "p": 2
     },
     {
-     "t": "iTunes",
+     "t": "Apple TV",
      "p": 5
     }
    ],
@@ -95775,11 +95775,11 @@
      "p": 2
     },
     {
-     "t": "Signal",
+     "t": "Zoom",
      "p": 2
     },
     {
-     "t": "Zoom",
+     "t": "Signal",
      "p": 5
     }
    ],
@@ -95827,11 +95827,11 @@
      "p": 2
     },
     {
-     "t": "Caramail",
+     "t": "Dofus",
      "p": 2
     },
     {
-     "t": "Dofus",
+     "t": "Caramail",
      "p": 5
     }
    ],
@@ -96087,11 +96087,11 @@
      "p": 2
     },
     {
-     "t": "Bangladesh",
+     "t": "Russie",
      "p": 2
     },
     {
-     "t": "Russie",
+     "t": "Bangladesh",
      "p": 5
     }
    ],
@@ -96139,11 +96139,11 @@
      "p": 2
     },
     {
-     "t": "Lagos",
+     "t": "Pékin",
      "p": 2
     },
     {
-     "t": "Pékin",
+     "t": "Lagos",
      "p": 5
     }
    ],
@@ -97024,11 +97024,11 @@
      "p": 2
     },
     {
-     "t": "Les Liaisons dangereuses",
+     "t": "L'Étranger",
      "p": 2
     },
     {
-     "t": "L'Étranger",
+     "t": "Les Liaisons dangereuses",
      "p": 5
     }
    ],
@@ -97073,15 +97073,15 @@
      "p": 1
     },
     {
-     "t": "Spinoza",
-     "p": 2
-    },
-    {
      "t": "Rousseau",
      "p": 2
     },
     {
      "t": "Sartre",
+     "p": 2
+    },
+    {
+     "t": "Spinoza",
      "p": 5
     }
    ],
@@ -97445,11 +97445,11 @@
      "p": 2
     },
     {
-     "t": "Narges Mohammadi",
+     "t": "Pussy Riot",
      "p": 2
     },
     {
-     "t": "Pussy Riot",
+     "t": "Narges Mohammadi",
      "p": 5
     }
    ],
@@ -98651,11 +98651,11 @@
      "p": 2
     },
     {
-     "t": "Milky Way",
+     "t": "M&M's",
      "p": 2
     },
     {
-     "t": "M&M's",
+     "t": "Milky Way",
      "p": 5
     }
    ],
@@ -100265,11 +100265,11 @@
      "p": 2
     },
     {
-     "t": "Gobelin",
+     "t": "Licorne",
      "p": 2
     },
     {
-     "t": "Licorne",
+     "t": "Gobelin",
      "p": 5
     }
    ],
@@ -100731,15 +100731,15 @@
      "p": 1
     },
     {
-     "t": "Lénine",
-     "p": 2
-    },
-    {
      "t": "Martin Luther King",
      "p": 2
     },
     {
      "t": "Philippe Pétain",
+     "p": 2
+    },
+    {
+     "t": "Lénine",
      "p": 5
     }
    ],
@@ -101151,11 +101151,11 @@
      "p": 2
     },
     {
-     "t": "Assistant vocal",
+     "t": "Intelligence artificielle générative (ChatGPT)",
      "p": 2
     },
     {
-     "t": "Intelligence artificielle générative (ChatGPT)",
+     "t": "Assistant vocal",
      "p": 5
     }
    ],
@@ -101199,15 +101199,15 @@
      "p": 1
     },
     {
-     "t": "Riz au thon",
-     "p": 2
-    },
-    {
      "t": "Omelette",
      "p": 2
     },
     {
      "t": "Kebab",
+     "p": 2
+    },
+    {
+     "t": "Riz au thon",
      "p": 5
     }
    ],
@@ -102292,15 +102292,15 @@
      "p": 1
     },
     {
-     "t": "Warcraft",
-     "p": 2
-    },
-    {
      "t": "Mortal Kombat",
      "p": 2
     },
     {
      "t": "Détective Pikachu",
+     "p": 2
+    },
+    {
+     "t": "Warcraft",
      "p": 5
     }
    ],
@@ -102449,15 +102449,15 @@
      "p": 1
     },
     {
-     "t": "Jordanie",
-     "p": 2
-    },
-    {
      "t": "Qatar",
      "p": 2
     },
     {
      "t": "Émirats arabes unis",
+     "p": 2
+    },
+    {
+     "t": "Jordanie",
      "p": 5
     }
    ],
@@ -102557,11 +102557,11 @@
      "p": 2
     },
     {
-     "t": "J. Jonah Jameson",
+     "t": "Gwen Stacy",
      "p": 2
     },
     {
-     "t": "Gwen Stacy",
+     "t": "J. Jonah Jameson",
      "p": 5
     }
    ],

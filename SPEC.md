@@ -325,3 +325,9 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Mise en conformité de 909 questions (599 faciles, 272 normales, 38 dures) : faute de classement fin dans un même groupe, la dernière réponse à 2 points de la liste passe à 5 points, et si besoin la dernière réponse à 1 point passe à 2 points. Aucune question facile ne descend sous 5 réponses à 1 point.
 - 42 nouvelles questions faciles pour des joueurs nés dans les années 1990 en France (barème 6 × 1, 2 × 2, 1 × 5), sur des thèmes absents de la base (vérification de proximité avec les 1 960 questions existantes) : plage, tri sélectif, mariage, Halloween, Pâques, Nouvel An, émotions, qualités, fête foraine, maquillage, coiffures, baskets, crêpes, glaces, chocolat, petit-déjeuner, burger, sandwichs, barbecue, styles de musique, festivals, personnages d'histoire de l'école primaire, Titeuf, films de Noël, grandes villes, restaurant asiatique, santé, animaux de montagne, drapeaux tricolores, etc.
 - Base : 2 002 questions.
+
+## v0.19.2 (58) — Points dans l'ordre de difficulté
+- Demande d'Apolline (26/12) : les réponses à 5 pts doivent être les plus difficiles, celles à 2 pts intermédiaires.
+- Critère validé par Apolline : la probabilité qu'un joueur y pense seul en 30 secondes. Joueur de référence : né dans les années 90 en France, culture générale moyenne ; sujets pointus jugés pour ce joueur, pas pour un fan.
+- Le nombre de réponses à 1, 2 ou 5 pts peut varier, en gardant le minimum (1 réponse à 5 pts, 2 à 2 pts) et, en facile, au moins 5 réponses à 1 pt.
+- Relecture des 2 002 questions (jugement, sans données de jeu) : 104 questions modifiées, surtout parmi celles corrigées automatiquement en 0.19.1.
