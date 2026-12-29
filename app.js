@@ -140,7 +140,7 @@ if (typeof module !== 'undefined') module.exports = { pickCats, nameKey, pot, ga
    ===================================================================== */
 if (typeof document !== 'undefined') (function () {
   const LS = 'neuf-v1';
-  const APP_V = '0.19.2 (58)';
+  const APP_V = '0.20.0 (59)';
   const $app = document.getElementById('app');
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
@@ -235,7 +235,8 @@ if (typeof document !== 'undefined') (function () {
       <div class="tdemo"><p class="q sm">Citez 9 pays d'Amérique du Sud</p><div class="list"><div class="ans hit"><span>✔ Brésil</span><b>1</b></div><div class="ans hit"><span>✔ Pérou</span><b>1</b></div><div class="ans veil"><span class="blur">████████</span><b>2</b></div><div class="ans veil"><span class="blur">██████</span><b>5</b></div></div></div>`],
     ['⭐', 'Les points', `<p>Chaque réponse vaut <b>1, 2 ou 5 points</b> : plus elle est rare, plus elle rapporte.</p>
       <p>💣 Une <b>bombe</b> se cache aussi : une réponse piège qui a l'air juste mais ne l'est pas. La dire coûte <b>5 points</b>.</p>
-      <div class="tdemo"><div class="list"><div class="ans"><span>Argentine</span><b>1</b></div><div class="ans"><span>Uruguay</span><b>2</b></div><div class="ans"><span>Suriname</span><b>5</b></div><div class="ans bomb"><span>💣 Mexique</span><b>−5</b></div></div></div>`],
+      <p>💡 Un joueur a eu besoin d'un <b>indice</b> ? On touche sa réponse <b>une 2e fois</b> : elle ne vaut plus que la moitié des points, arrondie au-dessus (réglable). Un 3e toucher l'annule.</p>
+      <div class="tdemo"><div class="list"><div class="ans"><span>Argentine</span><b>1</b></div><div class="ans"><span>Uruguay</span><b>2</b></div><div class="ans hit hint"><span>💡 Suriname</span><b><s>5</s>3</b></div><div class="ans bomb"><span>💣 Mexique</span><b>−5</b></div></div></div>`],
     ['🎮', 'Les modes', `<p><b>⚔️ Battle</b> : compétition, chacun son tour, le plus de points gagne. Sur un seul téléphone, c'est le joueur suivant qui le tient et touche les réponses dites.</p>
       <p><b>🎤 Quiz libre</b> : pour le plaisir, sans points. Une personne lit les questions et coche, les autres répondent.</p>
       <p>Les deux se jouent sur <b>📱 1 téléphone</b> (on se le passe) ou <b>🌐 En ligne</b> (chacun le sien, avec un code de 4 lettres).</p>`],
@@ -340,6 +341,7 @@ if (typeof document !== 'undefined') (function () {
         <div class="setting"><span>Chrono</span>${stepper('s', pf.seconds, 's')}</div></div>
         ${mode === 'anim' ? '' : `<div class="setting"><span>Adaptatif <button class="info" id="hi">?</button></span>
           <div class="seg" id="hc">${Object.keys(ADAPT).map(k => `<button data-h="${k}" class="${pf.hcap === k ? 'on' : ''}">${{ off: 'Non', light: 'Léger', normal: 'Normal', strong: 'Fort' }[k]}</button>`).join('')}</div></div>`}
+        ${mode === 'anim' ? '' : `<div class="setting"><span>💡 Avec indice</span><div class="seg" id="hv">${Object.entries(HINT).map(([k, [l]]) => `<button data-v="${k}" class="${(pf.hint || 'half') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>`}
         ${pf.sound ? `<div class="setting"><span>Son de fin</span><div class="seg" id="es">${[['ding', '🔔 Ding'], ['buzz', '📢 Buzzer']].map(([k, l]) => `<button data-e="${k}" class="${(pf.endSnd || 'ding') === k ? 'on' : ''}">${l}</button>`).join('')}</div></div>` : ''}
         <p class="small" id="hinfo" hidden>Le jeu apprend, pour chacun et pour chaque thème, votre taux de réussite, et estime la difficulté de chaque question (d'après ses points, puis vos résultats et vos notes). Plus tu réussis un thème, plus tes questions de ce thème sont dures, indépendamment de l'autre joueur. Les points restent bruts et l'écart de points possibles reste ≤ 10 %. L'effet monte progressivement : nul au départ, plein après ${RAMP} questions jouées. ${mode === 'one' ? handicapStatus() : ''}</p>
       </details></section>
@@ -363,6 +365,7 @@ if (typeof document !== 'undefined') (function () {
     $$('[data-up]').forEach(b => b.onclick = () => { const k = +b.dataset.up; [store.slot[k - 1], store.slot[k]] = [store.slot[k], store.slot[k - 1]]; bindSlots(); home(true); });
     $$('[data-rm]').forEach(b => b.onclick = () => { store.slot.splice(+b.dataset.rm, 1); bindSlots(); home(true); });
     if ($('#addp')) $('#addp').onclick = () => { const free = saved().find(([id]) => !store.slot.includes(id)); store.slot.push(free ? free[0] : newGuest()); bindSlots(); home(true); };
+    if ($('#hv')) $('#hv').onclick = e => { const b = e.target.closest('button'); if (!b) return; pf.hint = b.dataset.v; save(); home(true); };
     $$('.stepper').forEach(s => s.onclick = e => {
       const b = e.target.closest('.st'); if (!b) return; const id = s.dataset.id, d = +b.dataset.d;
       if (id === 'n') pf.n = Math.max(1, Math.min(10, pf.n + d)); else pf.seconds = Math.max(15, Math.min(180, pf.seconds + d * 15));
@@ -449,7 +452,7 @@ if (typeof document !== 'undefined') (function () {
     lines.push(`${entries.filter(e => e.rate).length} notes · ${entries.filter(e => e.kinds || e.comment || e.bomb).length} signalements`, '');
     ids.forEach(id => {
       const q = byId(id); lines.push(`[${id}] ${q.q}`);
-      results.filter(r => r.q.id === id).forEach(r => lines.push(`- Jouée par ${r.name} : ${r.raw} pts / ${pot(q)} possibles${r.found != null ? `, ${r.found}/9 trouvées${r.boom ? ', bombe touchée' : ''}` : ''}`));
+      results.filter(r => r.q.id === id).forEach(r => lines.push(`- Jouée par ${r.name} : ${r.raw} pts / ${pot(q)} possibles${r.found != null ? `, ${r.found}/9 trouvées${r.hints && r.hints.length ? ` dont ${r.hints.length} avec indice (${r.hints.join(', ')})` : ''}${r.boom ? ', bombe touchée' : ''}` : ''}`));
       const es = entries.filter(e => e.qid === id), rates = es.filter(e => e.rate);
       if (rates.length) lines.push('- Notes : ' + rates.map(e => `${e.by} = ${RATE_NAME[e.rate] || e.rate}`).join(' ; '));
       es.filter(e => e.kinds || e.comment || e.bomb).forEach(e => lines.push(`- Signalement (${e.by}) : ${(e.kinds || []).map(kindName).join(' ; ') || 'non précisé'}${e.comment ? ` — « ${e.comment.replace(/\n/g, ' / ')} »` : ''}${e.bomb ? ` — bombe proposée : ${e.bomb} (actuelle : ${q.forbidden.t})` : ''}`));
@@ -475,6 +478,18 @@ if (typeof document !== 'undefined') (function () {
     save();
   }
   const itemsOf = q => { const k = q.person ? nameKey : t => t; return [...q.answers.map(a => ({ t: a.t, p: a.p, bomb: false })).sort((a, b) => k(a.t).localeCompare(k(b.t), 'fr', { sensitivity: 'base' })), { t: bombOf(q), p: -5, bomb: true }]; };
+  // Indices (0.20) : 1 toucher = trouvée seul, 2 = trouvée avec indice (moitié des points, arrondie au-dessus), 3 = annulée ; pas d'indice sur la bombe
+  const HINT = { half: ['Moitié', p => Math.ceil(p / 2)], minus: ['−1 pt', p => p - 1], one: ['1 pt', () => 1], zero: ['0 pt', () => 0] };
+  const hintPts = p => (HINT[store.prefs.hint] || HINT.half)[1](p);   // réglage « Réponse avec indice » (Battle), moitié arrondie au-dessus par défaut
+  const ptsOf = (it, h) => it.bomb ? it.p : h ? hintPts(it.p) : it.p;
+  const sumPts = (items, hit, help) => [...hit].reduce((s, i) => s + ptsOf(items[i], help.has(i)), 0);
+  const cycle = (items, hit, help, i) => { if (!hit.has(i)) { hit.add(i); return 1; } if (!items[i].bomb && !help.has(i)) { help.add(i); return 2; } hit.delete(i); help.delete(i); return 0; };
+  const ansIn = (it, st) => `<span>${it.bomb ? '💣 ' : st === 2 ? '💡 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : st === 2 ? `<s>${it.p}</s>${it.hp ?? hintPts(it.p)}` : it.p}</b>`;
+  const ansCls = (it, st, rev) => `ans${it.bomb ? ' bomb' : ''}${st === 1 ? ' hit' : st === 2 ? ' hit hint' : rev && !it.bomb ? ' miss' : ''}`;
+  const setAns = (b, it, st) => { b.className = ansCls(it, st); b.innerHTML = ansIn(it, st); };
+  const stOf = (hit, help, i) => hit.has(i) ? (help.has(i) ? 2 : 1) : 0;
+  const nextSt = (it, cur) => cur === 0 ? 1 : cur === 1 && !it.bomb ? 2 : 0;
+  const hintTxt = r => r.hints && r.hints.length ? ` · 💡 ${r.hints.length}` : '';
 
   function intro() {
     const t = G.order[G.i], other = (t.p + 1) % G.N, d = G.dmap[t.q.id] ?? 0.5;
@@ -495,8 +510,8 @@ if (typeof document !== 'undefined') (function () {
 
   function play() {
     const t = G.order[G.i], secs = store.prefs.seconds, items = itemsOf(t.q);
-    const hit = new Set(), end = Date.now() + secs * 1000; let done = false;
-    const raw = () => [...hit].reduce((s, i) => s + items[i].p, 0);
+    const hit = new Set(), help = new Set(), end = Date.now() + secs * 1000; let done = false, auto = 0;
+    const raw = () => sumPts(items, hit, help);
     const R = 52, C = 2 * Math.PI * R;
     view(`
       ${progress()}
@@ -509,13 +524,14 @@ if (typeof document !== 'undefined') (function () {
         <div class="playfoot"><span class="live"><b id="pts">0</b> pt · <span id="cnt">0</span>/9</span><button id="fin" class="sec">Terminer</button></div>
       </section>`, 'play');
     keepAwake(true);
-    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(false); const r = raw(); record(t, r, hit, items); };
+    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(false); const r = raw(); record(t, r, hit, items, help); };
     $('#list').onclick = e => {
-      const b = e.target.closest('.ans'); if (!b || done) return; const i = +b.dataset.i, it = items[i], on = !hit.has(i);
-      on ? hit.add(i) : hit.delete(i); b.classList.toggle('hit', on);
+      const b = e.target.closest('.ans'); if (!b || done) return; const i = +b.dataset.i, it = items[i], st = cycle(items, hit, help, i), on = st === 1;
+      setAns(b, it, st);
       $('#pts').textContent = raw(); $('#cnt').textContent = [...hit].filter(j => !items[j].bomb).length;
+      if (st === 2) { floatText(b, '💡 +' + hintPts(it.p), false); buzz(15); }
       if (on) { floatText(b, it.bomb ? '−5' : '+' + it.p, it.bomb); if (it.bomb) { SFX.bomb(); buzz([80, 40, 80]); $app.classList.remove('shake'); void $app.offsetWidth; $app.classList.add('shake'); } else { SFX.hit(it.p); buzz(15); } }
-      if ([...hit].filter(j => !items[j].bomb).length === 9) setTimeout(finish, 400);
+      clearTimeout(auto); if ([...hit].filter(j => !items[j].bomb).length === 9) auto = setTimeout(finish, 1500);   // délai : laisse le temps d'un 2e toucher (indice)
     };
     $('#fin').onclick = finish;
     let lastSec = secs;
@@ -541,9 +557,9 @@ if (typeof document !== 'undefined') (function () {
   // Enregistre une seule fois le résultat d'une question
   // Met à jour stats, profil, difficulté apprise et « déjà vues » pour le joueur de la case p (partagé avec le mode en ligne)
   // Ce que tout téléphone apprend d'un résultat : difficulté de la question et « déjà vue »
-  function learn(q, raw) {
+  function learn(q, raw, nh) {
     const r0 = store.qres[q.id] = store.qres[q.id] || { pts: 0, pot: 0, n: 0 };
-    r0.pts += raw; r0.pot += pot(q); r0.n++;
+    r0.pts += raw; r0.pot += pot(q); r0.n++; if (nh) r0.h = (r0.h || 0) + nh;   // h = réponses trouvées avec indice
     store.seen[q.id] = (store.seen[q.id] || 0) + 1;
   }
   // Crédite un résultat au profil d'une personne (stats, sous-stats, niveau)
@@ -555,16 +571,16 @@ if (typeof document !== 'undefined') (function () {
     sc.pts += raw; sc.pot += pot(q); sc.n++;
     const w = { 0: pp.prof || newProf() }; updateProf(w, 0, q, raw, pot(q)); pp.prof = w[0];
   }
-  function applyResult(p, q, raw) { learn(q, raw); credit(store.slot[p], q, raw); bindSlots(); }
-  function record(t, raw, hit, items) {
+  function applyResult(p, q, raw, nh) { learn(q, raw, nh); credit(store.slot[p], q, raw); bindSlots(); }
+  function record(t, raw, hit, items, help) {
     const bonus = 0;
-    const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb);
-    G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus, found, boom, name: store.players[t.p] });
-    applyResult(t.p, t.q, raw);
-    review(t, items, hit, raw, bonus, false);
+    const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb), hints = [...help].map(i => items[i].t);
+    G.totals[t.p] += raw + bonus; G.results.push({ p: t.p, q: t.q, raw, bonus, found, boom, hints, name: store.players[t.p] });
+    applyResult(t.p, t.q, raw, hints.length);
+    review(t, items, hit, raw, bonus, false, help);
   }
 
-  function review(t, items, hit, raw, bonus, open) {
+  function review(t, items, hit, raw, bonus, open, help = new Set()) {
     const last = G.i === G.order.length - 1, fx = store.fixes[t.q.id] || {}, removed = store.removed.includes(t.q.id);
     const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb);
     const rateRow = k => { const cur = (store.ratings[t.q.id] || {})[store.slot[k]]; return `<div class="rl">${who(k)}<div class="rate" data-k="${k}">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div></div>`; };
@@ -574,10 +590,10 @@ if (typeof document !== 'undefined') (function () {
       <section class="card">
         <div class="verdict ${raw >= pot(t.q) * 0.6 ? 'good' : raw <= 0 ? 'bad' : ''}">
           <big>${raw > 0 ? '+' : ''}${raw}${bonus ? ` <small>+${bonus} ⚖️</small>` : ''}</big>
-          <span>${P(t.p)} · ${found}/9 trouvées${boom ? ' · 💣' : ''} · ${pot(t.q)} pts possibles</span>
+          <span>${P(t.p)} · ${found}/9 trouvées${help.size ? ` dont ${help.size} 💡` : ''}${boom ? ' · 💣' : ''} · ${pot(t.q)} pts possibles</span>
         </div>
         <p class="small center">${esc(t.q.q)}</p>
-        <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        <div class="list">${items.map((it, i) => `<div class="${ansCls(it, stOf(hit, help, i), true)}">${ansIn(it, stOf(hit, help, i))}</div>`).join('')}</div>
         ${noteHtml(t.q.note)}
         <details class="more" ${open ? 'open' : ''}><summary>⭐ Noter · ⚑ signaler · retirer</summary>
           <div class="blk">${rateHead('Difficulté ressentie (chacun peut noter)')}${G.totals.map((_, k) => rateRow(k)).join('')}<p class="small rsaved" id="rsaved"></p></div>
@@ -654,27 +670,28 @@ if (typeof document !== 'undefined') (function () {
     $('#aq').onclick = () => { if (confirm('Terminer la partie ?')) animEnd(); };
   }
   function animPlay() {
-    const q = A.q, secs = store.prefs.seconds, items = itemsOf(q), hit = new Set(), end = Date.now() + secs * 1000; let done = false;
+    const q = A.q, secs = store.prefs.seconds, items = itemsOf(q), hit = new Set(), help = new Set(), end = Date.now() + secs * 1000; let done = false, auto = 0;
     const R = 52, C = 2 * Math.PI * R, cnt = () => [...hit].filter(j => !items[j].bomb).length;
     view(`${animDots()}<section class="card playcard">
         <div class="playhead"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${C}" stroke-dashoffset="0"/></svg><b id="tm">${secs}</b></div>
           <div class="pq"><div class="cat">🎤 ${catLabel(q)}</div><p class="q sm">${esc(q.q)}</p></div></div>
-        <p class="small center">Touchez chaque réponse dite par le groupe</p>
+        <p class="small center">Touchez chaque réponse dite (une 2e fois si indice 💡)</p>
         <div id="list" class="list">${items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>
         <div class="playfoot"><span class="live"><b id="cnt">0</b> / 9 trouvées</span><button id="fin" class="sec">Terminer</button></div>
       </section>`, 'play');
     keepAwake(true);
     let over = false;
     const send = () => cast({ ph: 'play', cat: catLabel(q), q: q.q, left: Math.max(0, end - Date.now()), secs, over, cnt: cnt(),
-      slots: items.map((it, i) => it.bomb ? null : hit.has(i) ? { t: it.t, p: it.p, hit: 1 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean),
+      slots: items.map((it, i) => it.bomb ? null : hit.has(i) ? { t: it.t, p: it.p, hit: 1, h: help.has(i) ? 1 : 0 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean),
       boom: items.some((it, i) => it.bomb && hit.has(i)) ? items.find(it => it.bomb).t : null });
     send();
-    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(!!window.LISTO.animCast); animRecord(q, items, hit); };
+    const finish = () => { if (done) return; done = true; clearInterval(timer); keepAwake(!!window.LISTO.animCast); animRecord(q, items, hit, help); };
     $('#list').onclick = e => {
-      const b = e.target.closest('.ans'); if (!b || done) return; const i = +b.dataset.i, it = items[i], on = !hit.has(i);
-      on ? hit.add(i) : hit.delete(i); b.classList.toggle('hit', on); $('#cnt').textContent = cnt();
+      const b = e.target.closest('.ans'); if (!b || done) return; const i = +b.dataset.i, it = items[i], st = cycle(items, hit, help, i), on = st === 1;
+      setAns(b, it, st); $('#cnt').textContent = cnt();
+      if (st === 2) { floatText(b, '💡', false); buzz(15); }
       if (on) { if (it.bomb) { SFX.bomb(); buzz([80, 40, 80]); $app.classList.remove('shake'); void $app.offsetWidth; $app.classList.add('shake'); } else { floatText(b, '✔', false); SFX.hit(it.p); buzz(15); } }
-      send(); if (cnt() === 9) setTimeout(finish, 400);
+      send(); clearTimeout(auto); if (cnt() === 9) auto = setTimeout(finish, 1500);
     };
     $('#fin').onclick = finish;
     let lastSec = secs;
@@ -685,20 +702,20 @@ if (typeof document !== 'undefined') (function () {
       if (left <= 0) { clearInterval(timer); timeUp('#fin'); over = true; send(); }
     }, 100);
   }
-  function animRecord(q, items, hit) {
-    const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb);
-    const raw = [...hit].reduce((s, i) => s + items[i].p, 0);
+  function animRecord(q, items, hit, help) {
+    const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb), hints = [...help].map(i => items[i].t);
+    const raw = sumPts(items, hit, help);
     store.seen[q.id] = (store.seen[q.id] || 0) + 1; save();          // seulement « déjà vue » : ni qres, ni profil
-    A.results.push({ p: 0, q, raw, found, boom, name: ANIM_BY });
-    animReview(q, items, hit, false);
+    A.results.push({ p: 0, q, raw, found, boom, hints, name: ANIM_BY });
+    animReview(q, items, hit, false, help);
   }
-  function animReview(q, items, hit, open) {
+  function animReview(q, items, hit, open, help = new Set()) {
     const fx = store.fixes[q.id] || {}, removed = store.removed.includes(q.id);
     const found = [...hit].filter(j => !items[j].bomb).length, boom = [...hit].some(j => items[j].bomb), cur = (store.ratings[q.id] || {})._anim;
     view(`${animDots()}<section class="card">
-        <div class="verdict ${found >= 6 ? 'good' : found <= 2 ? 'bad' : ''}"><big>${found}/9</big><span>réponses trouvées par le groupe${boom ? ' · 💣 bombe dite' : ''}</span></div>
+        <div class="verdict ${found >= 6 ? 'good' : found <= 2 ? 'bad' : ''}"><big>${found}/9</big><span>réponses trouvées par le groupe${help.size ? ` dont ${help.size} 💡 avec indice` : ''}${boom ? ' · 💣 bombe dite' : ''}</span></div>
         <p class="small center">${esc(q.q)}</p>
-        <div class="list">${items.map((it, i) => `<div class="ans ${it.bomb ? 'bomb' : ''} ${hit.has(i) ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        <div class="list">${items.map((it, i) => `<div class="${ansCls(it, stOf(hit, help, i), true)}">${ansIn(it, stOf(hit, help, i))}</div>`).join('')}</div>
         ${noteHtml(q.note)}
         <div class="blk">${rateHead('Difficulté ressentie par le groupe')}
         <div class="rate" id="arate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${cur === v ? 'on' : ''}">${l}</button>`).join('')}</div><p class="small rsaved" id="rsaved"></p></div>
@@ -708,7 +725,7 @@ if (typeof document !== 'undefined') (function () {
         </details>
       </section>
       <button class="cta" id="nx">Question suivante →</button><button class="ghost" id="aq">🏁 Terminer la partie</button>`, 'review');
-    cast({ ph: 'review', q: q.q, cat: catLabel(q), found, boom, note: q.note || '', items: items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: hit.has(i) })) });
+    cast({ ph: 'review', q: q.q, cat: catLabel(q), found, boom, note: q.note || '', hints: help.size, items: items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: hit.has(i), h: help.has(i) ? 1 : 0 })) });
     $('#arate').onclick = e => { const b = e.target.closest('button'); if (!b) return; const r = store.ratings[q.id] = store.ratings[q.id] || {}; r._anim === b.dataset.v ? delete r._anim : r._anim = b.dataset.v; save(); fb(q.id, ANIM_BY, { rate: r._anim || '' }); markRate($('#arate'), r._anim); };
     bindReportForm(r => { saveReport(q, r, null, ANIM_BY); items[items.length - 1].t = bombOf(q); bombRefresh(q); });
     $('#rm').onclick = () => { if (confirm('Retirer définitivement cette question ? (récupérable dans Données)')) { store.removed.push(q.id); save(); removedBtn(); } };
@@ -725,7 +742,7 @@ if (typeof document !== 'undefined') (function () {
     view(`<div class="trophy">🎤</div><h1 class="center">Partie terminée</h1>
       ${A.empty ? `<p class="small center">Plus aucune question disponible dans ces catégories.</p>` : ''}
       <section class="card"><p class="center">${R.length} question${R.length > 1 ? 's' : ''} · ${tot} réponse${tot > 1 ? 's' : ''} trouvée${tot > 1 ? 's' : ''} au total</p>
-        ${R.length ? `<table>${R.map(r => `<tr><td>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.found}/9${r.boom ? ' 💣' : ''}</td><td class="small">${rl[(store.ratings[r.q.id] || {})._anim] || ''}</td></tr>`).join('')}</table>` : ''}
+        ${R.length ? `<table>${R.map(r => `<tr><td>${catIcon(r.q.cat)} ${esc(r.q.q.replace(/^Citez (les )?9 /, ''))}</td><td>${r.found}/9${hintTxt(r)}${r.boom ? ' 💣' : ''}</td><td class="small">${rl[(store.ratings[r.q.id] || {})._anim] || ''}</td></tr>`).join('')}</table>` : ''}
       </section>
       ${R.length ? feedbackCard(animFb().n, 'rcopy') : ''}
       ${window.LISTO.animTag && window.LISTO.animCast ? window.LISTO.animTag() : ''}<button class="cta" id="again">🔁 Nouvelle partie</button><button class="ghost" id="hm">Accueil</button>`, 'end');
@@ -823,5 +840,5 @@ if (typeof document !== 'undefined') (function () {
     $('#rp').onclick = () => { if (confirm('Effacer ce que le jeu a appris de vos niveaux et de la difficulté des questions ? (les stats restent)')) { Object.values(store.people).forEach(pp => pp.prof = newProf()); store.qres = {}; bindSlots(); data(); } };
     $('#hm').onclick = home;
   }
-  window.LISTO = { timeUp, fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, animStart, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
+  window.LISTO = { hintPts, sumPts, ansIn, ansCls, setAns, nextSt, timeUp, fb, feedbackText, feedbackCard, copyText, learn, credit, newProf, reportForm, bindReportForm, markRate, rateHead, noteHtml, saveReport, store, save, bindSlots, saved, newId, newGuest, view, $, $$, esc, catLabel, itemsOf, bombOf, SFX, buzz, keepAwake, audio, COLORS, home, poolFor, applyResult, confetti, floatText, data: () => DATA, animStart, online: () => alert('Mode en ligne indisponible (fichier online.js absent).') };
 })();

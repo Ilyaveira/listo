@@ -331,3 +331,11 @@ Le jeu d'essai (15 questions) est **non vérifié** (`verified:false`).
 - Critère validé par Apolline : la probabilité qu'un joueur y pense seul en 30 secondes. Joueur de référence : né dans les années 90 en France, culture générale moyenne ; sujets pointus jugés pour ce joueur, pas pour un fan.
 - Le nombre de réponses à 1, 2 ou 5 pts peut varier, en gardant le minimum (1 réponse à 5 pts, 2 à 2 pts) et, en facile, au moins 5 réponses à 1 pt.
 - Relecture des 2 002 questions (jugement, sans données de jeu) : 104 questions modifiées, surtout parmi celles corrigées automatiquement en 0.19.1.
+
+## v0.20.0 (59) — Réponses trouvées avec indice
+- Demande d'Apolline (29/12) : noter, pour chaque réponse, si elle a été trouvée seul ou avec indice (pour les données et les points). Présentation choisie sur maquettes : « C », toucher plusieurs fois la même ligne.
+- 1 toucher = trouvée seul (orange, ✔) ; 2 = trouvée avec indice (jaune, 💡, points barrés puis réduits) ; 3 = annulée. La bombe n'a pas d'état « indice ».
+- Valeur d'une réponse avec indice (choix d'Apolline : moitié arrondie au-dessus, modifiable) : réglage « 💡 Avec indice » en Battle = Moitié (défaut : 5→3, 2→1, 1→1), −1 pt, 1 pt, 0 pt. En ligne, c'est le réglage de l'hôte qui compte.
+- Quand les 9 réponses sont cochées, la question se clôt après 1,5 s (au lieu de 0,4 s) pour laisser le temps d'un 2e toucher.
+- Données : `qres[id].h` = nombre de réponses trouvées avec indice ; chaque résultat garde la liste `hints` ; le compte rendu indique « dont N avec indice (…) ». Bilan : « 2/9 trouvées dont 1 💡 ».
+- Tutoriel (écran Les points) : explique le 2e toucher.

@@ -7,6 +7,8 @@
 (function () {
   const L = window.LISTO; if (!L) return;
   const { $, $$, esc, store } = L;
+  const st = it => it.hit ? (it.h ? 2 : 1) : 0;   // état d'une réponse : 0 non trouvée, 1 seul, 2 avec indice
+  const slotHit = (it, plus) => it.h ? `<div class="ans hit hint"><span>💡 ${esc(it.t)}</span><b>${plus}${it.hp ?? L.hintPts(it.p)}</b></div>` : `<div class="ans hit"><span>✔ ${esc(it.t)}</span><b>${plus}${it.p}</b></div>`;
   const LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZ', PREFIX = 'listo-';
   let peer = null, O = null, tick = null, localEnd = 0, lastSec = null, lastEv = 0, lastKey = '', zeroDone = false, lastRole = '';
 
@@ -94,13 +96,14 @@
     else if (a.t === 'start' && cid === 'host' && (O.phase === 'lobby' || O.phase === 'end')) { if (!startGame()) return; }
     else if (a.t === 'lobby' && cid === 'host' && O.phase === 'end') O.phase = 'lobby';
     else if (a.t === 'go' && O.phase === 'intro' && (isAnswerer(cid) || canValidate(cid) || cid === 'host')) {
-      G.items = L.itemsOf(turn().q); G.hit = []; G.over = false; G.end = Date.now() + store.prefs.seconds * 1000; O.phase = 'play';
+      G.items = L.itemsOf(turn().q); G.hit = []; G.help = []; G.over = false; G.end = Date.now() + store.prefs.seconds * 1000; O.phase = 'play';
       clearInterval(O.timer); O.timer = setInterval(() => { if (O && O.phase === 'play' && Date.now() >= G.end && !G.over) { G.over = true; clearInterval(O.timer); push(); } }, 200);   // chrono écoulé : le valideur peut encore cocher, puis valide
     } else if (a.t === 'tap' && O.phase === 'play' && canValidate(cid)) {
       const i = +a.i; if (!(i >= 0 && i < G.items.length)) return;
-      const on = !G.hit.includes(i); G.hit = on ? [...G.hit, i] : G.hit.filter(x => x !== i);
+      const on = !G.hit.includes(i);   // 1er toucher = trouvée seul, 2e = avec indice (pas pour la bombe), 3e = annulée
+      if (on) G.hit = [...G.hit, i]; else if (!G.items[i].bomb && !G.help.includes(i)) G.help = [...G.help, i]; else { G.hit = G.hit.filter(x => x !== i); G.help = G.help.filter(x => x !== i); }
       if (on && G.items[i].bomb) G.ev = { k: 'bomb', n: ++O.seq };
-      if (G.hit.filter(j => !G.items[j].bomb).length === 9) setTimeout(() => { if (O && O.phase === 'play') finish(); }, 400);
+      clearTimeout(G.auto); if (G.hit.filter(j => !G.items[j].bomb).length === 9) G.auto = setTimeout(() => { if (O && O.phase === 'play') finish(); }, 1500);
     } else if (a.t === 'fin' && O.phase === 'play' && canValidate(cid)) { finish(); return; }
     else if (a.t === 'rate' && (O.phase === 'review') && O.dev[cid] && G.players.includes(O.dev[cid])) {
       const q = turn().q, r = store.ratings[q.id] = store.ratings[q.id] || {}, me = O.dev[cid];
@@ -115,6 +118,8 @@
     } else return;
     push();
   }
+  const pts = G => L.sumPts(G.items, new Set(G.hit), new Set(G.help || []));
+  const itemsState = G => G.items.map((it, i) => ({ t: it.t, p: it.p, hp: L.hintPts(it.p), bomb: it.bomb, hit: G.hit.includes(i), h: (G.help || []).includes(i) ? 1 : 0 }));
   function startGame() {
     const ids = O.order.filter(c => O.dev[c]).map(c => O.dev[c]);
     if (ids.length < 2) return false;
@@ -124,19 +129,19 @@
     if (!r) { O.msg = `Pas assez de questions dans les catégories choisies (${N * pf.n} nécessaires).`; return true; }
     O.msg = '';
     const order = []; for (let i = 0; i < pf.n; i++) for (let k = 0; k < N; k++) order.push({ p: k, q: r.hands[k][(i + k) % pf.n] });
-    O.G = { N, players: ids, order, i: 0, totals: Array(N).fill(0), pots: r.hands.map(h => h.reduce((s, q) => s + pot(q), 0)), results: [], dmap, hit: [], items: null, ev: null };
+    O.G = { N, players: ids, order, i: 0, totals: Array(N).fill(0), pots: r.hands.map(h => h.reduce((s, q) => s + pot(q), 0)), results: [], dmap, hit: [], help: [], items: null, ev: null };
     O.phase = 'intro'; return true;
   }
   function finish() {
     const G = O.G; clearInterval(O.timer);
     if (O.phase !== 'play') return;
-    const t = turn(), raw = G.hit.reduce((s, i) => s + G.items[i].p, 0);
-    const found = G.hit.filter(j => !G.items[j].bomb).length, boom = G.hit.some(j => G.items[j].bomb);
-    G.totals[t.p] += raw; G.results.push({ p: t.p, q: t.q, raw, found, boom, name: nameOf(G.players[t.p]) });
-    L.applyResult(t.p, t.q, raw);
+    const t = turn(), raw = pts(G);
+    const found = G.hit.filter(j => !G.items[j].bomb).length, boom = G.hit.some(j => G.items[j].bomb), hints = G.help.map(i => G.items[i].t);
+    G.totals[t.p] += raw; G.results.push({ p: t.p, q: t.q, raw, found, boom, hints, name: nameOf(G.players[t.p]) });
+    L.applyResult(t.p, t.q, raw, hints.length);
     const owner = G.players[t.p];
-    for (const [c, conn] of Object.entries(O.conns)) { try { conn.send({ t: 'res', qid: t.q.id, raw, mine: O.dev[c] === owner }); } catch { } }
-    G.last = { timeUp: Date.now() >= G.end - 150, raw, found: G.hit.filter(j => !G.items[j].bomb).length, boom: G.hit.some(j => G.items[j].bomb) };
+    for (const [c, conn] of Object.entries(O.conns)) { try { conn.send({ t: 'res', qid: t.q.id, raw, nh: hints.length, mine: O.dev[c] === owner }); } catch { } }
+    G.last = { timeUp: Date.now() >= G.end - 150, raw, found, boom, hints: hints.length };
     O.phase = 'review'; push();
   }
   // État vu par chaque téléphone (la liste n'est envoyée en clair qu'au validateur)
@@ -156,12 +161,12 @@
     if (O.phase === 'intro') { const d = G.dmap[t.q.id] ?? 0.5; s.lvl = d < 0.34 ? '★☆☆ Question plutôt facile' : d < 0.67 ? '★★☆ Question moyenne' : '★★★ Question plutôt dure'; s.canGo = s.role !== 'watch' || cid === 'host'; s.secs = store.prefs.seconds; }
     if (O.phase === 'play') {
       s.left = Math.max(0, G.end - Date.now()); s.secs = store.prefs.seconds; s.ev = G.ev; s.over = !!G.over;
-      s.raw = G.hit.reduce((x, i) => x + G.items[i].p, 0); s.cnt = G.hit.filter(j => !G.items[j].bomb).length;
-      if (s.role === 'validate') s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) }));
-      else { const hit = i => G.hit.includes(i); s.slots = G.items.map((it, i) => it.bomb ? null : hit(i) ? { t: it.t, p: it.p, hit: 1 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean); s.boom = G.items.some((it, i) => it.bomb && hit(i)) ? G.items.find(it => it.bomb).t : null; }
+      s.raw = pts(G); s.cnt = G.hit.filter(j => !G.items[j].bomb).length;
+      if (s.role === 'validate') s.items = itemsState(G);
+      else { const hit = i => G.hit.includes(i); s.slots = G.items.map((it, i) => it.bomb ? null : hit(i) ? { t: it.t, p: it.p, hp: L.hintPts(it.p), hit: 1, h: G.help.includes(i) ? 1 : 0 } : { p: it.p, n: Math.max(4, Math.min(14, it.t.length)) }).filter(Boolean); s.boom = G.items.some((it, i) => it.bomb && hit(i)) ? G.items.find(it => it.bomb).t : null; }
     }
     if (O.phase === 'review') {
-      s.items = G.items.map((it, i) => ({ t: it.t, p: it.p, bomb: it.bomb, hit: G.hit.includes(i) })); Object.assign(s, G.last);
+      s.items = itemsState(G); Object.assign(s, G.last);
       s.pot = pot(t.q); s.note = t.q.note || ''; s.qid = t.q.id; s.last = G.i === G.order.length - 1;
       s.canNext = !!(s.me && G.players.includes(s.me)) || cid === 'host'; s.reported = !!(O.reported && O.reported[cid + ':' + G.i]); s.myRate = s.me ? (store.ratings[t.q.id] || {})[s.me] || null : null; s.removed = store.removed.includes(t.q.id);
     }
@@ -195,7 +200,7 @@
         c.on('data', d => {
           if (d && d.t === 'state') { clearTimeout(timeout); O.s = d.s; render(d.s); }
           else if (d && d.t === 'res') { const q = L.data().questions.find(x => x.id === d.qid); if (!q || typeof d.raw !== 'number') return;
-            L.learn(q, d.raw); const pid = localStorage.getItem('listo-mypid'); if (d.mine && pid && store.people[pid]) L.credit(pid, q, d.raw); L.bindSlots(); }
+            L.learn(q, d.raw, d.nh); const pid = localStorage.getItem('listo-mypid'); if (d.mine && pid && store.people[pid]) L.credit(pid, q, d.raw); L.bindSlots(); }
         });
         c.on('close', () => { if (O && O.role === 'guest' && !(O.s && O.s.ph === 'closed')) lost(); });
       });
@@ -273,8 +278,8 @@
     const R = 52, CIRC = 2 * Math.PI * R, val = s.role === 'validate', ans = s.role === 'answer'; lastRole = s.role;
     localEnd = Date.now() + s.left;
     let list;
-    if (val) list = `<div id="olist" class="list">${s.items.map((it, i) => `<button class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : ''}" data-i="${i}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></button>`).join('')}</div>`;
-    else list = `<div class="list">${s.slots.map(it => it.hit ? `<div class="ans hit"><span>✔ ${esc(it.t)}</span><b>+${it.p}</b></div>` : `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}${s.boom ? `<div class="ans hit bomb"><span>💣 ${esc(s.boom)}</span><b>−5</b></div>` : ''}</div>`;
+    if (val) list = `<div id="olist" class="list">${s.items.map((it, i) => `<button class="${L.ansCls(it, st(it))}" data-i="${i}">${L.ansIn(it, st(it))}</button>`).join('')}</div>`;
+    else list = `<div class="list">${s.slots.map(it => it.hit ? slotHit(it, '+') : `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}${s.boom ? `<div class="ans hit bomb"><span>💣 ${esc(s.boom)}</span><b>−5</b></div>` : ''}</div>`;
     const head = val ? `Tu valides : touche ce que dit ${who(s, s.p)}` : ans ? 'À toi ! Dis tes réponses à voix haute' : `${who(s, s.p)} répond · ${who(s, s.v)} valide`;
     L.view(`${tag(s)}${dots(s)}<section class="card playcard">
         <div class="playhead"><div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><b id="tm">${Math.ceil(s.left / 1000)}</b></div>
@@ -283,7 +288,7 @@
         <div class="playfoot"><span class="live"><b>${s.raw}</b> pt · ${s.cnt}/9</span>${val ? '<button id="ofin" class="sec">Terminer</button>' : ''}</div>
       </section>`, 'online play', stay);
     if (s.over) { L.timeUp('#ofin'); if (!val) { const t = $('#tup'); if (t) t.innerHTML = `⏰ Temps écoulé : ${who(s, s.v)} coche encore ce qui a été dit à temps, puis valide.`; } }
-    if (val) { $('#olist').onclick = e => { const b = e.target.closest('.ans'); if (!b) return; const i = +b.dataset.i, on = !b.classList.contains('hit'), it = s.items[i]; b.classList.toggle('hit', on); if (on) { L.floatText(b, it.bomb ? '−5' : '+' + it.p, it.bomb); if (it.bomb) { L.SFX.bomb(); L.buzz([80, 40, 80]); } else { L.SFX.hit(it.p); L.buzz(15); } } send({ t: 'tap', i }); }; $('#ofin').onclick = () => send({ t: 'fin' }); }
+    if (val) { $('#olist').onclick = e => { const b = e.target.closest('.ans'); if (!b) return; const i = +b.dataset.i, it = s.items[i], cur = b.classList.contains('hint') ? 2 : b.classList.contains('hit') ? 1 : 0, nx = L.nextSt(it, cur), on = nx === 1; L.setAns(b, it, nx); if (nx === 2) { L.floatText(b, '💡 +' + (it.hp ?? L.hintPts(it.p)), false); L.buzz(15); } if (on) { L.floatText(b, it.bomb ? '−5' : '+' + it.p, it.bomb); if (it.bomb) { L.SFX.bomb(); L.buzz([80, 40, 80]); } else { L.SFX.hit(it.p); L.buzz(15); } } send({ t: 'tap', i }); }; $('#ofin').onclick = () => send({ t: 'fin' }); }
     // bombe : effet une seule fois sur le téléphone de celui qui répond
     if (s.ev && s.ev.n !== lastEv) { lastEv = s.ev.n; if (ans) { L.SFX.bomb(); L.buzz([80, 40, 80]); const a = document.getElementById('app'); a.classList.remove('shake'); void a.offsetWidth; a.classList.add('shake'); } }
     if (!tick) tick = setInterval(() => {
@@ -302,9 +307,9 @@
     pendingReview = null;
     const inGame = s.myK >= 0;
     L.view(`${tag(s)}${dots(s)}<section class="card">${board(s, -1)}</section>
-      <section class="card"><div class="verdict ${s.raw >= s.pot * 0.6 ? 'good' : s.raw <= 0 ? 'bad' : ''}"><big>${s.raw > 0 ? '+' : ''}${s.raw}</big><span>${esc(s.players[s.p].name)} · ${s.found}/9 trouvées${s.boom ? ' · 💣' : ''} · ${s.pot} pts possibles</span></div>
+      <section class="card"><div class="verdict ${s.raw >= s.pot * 0.6 ? 'good' : s.raw <= 0 ? 'bad' : ''}"><big>${s.raw > 0 ? '+' : ''}${s.raw}</big><span>${esc(s.players[s.p].name)} · ${s.found}/9 trouvées${s.hints ? ` dont ${s.hints} 💡` : ''}${s.boom ? ' · 💣' : ''} · ${s.pot} pts possibles</span></div>
         <p class="small center">${esc(s.q)}</p>
-        <div class="list">${s.items.map(it => `<div class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        <div class="list">${s.items.map(it => `<div class="${L.ansCls(it, st(it), true)}">${L.ansIn(it, st(it))}</div>`).join('')}</div>
         ${L.noteHtml(s.note)}
         ${inGame ? `<div class="blk">${L.rateHead('Difficulté ressentie')}<div class="rate" id="orate">${[['easy', 'Facile'], ['ok', 'Normale'], ['hard', 'Dure']].map(([v, l]) => `<button data-v="${v}" class="${s.myRate === v ? 'on' : ''}">${l}</button>`).join('')}</div><p class="small rsaved" id="rsaved"></p></div>` : ''}
         <details class="more"><summary>⚑ Signaler un problème${s.reported ? ' · ✔ envoyé' : ''}</summary>${L.reportForm({}, s.isHost)}</details>
@@ -395,7 +400,7 @@
     else if (s.ph === 'intro') { L.view(`${tg}${head}<section class="card turncard p0"><div class="cat">${s.cat}</div><p class="q">${esc(s.q)}</p><p class="small center">L'animateur lit la question et lance le chrono.</p></section><button class="ghost" id="oq">Quitter</button>`, 'online intro', stay); }
     else if (s.ph === 'play') {
       const R = 52, CIRC = 2 * Math.PI * R; localEnd = Date.now() + s.left;
-      const list = `<div class="list">${s.slots.map(it => it.hit ? `<div class="ans hit"><span>✔ ${esc(it.t)}</span><b>${it.p}</b></div>` : `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}${s.boom ? `<div class="ans hit bomb"><span>💣 ${esc(s.boom)}</span><b>−5</b></div>` : ''}</div>`;
+      const list = `<div class="list">${s.slots.map(it => it.hit ? slotHit(it, '') : `<div class="ans veil"><span class="blur">${'█'.repeat(it.n)}</span><b>${it.p}</b></div>`).join('')}${s.boom ? `<div class="ans hit bomb"><span>💣 ${esc(s.boom)}</span><b>−5</b></div>` : ''}</div>`;
       L.view(`${tg}${head}<section class="card playcard">
         <div class="playhead"><div class="ring ${s.over ? 'over' : s.left <= 10000 ? 'hot' : ''}"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="${R}" class="bg"/><circle cx="60" cy="60" r="${R}" class="fg" id="rg" stroke-dasharray="${CIRC}" stroke-dashoffset="0"/></svg><b id="tm">${s.over ? '⏰' : Math.ceil(s.left / 1000)}</b></div>
           <div class="pq"><div class="cat">🎤 ${s.cat}</div><p class="q sm">${esc(s.q)}</p></div></div>
@@ -407,9 +412,9 @@
         if (sec !== lastSec) { lastSec = sec; const ring = $('.ring'); if (sec <= 10 && ring) ring.classList.add('hot'); }
       }, 100);
     }
-    else if (s.ph === 'review') { L.view(`${tg}${head}<section class="card"><div class="verdict ${s.found >= 6 ? 'good' : s.found <= 2 ? 'bad' : ''}"><big>${s.found}/9</big><span>réponses trouvées par le groupe${s.boom ? ' · 💣 bombe dite' : ''}</span></div>
+    else if (s.ph === 'review') { L.view(`${tg}${head}<section class="card"><div class="verdict ${s.found >= 6 ? 'good' : s.found <= 2 ? 'bad' : ''}"><big>${s.found}/9</big><span>réponses trouvées par le groupe${s.hints ? ` dont ${s.hints} 💡 avec indice` : ''}${s.boom ? ' · 💣 bombe dite' : ''}</span></div>
         <p class="small center">${esc(s.q)}</p>
-        <div class="list">${s.items.map(it => `<div class="ans ${it.bomb ? 'bomb' : ''} ${it.hit ? 'hit' : (it.bomb ? '' : 'miss')}"><span>${it.bomb ? '💣 ' : ''}${esc(it.t)}</span><b>${it.bomb ? '−5' : it.p}</b></div>`).join('')}</div>
+        <div class="list">${s.items.map(it => `<div class="${L.ansCls(it, st(it), true)}">${L.ansIn(it, st(it))}</div>`).join('')}</div>
         ${L.noteHtml(s.note)}<p class="small center">L'animateur passe à la question suivante.</p></section><button class="ghost" id="oq">Quitter</button>`, 'online review', stay); }
     else if (s.ph === 'end') { L.view(`${tg}<div class="trophy">🎤</div><h1 class="center">Partie terminée</h1><section class="card center"><p>${s.count} question${s.count > 1 ? 's' : ''} · ${s.tot} réponse${s.tot > 1 ? 's' : ''} trouvée${s.tot > 1 ? 's' : ''} au total</p><p class="small">L'animateur peut relancer une partie : restez connectés.</p></section><button class="ghost" id="oq">Quitter</button>`, 'online end', stay); }
     else if (s.ph === 'closed') { try { peer && peer.destroy(); } catch { } L.view(`<h1>🎤 Partie fermée</h1><section class="card"><p>L'animateur a fermé la partie ${esc(s.code)}.</p></section><button class="cta" id="oq">Accueil</button>`, 'online', false); }

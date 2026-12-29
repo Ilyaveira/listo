@@ -82,6 +82,7 @@ button.danger{background:#ffe4ea;color:var(--bad);margin-top:8px}
 .ans.hit{background:var(--warn);color:#fff;animation:pop .25s}.ans.hit b{color:#fff}
 .ans.bomb{background:#fff5f7;border-top:2px dashed #fecdd3}
 .ans.bomb.hit{background:var(--bad);color:#fff}
+.ans.hit.hint{background:#fde68a;color:#78350f}.ans.hit.hint b{color:#78350f}.ans b s{opacity:.55;font-weight:500;margin-right:4px}
 .ans.miss{background:#f6f4fb;color:var(--mut)}
 @keyframes pop{40%{transform:scale(1.03)}}
 .playfoot{display:flex;align-items:center;gap:10px;margin-top:10px}
